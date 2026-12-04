@@ -16,8 +16,13 @@ class Base(DeclarativeBase):
 
 def build_engine(database_url: str | None = None) -> Engine:
     """Create a SQLAlchemy engine from the configured database URL."""
-    url = database_url or get_settings().DATABASE_URL
-    connect_args = {"connect_timeout": 2} if url.startswith("postgresql") else {}
+    settings = get_settings()
+    url = database_url or settings.DATABASE_URL
+    connect_args = (
+        {"connect_timeout": settings.DB_CONNECT_TIMEOUT}
+        if url.startswith("postgresql")
+        else {}
+    )
     return create_engine(
         url,
         pool_pre_ping=True,

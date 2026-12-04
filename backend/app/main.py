@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
@@ -62,6 +63,7 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(health_router, prefix="/api")
+    app.include_router(documents_router, prefix="/api")
 
     return app
 

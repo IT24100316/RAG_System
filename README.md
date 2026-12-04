@@ -209,6 +209,8 @@ npm run build
 
 ---
 
-## 11. Architecture Documentation
+## 11. Architecture & Phase Documentation
 
-See [docs/architecture.md](docs/architecture.md) for the full system architecture, Mermaid diagram, and future workflows, and [docs/database-design.md](docs/database-design.md) for the planned schema design.
+- [docs/architecture.md](docs/architecture.md) — System architecture, Mermaid diagram, and future workflows
+- [docs/database-design.md](docs/database-design.md) — Planned PostgreSQL & Qdrant schema design
+- [docs/PHASE_1_README.md](docs/PHASE_1_README.md) — Complete summary of everything implemented, fixed, and verified in Phase 1 (Phase 2 handoff guide)

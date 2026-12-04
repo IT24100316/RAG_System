@@ -2,6 +2,7 @@ from sqlalchemy import create_engine
 
 from app.core.config import get_settings
 from app.database.session import Base, build_engine, check_database_connection
+import app.models  # noqa: F401
 
 
 def test_database_url_configuration_is_valid():
@@ -11,8 +12,8 @@ def test_database_url_configuration_is_valid():
     assert configured_engine.url.drivername.startswith("postgresql")
 
 
-def test_sqlalchemy_base_has_no_phase2_tables_yet():
-    assert len(Base.metadata.tables) == 0
+def test_sqlalchemy_base_registers_documents_table():
+    assert "documents" in Base.metadata.tables
 
 
 def test_check_database_connection_handles_unreachable_db_gracefully():
