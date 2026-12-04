@@ -10,16 +10,40 @@ from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
+from app.database.session import SessionLocal
+from app.repositories.document_repository import DocumentRepository
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Ensure local storage directory exists and log startup cleanly."""
+    """Ensure storage directory exists, recover stale uploads/processing jobs, and log startup."""
     settings = get_settings()
     Path(settings.STORAGE_DIR).mkdir(parents=True, exist_ok=True)
     logger.info("Starting %s (%s)", settings.APP_NAME, settings.APP_ENV)
+
+    db = SessionLocal()
+    try:
+        stale_uploading = DocumentRepository.mark_stale_uploading_as_failed(
+            db,
+            timeout_minutes=settings.STALE_UPLOADING_TIMEOUT_MINUTES,
+        )
+        stale_processing = DocumentRepository.mark_stale_processing_as_failed(
+            db,
+            timeout_minutes=settings.STALE_PROCESSING_TIMEOUT_MINUTES,
+        )
+        if stale_uploading or stale_processing:
+            logger.warning(
+                "Startup recovery marked %d stale uploading and %d stale processing document(s) as failed.",
+                len(stale_uploading),
+                len(stale_processing),
+            )
+    except Exception as exc:
+        logger.warning("Startup stale-document recovery skipped (DB unreachable): %s", exc)
+    finally:
+        db.close()
+
     yield
     logger.info("Shutting down %s", settings.APP_NAME)
 

@@ -41,16 +41,20 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION_NAME: str = "document_chunks"
     QDRANT_VECTOR_SIZE: int = 768
     QDRANT_DISTANCE_METRIC: str = "Cosine"
+    QDRANT_UPSERT_BATCH_SIZE: int = 64
 
     # Gemini API (Verified in Sub-Phase 2.3/2.4)
     GEMINI_API_KEY: str = ""
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
+    EMBEDDING_BATCH_SIZE: int = 20
     GEMINI_LLM_MODEL: str = ""
 
-    # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized after Phase 2.3)
+    # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized in Phase 2.3)
     MAX_UPLOAD_SIZE_MB: int = 20
-    CHUNK_SIZE: Optional[int] = None
-    CHUNK_OVERLAP: Optional[int] = None
+    CHUNK_SIZE: Optional[int] = 300
+    CHUNK_OVERLAP: Optional[int] = 50
+    STALE_UPLOADING_TIMEOUT_MINUTES: int = 5
+    STALE_PROCESSING_TIMEOUT_MINUTES: int = 15
     RAG_TOP_K: int = 5
     RAG_SCORE_THRESHOLD: Optional[float] = None
 

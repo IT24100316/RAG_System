@@ -1,0 +1,355 @@
+{
+  "dataset_name": "IT2011_ML_Lecture_3_4_Eval_v2",
+  "version": "2.0",
+  "source_pdfs": [
+    "AI__ML_lecture_3.pdf",
+    "AI___ML_lecture_4.pdf"
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What are the five key components of an Expert System?",
+      "category": "direct",
+      "answerable": true,
+      "expected_answer": "The five key components are Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface.",
+      "expected_key_points": ["Knowledge Base", "Inference Engine", "User Interface", "Explanation Facility", "Developer Interface"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [6],
+          "evidence_keywords": ["Knowledge Base", "Inference Engine", "Explanation Facility"]
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "What is an Expert System?",
+      "category": "definition",
+      "answerable": true,
+      "expected_answer": "An Expert System is a computer program designed to simulate the decision-making ability of a human expert in a specific domain using if-then rules based on stored expert knowledge.",
+      "expected_key_points": ["simulate", "decision-making", "human expert", "specific domain", "if-then rules"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [3],
+          "evidence_keywords": ["Expert System", "simulate", "if-then rules"]
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How do Data, Information, and Knowledge differ according to Lecture 3?",
+      "category": "comparison",
+      "answerable": true,
+      "expected_answer": "Data consists of raw facts (e.g., 98.6), Information is organized data (e.g., Temperature = 98.6°F), and Knowledge is meaningful insights (e.g., 98.6°F is a normal body temperature).",
+      "expected_key_points": ["raw facts", "organized data", "meaningful insights"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [4],
+          "evidence_keywords": ["Raw facts", "Organized data", "Meaningful insights"]
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "What is the difference between Forward Chaining and Backward Chaining in an Inference Engine?",
+      "category": "comparison",
+      "answerable": true,
+      "expected_answer": "Forward Chaining is data-driven reasoning that starts from known facts/symptoms and applies rules to infer conclusions; Backward Chaining is goal-driven reasoning that starts from a goal/suspected disease and checks rules to verify conditions.",
+      "expected_key_points": ["Forward Chaining", "Data-Driven", "known facts", "Backward Chaining", "Goal-Driven", "goal"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [8, 9, 10],
+          "evidence_keywords": ["Forward Chaining", "Backward Chaining"]
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Which real-world expert system saved $25 million for DEC by automating computer system configuration?",
+      "category": "direct",
+      "answerable": true,
+      "expected_answer": "XCON (Computing) automated configuration of computer systems and saved $25 million for DEC.",
+      "expected_key_points": ["XCON", "DEC", "$25 million"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [19],
+          "evidence_keywords": ["XCON", "DEC", "$25 million"]
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "What is the purpose of the Explanation Facility in an expert system?",
+      "category": "explanation",
+      "answerable": true,
+      "expected_answer": "The Explanation Facility explains how and why a conclusion was reached, building user trust and ensuring transparency.",
+      "expected_key_points": ["how and why", "conclusion", "user trust", "transparency"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [14],
+          "evidence_keywords": ["explains how and why", "trust", "transparency"]
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Why do traditional rule-based expert systems fail to get smarter over time?",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_answer": "They are built entirely with manual rules created by human experts and cannot learn from data, so they show no improvement over time.",
+      "expected_key_points": ["manual rules", "cannot learn from data", "no improvement over time"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [20, 30],
+          "evidence_keywords": ["Cannot learn from data", "manual rules", "lack learning capability"]
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "What does an ontology represent in AI, and what are its four core properties?",
+      "category": "definition",
+      "answerable": true,
+      "expected_answer": "An ontology is a structured way to represent knowledge including concepts, properties, and relationships. Its four properties are Formal, Explicit, Shared, and Conceptualization.",
+      "expected_key_points": ["concepts", "properties", "relationships", "Formal", "Explicit", "Shared", "Conceptualization"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [22],
+          "evidence_keywords": ["Formal", "Explicit", "Shared", "Conceptualization"]
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "How does the Family Tree analogy illustrate ontology reasoning?",
+      "category": "explanation",
+      "answerable": true,
+      "expected_answer": "Using classes (Parent, Child, Sibling) and relationships (hasSibling, isParentOf, isChildOf) for instances like John and Anna, the ontology lets a system infer that John's mother is Anna's mother without it being explicitly stated.",
+      "expected_key_points": ["John", "Anna", "hasSibling", "isParentOf", "isChildOf", "John's mother is Anna's mother"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [24],
+          "evidence_keywords": ["Family Tree", "Anna", "infer"]
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "What are the main challenges of ontologies and why did AI move beyond them to modern techniques?",
+      "category": "multi_part",
+      "answerable": true,
+      "expected_answer": "Ontologies require domain experts to build/maintain, are not suitable for unstructured data (text, images, audio), are limited in capturing uncertainty, and lack learning capability to adapt to noisy real-world data.",
+      "expected_key_points": ["domain experts", "unstructured data", "uncertainty", "lack learning capability"],
+      "relevant_sources": [
+        {
+          "filename": "AI__ML_lecture_3.pdf",
+          "pages": [29, 30],
+          "evidence_keywords": ["domain experts", "unstructured data", "lack learning capability"]
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "What is a Machine Learning Pipeline and what four things does it help automate and streamline?",
+      "category": "definition",
+      "answerable": true,
+      "expected_answer": "A Machine Learning Pipeline is a sequence of steps transforming raw data into predictions. It automates and streamlines Data flow, Model building, Evaluation, and Deployment.",
+      "expected_key_points": ["sequence of steps", "Data flow", "Model building", "Evaluation", "Deployment"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [4],
+          "evidence_keywords": ["sequence of steps", "Data flow", "Model building", "Deployment"]
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "What is the difference between structured and unstructured data, and what tools are listed for data acquisition?",
+      "category": "comparison",
+      "answerable": true,
+      "expected_answer": "Structured data is in tabular format and easily searchable (databases, CSVs), whereas unstructured data is free-form text, images, or audio. Data acquisition tools include BeautifulSoup, Scrapy, Postman, Python Requests, Apache NiFi, Talend, and Airbyte.",
+      "expected_key_points": ["tabular format", "free-form text", "BeautifulSoup", "Scrapy", "Postman", "Python Requests", "Apache NiFi", "Talend", "Airbyte"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [9],
+          "evidence_keywords": ["tabular format", "free-form text", "BeautifulSoup", "Apache NiFi"]
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "How are missing data values handled during data preprocessing?",
+      "category": "explanation",
+      "answerable": true,
+      "expected_answer": "Missing values can be handled by filling with the average (mean), filling with zero or 'unknown', or dropping the row if too many values are missing.",
+      "expected_key_points": ["average (mean)", "zero", "unknown", "drop the row"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [12],
+          "evidence_keywords": ["average", "unknown", "Drop the row"]
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Compare Label Encoding, One-Hot Encoding, and Target Encoding for categorical data.",
+      "category": "comparison",
+      "answerable": true,
+      "expected_answer": "Label Encoding maps categories to integers (Yes->1, No->0); One-Hot Encoding creates separate columns per category (UK, India); Target Encoding replaces categories with the mean of the target variable for each category.",
+      "expected_key_points": ["Label Encoding", "One-Hot Encoding", "Target Encoding"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [13],
+          "evidence_keywords": ["Label Encoding", "One-Hot Encoding", "Target Encoding"]
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Why should numerical features like Age and Marks be rescaled before training a model, and which two scaling methods are mentioned?",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_answer": "Without scaling, larger-range numbers (e.g., Age 10-80 vs Marks 0-10) receive undue attention; scaling ensures all features are treated equally using Min-Max Scaling (0 to 1) or Standardization (Z-score).",
+      "expected_key_points": ["treated equally", "Min-Max Scaling", "Standardization (Z-score)"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [15],
+          "evidence_keywords": ["treated equally", "Min-Max Scaling", "Standardization"]
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "What are the four real-world data quality problems described under Data Cleaning?",
+      "category": "multi_part",
+      "answerable": true,
+      "expected_answer": "Real-world data is dirty due to being incomplete (missing values), noisy (errors/outliers), inconsistent (code/name discrepancies), and intentional (disguised missing data like Jan. 1 birthdays).",
+      "expected_key_points": ["incomplete", "noisy", "inconsistent", "Intentional"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [16],
+          "evidence_keywords": ["incomplete", "noisy", "inconsistent", "Intentional"]
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "How does Mutual Information differ from linear correlation in feature selection?",
+      "category": "explanation",
+      "answerable": true,
+      "expected_answer": "Unlike correlation, which captures only linear relationships, Mutual Information measures shared information between a feature and target and captures any kind of dependency (linear or non-linear).",
+      "expected_key_points": ["shared information", "only linear relationships", "linear or non-linear"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [25],
+          "evidence_keywords": ["Mutual Information", "linear or non-linear"]
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Compare Filter, Wrapper, and Embedded feature selection methods.",
+      "category": "comparison",
+      "answerable": true,
+      "expected_answer": "Filter methods use statistical tests independent of any ML algorithm (fast, efficient); Wrapper methods evaluate feature combinations with a predictive model (accurate, expensive, prone to overfitting); Embedded methods integrate selection inside model training (balanced, model-specific).",
+      "expected_key_points": ["Filter Methods", "statistical tests", "Wrapper Methods", "predictive model", "Embedded Methods", "model training"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [30, 31, 33, 35],
+          "evidence_keywords": ["Filter Methods", "Wrapper Methods", "Embedded Methods"]
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "What is the difference between a model parameter and a hyperparameter?",
+      "category": "definition",
+      "answerable": true,
+      "expected_answer": "A parameter is learned by the model from data (e.g., weights in linear regression), whereas a hyperparameter is a setting defined by the user before training.",
+      "expected_key_points": ["learned by the model", "define before training"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [44],
+          "evidence_keywords": ["learned by the model", "define before training"]
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "How does K-Fold Cross-Validation work, and how do overfitting and underfitting differ?",
+      "category": "multi_part",
+      "answerable": true,
+      "expected_answer": "K-Fold Cross-Validation splits data into K equal folds, trains on K-1 folds and tests on 1 fold, repeating K times and averaging scores. Overfitting learns noise/outliers (high train, poor test accuracy), while underfitting is too simple (poor on both train and test).",
+      "expected_key_points": ["K equal parts", "K-1 folds", "Overfitting", "noise and outliers", "Underfitting", "too simple"],
+      "relevant_sources": [
+        {
+          "filename": "AI___ML_lecture_4.pdf",
+          "pages": [49, 55, 56],
+          "evidence_keywords": ["K equal parts", "Overfitting", "Underfitting"]
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "question": "How does the scaled dot-product self-attention formula work in Transformer neural networks?",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "expected_key_points": [],
+      "relevant_sources": []
+    },
+    {
+      "id": "Q22",
+      "question": "What is the SQL syntax to create a B-tree index in PostgreSQL?",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "expected_key_points": [],
+      "relevant_sources": []
+    },
+    {
+      "id": "Q23",
+      "question": "Explain how Kubernetes Horizontal Pod Autoscaler scales pods based on CPU usage.",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "expected_key_points": [],
+      "relevant_sources": []
+    },
+    {
+      "id": "Q24",
+      "question": "What are the mathematical equations for the Adam optimizer's first and second moment estimates?",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "expected_key_points": [],
+      "relevant_sources": []
+    },
+    {
+      "id": "Q25",
+      "question": "What ingredients and oven temperature are needed to bake a chocolate sponge cake?",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "expected_key_points": [],
+      "relevant_sources": []
+    }
+  ]
+}

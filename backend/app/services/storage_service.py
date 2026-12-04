@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 import re
+from typing import Optional
 import uuid
 
 from supabase import Client, create_client
@@ -66,24 +67,35 @@ class StorageService:
             logger.exception("Supabase Storage upload failed for %s", storage_path)
             raise StorageServiceError(f"Failed to upload PDF to Supabase Storage: {exc}") from exc
 
-    def download_pdf(self, storage_path: str) -> bytes:
-        """Download PDF bytes from the private Supabase bucket."""
+    def _resolve_bucket(self, bucket: Optional[str]) -> str:
+        if bucket is None:
+            if not self.bucket or not self.bucket.strip():
+                raise StorageServiceError("Default Supabase Storage bucket is not configured.")
+            return self.bucket.strip()
+        if not isinstance(bucket, str) or not bucket.strip():
+            raise StorageServiceError("Storage bucket must be a non-empty string.")
+        return bucket.strip()
+
+    def download_pdf(self, storage_path: str, bucket: Optional[str] = None) -> bytes:
+        """Download PDF bytes from the specified (or default) private Supabase bucket."""
+        target_bucket = self._resolve_bucket(bucket)
         try:
             client = self._get_client()
-            return client.storage.from_(self.bucket).download(storage_path)
+            return client.storage.from_(target_bucket).download(storage_path)
         except StorageServiceError:
             raise
         except Exception as exc:
-            logger.exception("Supabase Storage download failed for %s", storage_path)
+            logger.exception("Supabase Storage download failed for %s/%s", target_bucket, storage_path)
             raise StorageServiceError(f"Failed to download PDF from Supabase Storage: {exc}") from exc
 
-    def delete_pdf(self, storage_path: str) -> None:
-        """Delete a PDF object from the private Supabase bucket."""
+    def delete_pdf(self, storage_path: str, bucket: Optional[str] = None) -> None:
+        """Delete a PDF object from the specified (or default) private Supabase bucket."""
+        target_bucket = self._resolve_bucket(bucket)
         try:
             client = self._get_client()
-            client.storage.from_(self.bucket).remove([storage_path])
+            client.storage.from_(target_bucket).remove([storage_path])
         except StorageServiceError:
             raise
         except Exception as exc:
-            logger.exception("Supabase Storage delete failed for %s", storage_path)
+            logger.exception("Supabase Storage delete failed for %s/%s", target_bucket, storage_path)
             raise StorageServiceError(f"Failed to delete PDF from Supabase Storage: {exc}") from exc

@@ -1,0 +1,29 @@
+{
+  "unit": "characters",
+  "candidates": [
+    {
+      "experiment_id": "A",
+      "collection_name": "eval_chunking_a_300_50",
+      "chunk_size": 300,
+      "chunk_overlap": 50
+    },
+    {
+      "experiment_id": "B",
+      "collection_name": "eval_chunking_b_500_100",
+      "chunk_size": 500,
+      "chunk_overlap": 100
+    },
+    {
+      "experiment_id": "C",
+      "collection_name": "eval_chunking_c_800_150",
+      "chunk_size": 800,
+      "chunk_overlap": 150
+    },
+    {
+      "experiment_id": "D",
+      "collection_name": "eval_chunking_d_1000_200",
+      "chunk_size": 1000,
+      "chunk_overlap": 200
+    }
+  ]
+}
