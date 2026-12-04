@@ -1,7 +1,7 @@
 from functools import lru_cache
 import json
 from pathlib import Path
-from typing import Annotated, List
+from typing import Annotated, List, Optional
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -24,14 +24,35 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
     ]
 
+    # PostgreSQL (Supabase Session Pooler in Dev & Prod)
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/rag_system"
+    DB_CONNECT_TIMEOUT: int = 5
 
+    # Supabase Storage (Private Bucket - Backend Only)
+    SUPABASE_URL: str = ""
+    SUPABASE_SERVICE_ROLE_KEY: str = ""
+    SUPABASE_STORAGE_BUCKET: str = "rag-documents-dev"
+
+    # Qdrant (Local: HOST/PORT | Cloud: QDRANT_URL + QDRANT_API_KEY)
+    QDRANT_URL: str = ""
     QDRANT_HOST: str = "localhost"
     QDRANT_PORT: int = 6333
     QDRANT_API_KEY: str = ""
     QDRANT_COLLECTION_NAME: str = "document_chunks"
     QDRANT_VECTOR_SIZE: int = 768
     QDRANT_DISTANCE_METRIC: str = "Cosine"
+
+    # Gemini API (Verified in Sub-Phase 2.3/2.4)
+    GEMINI_API_KEY: str = ""
+    GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
+    GEMINI_LLM_MODEL: str = ""
+
+    # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized after Phase 2.3)
+    MAX_UPLOAD_SIZE_MB: int = 20
+    CHUNK_SIZE: Optional[int] = None
+    CHUNK_OVERLAP: Optional[int] = None
+    RAG_TOP_K: int = 5
+    RAG_SCORE_THRESHOLD: Optional[float] = None
 
     STORAGE_DIR: str = str(BASE_DIR.parent / "storage" / "documents")
 
@@ -54,6 +75,13 @@ class Settings(BaseSettings):
         if isinstance(value, list):
             return value
         return ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    @field_validator("CHUNK_SIZE", "CHUNK_OVERLAP", "RAG_SCORE_THRESHOLD", mode="before")
+    @classmethod
+    def empty_str_to_none(cls, value: object) -> object:
+        if isinstance(value, str) and value.strip() == "":
+            return None
+        return value
 
 
 @lru_cache

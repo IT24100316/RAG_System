@@ -1,1 +1,5 @@
-"""SQLAlchemy ORM models will be added here in Phase 2+."""
+"""SQLAlchemy ORM models."""
+
+from app.models.document import Document, DocumentStatus
+
+__all__ = ["Document", "DocumentStatus"]

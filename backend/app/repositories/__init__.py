@@ -1,1 +1,5 @@
-"""Database repository classes will be added here in Phase 2+."""
+"""Database repository classes."""
+
+from app.repositories.document_repository import DocumentRepository
+
+__all__ = ["DocumentRepository"]
