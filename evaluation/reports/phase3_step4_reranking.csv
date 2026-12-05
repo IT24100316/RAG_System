@@ -1,0 +1,7 @@
+candidate_pool,method,candidate_recall_at_k,precision_at_5,recall_at_5,mrr,hit_at_5,ndcg_at_5,rerank_mean_ms,total_mean_ms
+top_5,without_rerank,0.8819,0.3833,0.8819,0.9167,1.0,0.8671,0.0,2055.43
+top_5,tinybert_rerank,0.8819,0.3833,0.8819,0.9722,1.0,0.8778,8.86,2064.29
+top_10,without_rerank,0.9653,0.3833,0.8819,0.9167,1.0,0.8671,0.0,2051.96
+top_10,tinybert_rerank,0.9653,0.3417,0.8125,0.9722,1.0,0.8429,10.55,2062.51
+top_20,without_rerank,0.9653,0.3833,0.8819,0.9167,1.0,0.8671,0.0,2056.0
+top_20,tinybert_rerank,0.9653,0.3417,0.8125,0.9722,1.0,0.8429,20.59,2076.59

@@ -3,8 +3,7 @@ import { NavLink, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import UserChat from "./pages/UserChat.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+import { API_BASE_URL } from "./api/client.js";
 
 const navItems = [
   { to: "/", label: "Home" },

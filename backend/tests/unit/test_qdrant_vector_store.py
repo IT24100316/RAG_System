@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 import uuid
 
 import pytest
-from qdrant_client.models import Distance, PayloadSchemaType
+from qdrant_client.models import Distance, MatchAny, PayloadSchemaType
 
 from app.core.config import Settings
 from app.services.chunking_service import TextChunk
@@ -390,3 +390,166 @@ def test_upsert_invokes_on_batch_complete_callback():
         on_batch_complete=lambda: callbacks.append("up"),
     )
     assert callbacks == ["up", "up", "up"]
+
+
+# --- Retrieval Tests (Phase 2.5 Step 3) ---
+
+
+def test_search_similar_chunks_top_k_match_any_filter_and_valid_pair():
+    doc_a = uuid.uuid4()
+    run_a = uuid.uuid4()
+    doc_b = uuid.uuid4()
+    run_b = uuid.uuid4()
+    active_runs = {doc_a: run_a, doc_b: run_b}
+
+    mock_client = MagicMock()
+    mock_client.query_points.return_value = SimpleNamespace(
+        points=[
+            SimpleNamespace(
+                id="pt-1",
+                score=0.91,
+                payload={
+                    "document_id": str(doc_a),
+                    "ingestion_run_id": str(run_a),
+                    "filename": "lec3.pdf",
+                    "page_number": 19,
+                    "chunk_index": 2,
+                    "total_pages": 32,
+                    "text": "XCON saved $25 million for DEC.",
+                },
+            ),
+            SimpleNamespace(
+                id="pt-2",
+                score=0.84,
+                payload={
+                    "document_id": str(doc_b),
+                    "ingestion_run_id": str(run_b),
+                    "filename": "lec4.pdf",
+                    "page_number": 49,
+                    "chunk_index": 5,
+                    "total_pages": 64,
+                    "text": "K-Fold splits data into K equal parts.",
+                },
+            ),
+        ]
+    )
+    service = QdrantVectorStoreService(settings=Settings(_env_file=None, RAG_TOP_K=5), client=mock_client)
+    hits = service.search_similar_chunks([1.0] + [0.0] * 767, active_runs=active_runs)
+
+    assert len(hits) == 2
+    assert hits[0].filename == "lec3.pdf" and hits[0].page_number == 19 and hits[0].score == 0.91
+    assert hits[1].filename == "lec4.pdf" and hits[1].chunk_index == 5
+
+    kw = mock_client.query_points.call_args.kwargs
+    assert kw["collection_name"] == "document_chunks"
+    assert kw["limit"] == 5
+    assert kw["with_payload"] is True
+    cond = kw["query_filter"].must[0]
+    assert cond.key == "ingestion_run_id"
+    assert isinstance(cond.match, MatchAny)
+    assert set(cond.match.any) == {str(run_a), str(run_b)}
+
+
+def test_search_similar_chunks_skips_mismatched_pairs_and_invalid_citation_fields(caplog):
+    doc_a = uuid.uuid4()
+    run_a = uuid.uuid4()
+    doc_b = uuid.uuid4()
+    run_b = uuid.uuid4()
+    other_doc = uuid.uuid4()
+    active_runs = {doc_a: run_a, doc_b: run_b}
+
+    mock_client = MagicMock()
+    mock_client.query_points.return_value = SimpleNamespace(
+        points=[
+            # Mismatched: doc_a's chunk tagged with doc_b's run_id
+            SimpleNamespace(
+                id="bad-pair",
+                score=0.95,
+                payload={
+                    "document_id": str(doc_a),
+                    "ingestion_run_id": str(run_b),
+                    "filename": "lec3.pdf",
+                    "page_number": 1,
+                    "chunk_index": 0,
+                    "text": "Mismatched pair.",
+                },
+            ),
+            # Unknown document_id not in active_runs
+            SimpleNamespace(
+                id="unknown-doc",
+                score=0.90,
+                payload={
+                    "document_id": str(other_doc),
+                    "ingestion_run_id": str(run_a),
+                    "filename": "deleted.pdf",
+                    "page_number": 1,
+                    "chunk_index": 0,
+                    "text": "Deleted doc.",
+                },
+            ),
+            # Missing / invalid citation fields (bool page_number, empty text, missing filename)
+            SimpleNamespace(
+                id="bad-page",
+                score=0.88,
+                payload={
+                    "document_id": str(doc_a),
+                    "ingestion_run_id": str(run_a),
+                    "filename": "lec3.pdf",
+                    "page_number": True,
+                    "chunk_index": 0,
+                    "text": "Bool page.",
+                },
+            ),
+            SimpleNamespace(
+                id="empty-text",
+                score=0.87,
+                payload={
+                    "document_id": str(doc_a),
+                    "ingestion_run_id": str(run_a),
+                    "filename": "lec3.pdf",
+                    "page_number": 2,
+                    "chunk_index": 1,
+                    "text": "   ",
+                },
+            ),
+            # Valid hit
+            SimpleNamespace(
+                id="valid-hit",
+                score=0.80,
+                payload={
+                    "document_id": str(doc_a),
+                    "ingestion_run_id": str(run_a),
+                    "filename": "lec3.pdf",
+                    "page_number": 3,
+                    "chunk_index": 2,
+                    "total_pages": 32,
+                    "text": "Valid grounded chunk.",
+                },
+            ),
+        ]
+    )
+    service = QdrantVectorStoreService(settings=Settings(_env_file=None), client=mock_client)
+    with caplog.at_level("WARNING"):
+        hits = service.search_similar_chunks([1.0] + [0.0] * 767, active_runs=active_runs)
+
+    assert len(hits) == 1
+    assert hits[0].text == "Valid grounded chunk."
+    assert "mismatched" in caplog.text.lower()
+
+
+def test_search_similar_chunks_empty_runs_empty_results_and_qdrant_error():
+    mock_client = MagicMock()
+    service = QdrantVectorStoreService(settings=Settings(_env_file=None), client=mock_client)
+
+    # Empty active_runs returns [] with 0 Qdrant calls
+    assert service.search_similar_chunks([1.0] + [0.0] * 767, active_runs={}) == []
+    mock_client.query_points.assert_not_called()
+
+    # Empty Qdrant response returns []
+    mock_client.query_points.return_value = SimpleNamespace(points=[])
+    assert service.search_similar_chunks([1.0] + [0.0] * 767, active_runs={uuid.uuid4(): uuid.uuid4()}) == []
+
+    # Qdrant error surfaces QdrantServiceError
+    mock_client.query_points.side_effect = ConnectionError("Qdrant unavailable")
+    with pytest.raises(QdrantServiceError, match="Qdrant search failed"):
+        service.search_similar_chunks([1.0] + [0.0] * 767, active_runs={uuid.uuid4(): uuid.uuid4()})

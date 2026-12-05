@@ -1,0 +1,2190 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-05T21:41:36.688297+00:00",
+    "python_version": "3.12.7",
+    "qdrant_client_version": "1.12.1",
+    "google_genai_version": "1.15.0"
+  },
+  "step": "phase3_step4_answer_eval",
+  "api_usage": {
+    "embedding_api_calls": 0,
+    "logical_llm_generation_calls": 64,
+    "resumed_run_logical_calls": 47,
+    "resumed_run_gemini_sdk_method_invocations": 47,
+    "resumed_run_failed_sdk_method_invocations": 0,
+    "prior_checkpoint_queries_reused": 10,
+    "note": "gemini_sdk_method_invocations counts models.generate_content invocations (including LLMService retries/failures) and does NOT represent exact HTTP requests because internal google-genai BaseApiClient retries are not observed. Prior checkpoint T01-T10 had 16 logical calls + 4 failed 429 attempts on T11 before rate-limit pacing was added."
+  },
+  "summary_stats": {
+    "answerable_24": {
+      "dense_fallback_count": 0,
+      "rerank_fallback_count": 0,
+      "dense_mean_token_f1": 0.3397,
+      "rerank_mean_token_f1": 0.3407,
+      "dense_unverified_cits_removed": 10,
+      "rerank_unverified_cits_removed": 8
+    },
+    "oos_10": {
+      "dense_fallback_count": 10,
+      "rerank_fallback_count": 10,
+      "dense_unverified_cits_removed": 0,
+      "rerank_unverified_cits_removed": 0
+    }
+  },
+  "records": [
+    {
+      "query_id": "T01",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "653b7503-b1ec-5ef5-9748-1cf828dd7b1e",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "4796e492-fc99-5a7c-9674-b62c2221ac43"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "653b7503-b1ec-5ef5-9748-1cf828dd7b1e",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "4796e492-fc99-5a7c-9674-b62c2221ac43"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, the key components of an Expert System are:\n\n1. **Knowledge Base**: Stores facts and rules (the brain) [AI__ML_lecture_3.pdf, Page 6, Page 7].\n2. **Inference Engine**: Applies rules to facts (the thinker) [AI__ML_lecture_3.pdf, Page 6].\n3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].\n4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].\n5. **Developer Interface** (also referred to as the Knowledge Acquisition Module): Helps experts and engineers input and update knowledge [AI__ML_lecture_3.pdf, Page 6, Page 13].",
+        "validated_answer": "Based on the provided documents, the key components of an Expert System are:\n\n1. **Knowledge Base**: Stores facts and rules (the brain).\n2. **Inference Engine**: Applies rules to facts (the thinker) [AI__ML_lecture_3.pdf, Page 6].\n3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].\n4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].\n5. **Developer Interface** (also referred to as the Knowledge Acquisition Module): Helps experts and engineers input and update knowledge.",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 6,
+            "chunk_index": 93,
+            "score": 0.7465
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 2,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 922.3,
+        "token_f1": 0.1864
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, the key components of an Expert System are:\n\n1. **Knowledge Base**: Stores facts and rules [AI__ML_lecture_3.pdf, Page 6].\n2. **Inference Engine**: Applies rules to facts [AI__ML_lecture_3.pdf, Page 6].\n3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].\n4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].\n5. **Developer Interface** (also known as the Knowledge Acquisition Module): Helps experts input and update knowledge [AI__ML_lecture_3.pdf, Page 6, 13].",
+        "validated_answer": "Based on the provided documents, the key components of an Expert System are:\n\n1. **Knowledge Base**: Stores facts and rules [AI__ML_lecture_3.pdf, Page 6].\n2. **Inference Engine**: Applies rules to facts [AI__ML_lecture_3.pdf, Page 6].\n3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].\n4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].\n5. **Developer Interface** (also known as the Knowledge Acquisition Module): Helps experts input and update knowledge [AI__ML_lecture_3.pdf, Page 6, 13].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 6,
+            "chunk_index": 93,
+            "score": 0.7465
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 827.44,
+        "token_f1": 0.2037
+      }
+    },
+    {
+      "query_id": "T02",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": true,
+      "llm_call_reused": true,
+      "dense_ordered_chunk_ids": [
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "3af0f8d5-43ce-5947-96e2-2c3e3144ff35",
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "3af0f8d5-43ce-5947-96e2-2c3e3144ff35",
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **What an Expert System is:** An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3].\n* **How it reaches conclusions:** It does not think like a human, but instead follows \"if-then\" rules to reach conclusions based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. This process is driven by the Inference Engine\u2014the logical processing unit (or \"thinker\")\u2014which applies reasoning to the knowledge base by using logical steps to draw conclusions from known facts and rules [AI__ML_lecture_3.pdf, Page 6, 8, 18].",
+        "validated_answer": "Based on the provided documents:\n\n* **What an Expert System is:** An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3].\n* **How it reaches conclusions:** It does not think like a human, but instead follows \"if-then\" rules to reach conclusions based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. This process is driven by the Inference Engine\u2014the logical processing unit (or \"thinker\")\u2014which applies reasoning to the knowledge base by using logical steps to draw conclusions from known facts and rules [AI__ML_lecture_3.pdf, Page 6, 8, 18].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 3,
+            "chunk_index": 89,
+            "score": 0.7525
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 690.32,
+        "token_f1": 0.274
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **What an Expert System is:** An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3].\n* **How it reaches conclusions:** It does not think like a human, but instead follows \"if-then\" rules to reach conclusions based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. This process is driven by the Inference Engine\u2014the logical processing unit (or \"thinker\")\u2014which applies reasoning to the knowledge base by using logical steps to draw conclusions from known facts and rules [AI__ML_lecture_3.pdf, Page 6, 8, 18].",
+        "validated_answer": "Based on the provided documents:\n\n* **What an Expert System is:** An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3].\n* **How it reaches conclusions:** It does not think like a human, but instead follows \"if-then\" rules to reach conclusions based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. This process is driven by the Inference Engine\u2014the logical processing unit (or \"thinker\")\u2014which applies reasoning to the knowledge base by using logical steps to draw conclusions from known facts and rules [AI__ML_lecture_3.pdf, Page 6, 8, 18].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 3,
+            "chunk_index": 89,
+            "score": 0.7525
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 690.32,
+        "token_f1": 0.274
+      }
+    },
+    {
+      "query_id": "T03",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "77c4be3e-7ab0-5a08-af1b-3e91a02abe00",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "77c4be3e-7ab0-5a08-af1b-3e91a02abe00",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "cb9a795f-0095-5907-bc66-375126a568b1"
+      ],
+      "dense_only": {
+        "raw_answer": "According to the lecture, Data, Information, and Knowledge differ in the following ways:\n\n* **Data:** Defined as raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information:** Defined as organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge:** Defined as meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+        "validated_answer": "According to the lecture, Data, Information, and Knowledge differ in the following ways:\n\n* **Data:** Defined as raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information:** Defined as organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge:** Defined as meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 4,
+            "chunk_index": 91,
+            "score": 0.7518
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 603.83,
+        "token_f1": 0.5882
+      },
+      "tinybert_rerank": {
+        "raw_answer": "According to Lecture 3, data, information, and knowledge differ in the following ways:\n\n* **Data:** Defined as raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information:** Defined as organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge:** Defined as meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+        "validated_answer": "According to Lecture 3, data, information, and knowledge differ in the following ways:\n\n* **Data:** Defined as raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information:** Defined as organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge:** Defined as meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 4,
+            "chunk_index": 91,
+            "score": 0.7518
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 645.41,
+        "token_f1": 0.5882
+      }
+    },
+    {
+      "query_id": "T04",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "37f984e3-c5e3-50e7-925a-411adce12e93",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "86bcf683-6942-5bb9-81d3-6e65e0b0474f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "37f984e3-c5e3-50e7-925a-411adce12e93",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "86bcf683-6942-5bb9-81d3-6e65e0b0474f",
+        "e0f04849-785b-550a-8189-29c7d8f3750d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, Working Memory (Fact Base) is defined as:\n\n* **What it is:** Temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15].\n* **Purpose:** It is used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15].\n* **Real-World Example:** When diagnosing a patient, the working memory stores entered symptoms such as \u201cfever,\u201d \u201cheadache,\u201d and \u201cnausea\u201d [AI__ML_lecture_3.pdf, Page 15].",
+        "validated_answer": "Based on the provided documents, Working Memory (Fact Base) is defined as:\n\n* **What it is:** Temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15].\n* **Purpose:** It is used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15].\n* **Real-World Example:** When diagnosing a patient, the working memory stores entered symptoms such as \u201cfever,\u201d \u201cheadache,\u201d and \u201cnausea\u201d [AI__ML_lecture_3.pdf, Page 15].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 15,
+            "chunk_index": 111,
+            "score": 0.7814
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 587.48,
+        "token_f1": 0.42
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, the Working Memory (Fact Base) is defined as:\n\n* **What it is:** Temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15].\n* **Its purpose:** Used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15].\n* **Real-World Example:** When diagnosing a patient, the working memory stores entered symptoms such as \u201cfever,\u201d \u201cheadache,\u201d and \u201cnausea\u201d [AI__ML_lecture_3.pdf, Page 15].",
+        "validated_answer": "Based on the provided documents, the Working Memory (Fact Base) is defined as:\n\n* **What it is:** Temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15].\n* **Its purpose:** Used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15].\n* **Real-World Example:** When diagnosing a patient, the working memory stores entered symptoms such as \u201cfever,\u201d \u201cheadache,\u201d and \u201cnausea\u201d [AI__ML_lecture_3.pdf, Page 15].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 15,
+            "chunk_index": 111,
+            "score": 0.7814
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 596.77,
+        "token_f1": 0.42
+      }
+    },
+    {
+      "query_id": "T05",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "eac6c2a4-ae47-5308-bd59-f996ec786af1",
+        "d8832a60-481f-5843-92ab-75539a064dd7",
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "f9407b15-960f-5f3d-b9ee-1476444b2332",
+        "80f1ac0a-7449-5b95-94c0-4b19bcc9919f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "eac6c2a4-ae47-5308-bd59-f996ec786af1",
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "80f1ac0a-7449-5b95-94c0-4b19bcc9919f",
+        "d8832a60-481f-5843-92ab-75539a064dd7",
+        "f9407b15-960f-5f3d-b9ee-1476444b2332"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **Definition of a Machine Learning Pipeline:** A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4].\n* **Four things it helps automate and streamline:**\n  1. Data flow [AI___ML_lecture_4.pdf, Page 4]\n  2. Model building [AI___ML_lecture_4.pdf, Page 4]\n  3. Evaluation [AI___ML_lecture_4.pdf, Page 4]\n  4. Deployment [AI___ML_lecture_4.pdf, Page 4]",
+        "validated_answer": "Based on the provided documents:\n\n* **Definition of a Machine Learning Pipeline:** A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4].\n* **Four things it helps automate and streamline:**\n 1. Data flow [AI___ML_lecture_4.pdf, Page 4]\n 2. Model building [AI___ML_lecture_4.pdf, Page 4]\n 3. Evaluation [AI___ML_lecture_4.pdf, Page 4]\n 4. Deployment [AI___ML_lecture_4.pdf, Page 4]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 4,
+            "chunk_index": 3,
+            "score": 0.721
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 648.84,
+        "token_f1": 0.3107
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **Definition:** A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4].\n* **Four things it helps automate and streamline:**\n  1. Data flow [AI___ML_lecture_4.pdf, Page 4]\n  2. Model building [AI___ML_lecture_4.pdf, Page 4]\n  3. Evaluation [AI___ML_lecture_4.pdf, Page 4]\n  4. Deployment [AI___ML_lecture_4.pdf, Page 4]",
+        "validated_answer": "Based on the provided documents:\n\n* **Definition:** A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4].\n* **Four things it helps automate and streamline:**\n 1. Data flow [AI___ML_lecture_4.pdf, Page 4]\n 2. Model building [AI___ML_lecture_4.pdf, Page 4]\n 3. Evaluation [AI___ML_lecture_4.pdf, Page 4]\n 4. Deployment [AI___ML_lecture_4.pdf, Page 4]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 4,
+            "chunk_index": 3,
+            "score": 0.721
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 705.3,
+        "token_f1": 0.3265
+      }
+    },
+    {
+      "query_id": "T06",
+      "slice": "direct",
+      "answerable": true,
+      "context_identical": true,
+      "llm_call_reused": true,
+      "dense_ordered_chunk_ids": [
+        "65f6aee4-1b54-588e-808d-d071c1a22de5",
+        "80f1ac0a-7449-5b95-94c0-4b19bcc9919f",
+        "545c9661-ff8f-5da2-9cc9-c25ce991be0c",
+        "2cfbed08-5806-5a2d-8459-a7372a782f2e",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "65f6aee4-1b54-588e-808d-d071c1a22de5",
+        "80f1ac0a-7449-5b95-94c0-4b19bcc9919f",
+        "545c9661-ff8f-5da2-9cc9-c25ce991be0c",
+        "2cfbed08-5806-5a2d-8459-a7372a782f2e",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **Model deployment** is the process of taking a trained and tested machine learning model and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].\n* **Post-deployment**, you must:\n  * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].\n  * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].\n  * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].",
+        "validated_answer": "Based on the provided documents:\n\n* **Model deployment** is the process of taking a trained and tested machine learning model and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].\n* **Post-deployment**, you must:\n * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].\n * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].\n * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 61,
+            "chunk_index": 83,
+            "score": 0.7719
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 59,
+            "chunk_index": 80,
+            "score": 0.7292
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 658.47,
+        "token_f1": 0.3846
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **Model deployment** is the process of taking a trained and tested machine learning model and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].\n* **Post-deployment**, you must:\n  * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].\n  * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].\n  * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].",
+        "validated_answer": "Based on the provided documents:\n\n* **Model deployment** is the process of taking a trained and tested machine learning model and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].\n* **Post-deployment**, you must:\n * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].\n * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].\n * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 61,
+            "chunk_index": 83,
+            "score": 0.7719
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 59,
+            "chunk_index": 80,
+            "score": 0.7292
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 658.47,
+        "token_f1": 0.3846
+      }
+    },
+    {
+      "query_id": "T07",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "86bcf683-6942-5bb9-81d3-6e65e0b0474f",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "fd273b50-cb3e-5b98-835a-ad14e6416114"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce",
+        "86bcf683-6942-5bb9-81d3-6e65e0b0474f",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "fd273b50-cb3e-5b98-835a-ad14e6416114"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **MYCIN** (in the healthcare domain) was used to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].\n* **DENDRAL** (in the chemistry domain) was used to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].",
+        "validated_answer": "Based on the provided documents:\n\n* **MYCIN** (in the healthcare domain) was used to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].\n* **DENDRAL** (in the chemistry domain) was used to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 19,
+            "chunk_index": 118,
+            "score": 0.7774
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 539.0,
+        "token_f1": 0.3529
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **MYCIN** was used in healthcare to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].\n* **DENDRAL** was used in chemistry to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].",
+        "validated_answer": "Based on the provided documents:\n\n* **MYCIN** was used in healthcare to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].\n* **DENDRAL** was used in chemistry to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 19,
+            "chunk_index": 118,
+            "score": 0.7774
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 538.22,
+        "token_f1": 0.375
+      }
+    },
+    {
+      "query_id": "T08",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce",
+        "1dc5f44e-79ce-51fe-99cb-eaba3f956c97",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "e0f04849-785b-550a-8189-29c7d8f3750d"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce",
+        "1dc5f44e-79ce-51fe-99cb-eaba3f956c97",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].\n* **HEARSAY** was used for voice recognition for submarine sonar detection [AI__ML_lecture_3.pdf, Page 19].",
+        "validated_answer": "Based on the provided documents:\n\n* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].\n* **HEARSAY** was used for voice recognition for submarine sonar detection [AI__ML_lecture_3.pdf, Page 19].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 19,
+            "chunk_index": 118,
+            "score": 0.6962
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 548.27,
+        "token_f1": 0.4815
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].\n* **HEARSAY** was used for voice recognition, specifically for submarine sonar detection (Military/Voice) [AI__ML_lecture_3.pdf, Page 19].",
+        "validated_answer": "Based on the provided documents:\n\n* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].\n* **HEARSAY** was used for voice recognition, specifically for submarine sonar detection (Military/Voice) [AI__ML_lecture_3.pdf, Page 19].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 19,
+            "chunk_index": 118,
+            "score": 0.6962
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 567.44,
+        "token_f1": 0.4561
+      }
+    },
+    {
+      "query_id": "T09",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "410c633a-de02-5545-9510-99bf1a4336a3",
+        "5feceb47-726c-5bdc-be52-cc82ba04b35b",
+        "8525fb08-e631-5549-ba64-1ac834b2c41b",
+        "9a52c812-a103-5313-93ee-837e0767fd77",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "410c633a-de02-5545-9510-99bf1a4336a3",
+        "5feceb47-726c-5bdc-be52-cc82ba04b35b",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848",
+        "8525fb08-e631-5549-ba64-1ac834b2c41b",
+        "9a52c812-a103-5313-93ee-837e0767fd77"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, the lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana [AI___ML_lecture_4.pdf, Page 1, AI__ML_lecture_3.pdf, Page 1].",
+        "validated_answer": "Based on the provided documents, the lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana.",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 1,
+            "chunk_index": 0,
+            "score": 0.744
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 1,
+            "chunk_index": 87,
+            "score": 0.742
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 32,
+            "chunk_index": 47,
+            "score": 0.6486
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 64,
+            "chunk_index": 86,
+            "score": 0.6451
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 7,
+            "chunk_index": 7,
+            "score": 0.64
+          }
+        ],
+        "valid_citations_count": 5,
+        "unverified_citations_removed": 1,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 529.28,
+        "token_f1": 0.1714
+      },
+      "tinybert_rerank": {
+        "raw_answer": "The lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana [AI___ML_lecture_4.pdf, Page 1; AI__ML_lecture_3.pdf, Page 1].",
+        "validated_answer": "The lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana.",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 1,
+            "chunk_index": 0,
+            "score": 0.744
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 1,
+            "chunk_index": 87,
+            "score": 0.742
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 32,
+            "chunk_index": 47,
+            "score": 0.6486
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 64,
+            "chunk_index": 86,
+            "score": 0.6451
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 7,
+            "chunk_index": 7,
+            "score": 0.64
+          }
+        ],
+        "valid_citations_count": 5,
+        "unverified_citations_removed": 1,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 438.52,
+        "token_f1": 0.2
+      }
+    },
+    {
+      "query_id": "T10",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": true,
+      "llm_call_reused": true,
+      "dense_ordered_chunk_ids": [
+        "3a86d8ee-4f23-5a33-b1ae-8e43fcf6ab46",
+        "5fc0ac82-a4b1-5c03-b32d-2d406b628c3b",
+        "4796e492-fc99-5a7c-9674-b62c2221ac43",
+        "f0b7bc0b-6d1f-50f2-be79-4d88d2b2e8f7",
+        "9d390798-afa8-51da-930d-bed43a2ea488"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "3a86d8ee-4f23-5a33-b1ae-8e43fcf6ab46",
+        "5fc0ac82-a4b1-5c03-b32d-2d406b628c3b",
+        "4796e492-fc99-5a7c-9674-b62c2221ac43",
+        "f0b7bc0b-6d1f-50f2-be79-4d88d2b2e8f7",
+        "9d390798-afa8-51da-930d-bed43a2ea488"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, the following data acquisition tools are listed:\n\n* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+        "validated_answer": "Based on the provided documents, the following data acquisition tools are listed:\n\n* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 9,
+            "chunk_index": 10,
+            "score": 0.7602
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 510.63,
+        "token_f1": 0.4762
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, the following data acquisition tools are listed:\n\n* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+        "validated_answer": "Based on the provided documents, the following data acquisition tools are listed:\n\n* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 9,
+            "chunk_index": 10,
+            "score": 0.7602
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 510.63,
+        "token_f1": 0.4762
+      }
+    },
+    {
+      "query_id": "T11",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "d41de444-d6da-55dc-bb30-62dc8a7785af",
+        "456eab35-c1e2-57e1-8482-e049423cd1a5",
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7",
+        "1dacdaca-a008-50a7-84e2-a52d06c9cc4a",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "d41de444-d6da-55dc-bb30-62dc8a7785af",
+        "456eab35-c1e2-57e1-8482-e049423cd1a5",
+        "1dacdaca-a008-50a7-84e2-a52d06c9cc4a",
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, **SelectKBest** and **SelectPercentile** work through the following steps:\n1. They calculate a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].\n2. They select the top $K$ best features (or the top $X$ percentage) based on that scoring function [AI___ML_lecture_4.pdf, Page 27].\n\nThe statistical scoring functions mentioned are:\n* Chi-square [AI___ML_lecture_4.pdf, Page 27]\n* Mutual information [AI___ML_lecture_4.pdf, Page 27]\n* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]",
+        "validated_answer": "Based on the provided documents, **SelectKBest** and **SelectPercentile** work through the following steps:\n1. They calculate a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].\n2. They select the top $K$ best features (or the top $X$ percentage) based on that scoring function [AI___ML_lecture_4.pdf, Page 27].\n\nThe statistical scoring functions mentioned are:\n* Chi-square [AI___ML_lecture_4.pdf, Page 27]\n* Mutual information [AI___ML_lecture_4.pdf, Page 27]\n* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 27,
+            "chunk_index": 38,
+            "score": 0.7805
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1113.51,
+        "token_f1": 0.3729
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, **SelectKBest** and **SelectPercentile** work by performing the following steps:\n1. Calculating a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].\n2. Choosing the top \"K\" best features or top X percentile based on that scoring function [AI___ML_lecture_4.pdf, Page 27].\n\nThe statistical scoring functions mentioned are:\n* Chi-square [AI___ML_lecture_4.pdf, Page 27]\n* Mutual information [AI___ML_lecture_4.pdf, Page 27]\n* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]",
+        "validated_answer": "Based on the provided documents, **SelectKBest** and **SelectPercentile** work by performing the following steps:\n1. Calculating a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].\n2. Choosing the top \"K\" best features or top X percentile based on that scoring function [AI___ML_lecture_4.pdf, Page 27].\n\nThe statistical scoring functions mentioned are:\n* Chi-square [AI___ML_lecture_4.pdf, Page 27]\n* Mutual information [AI___ML_lecture_4.pdf, Page 27]\n* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 27,
+            "chunk_index": 38,
+            "score": 0.7805
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1084.07,
+        "token_f1": 0.3448
+      }
+    },
+    {
+      "query_id": "T12",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd",
+        "10c52314-fa92-5375-9a8b-e69d66d1e501",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "ae030628-c83b-573b-bf19-5b0b8e7115e8"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd",
+        "10c52314-fa92-5375-9a8b-e69d66d1e501",
+        "ae030628-c83b-573b-bf19-5b0b8e7115e8",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **What PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].\n* **Analogy used to explain it:** Squeezing a big photo into a smaller one while still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].",
+        "validated_answer": "Based on the provided documents:\n\n* **What PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].\n* **Analogy used to explain it:** Squeezing a big photo into a smaller one while still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 38,
+            "chunk_index": 56,
+            "score": 0.753
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 622.3,
+        "token_f1": 0.6
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **What PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].\n* **Analogy used to explain it:** Squeezing a big photo into a smaller one, but still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].",
+        "validated_answer": "Based on the provided documents:\n\n* **What PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].\n* **Analogy used to explain it:** Squeezing a big photo into a smaller one, but still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 38,
+            "chunk_index": 56,
+            "score": 0.753
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 821.49,
+        "token_f1": 0.5714
+      }
+    },
+    {
+      "query_id": "T13",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "79eca74b-7b84-585a-855f-9a969b25fe70",
+        "08850e80-bd75-5803-bbe8-d8321d6fee5f",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d",
+        "0c238be9-fb81-5b5b-b84c-2a77a0be2fdd",
+        "106fbbc8-5b1c-5a07-8c5c-bffe96453d2d"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "79eca74b-7b84-585a-855f-9a969b25fe70",
+        "0c238be9-fb81-5b5b-b84c-2a77a0be2fdd",
+        "106fbbc8-5b1c-5a07-8c5c-bffe96453d2d",
+        "08850e80-bd75-5803-bbe8-d8321d6fee5f",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, the three cross-validation techniques listed on slide 62 are:\n1. K-Fold\n2. Stratified K-Fold\n3. Leave-One-Out (LOO)\n\n[AI___ML_lecture_4.pdf, Page 62]",
+        "validated_answer": "Based on the provided documents, the three cross-validation techniques listed on slide 62 are:\n1. K-Fold\n2. Stratified K-Fold\n3. Leave-One-Out (LOO)\n\n[AI___ML_lecture_4.pdf, Page 62]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 62,
+            "chunk_index": 84,
+            "score": 0.7897
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 539.13,
+        "token_f1": 0.4091
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, the three cross-validation techniques listed on slide 62 are:\n1. K-Fold\n2. Stratified K-Fold\n3. Leave-One-Out (LOO)\n\n[AI___ML_lecture_4.pdf, Page 62]",
+        "validated_answer": "Based on the provided documents, the three cross-validation techniques listed on slide 62 are:\n1. K-Fold\n2. Stratified K-Fold\n3. Leave-One-Out (LOO)\n\n[AI___ML_lecture_4.pdf, Page 62]",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 62,
+            "chunk_index": 84,
+            "score": 0.7897
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 495.4,
+        "token_f1": 0.4091
+      }
+    },
+    {
+      "query_id": "T14",
+      "slice": "paraphrased",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "5a44ee41-3553-5876-981f-9d57ced7675b",
+        "83b80d7f-ca99-5e8f-917f-22c17934cb1e",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "4a605ef8-b682-534a-84b8-8316b5fca212",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "83b80d7f-ca99-5e8f-917f-22c17934cb1e",
+        "5a44ee41-3553-5876-981f-9d57ced7675b",
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d",
+        "4a605ef8-b682-534a-84b8-8316b5fca212"
+      ],
+      "dense_only": {
+        "raw_answer": "Traditional rule-based expert systems fail to get smarter over time because they lack learning capability; they cannot learn from data and do not improve with experience [AI__ML_lecture_3.pdf, Page 20, Page 30].",
+        "validated_answer": "Traditional rule-based expert systems fail to get smarter over time because they lack learning capability; they cannot learn from data and do not improve with experience.",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 20,
+            "chunk_index": 120,
+            "score": 0.7574
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 30,
+            "chunk_index": 136,
+            "score": 0.7214
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 3,
+            "chunk_index": 90,
+            "score": 0.6871
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 1,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 747.18,
+        "token_f1": 0.3333
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, traditional rule-based expert systems fail to improve or get smarter over time because they lack learning capability; they cannot learn from data and do not improve with experience [AI__ML_lecture_3.pdf, Page 20, Page 30].",
+        "validated_answer": "Based on the provided documents, traditional rule-based expert systems fail to improve or get smarter over time because they lack learning capability; they cannot learn from data and do not improve with experience.",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 20,
+            "chunk_index": 120,
+            "score": 0.7574
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 30,
+            "chunk_index": 136,
+            "score": 0.7214
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 3,
+            "chunk_index": 90,
+            "score": 0.6871
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 1,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 438.07,
+        "token_f1": 0.3284
+      }
+    },
+    {
+      "query_id": "T15",
+      "slice": "paraphrased",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "fd273b50-cb3e-5b98-835a-ad14e6416114",
+        "acc06283-41b5-5d11-991d-6ea4ec58fe05",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2",
+        "0d0d1550-98b2-52d3-82ed-b49ddbe93916",
+        "dea0fee7-a581-5006-a750-ceebb145b527"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "fd273b50-cb3e-5b98-835a-ad14e6416114",
+        "0d0d1550-98b2-52d3-82ed-b49ddbe93916",
+        "dea0fee7-a581-5006-a750-ceebb145b527",
+        "acc06283-41b5-5d11-991d-6ea4ec58fe05",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, reasoning differs depending on the starting point in the following ways:\n\n* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data) such as symptoms entered by the user. The inference engine applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 8, Page 9]. For example, in a medical system or a symptom checker, if a patient enters symptoms, the system finds matching rules to conclude the likely illness or provide likely diagnoses [AI__ML_lecture_3.pdf, Page 8, Page 12].\n* **Starting from a suspected disease (Backward Chaining / Goal-Driven Reasoning):** You start with a goal, such as asking whether a patient has a suspected disease. The system then looks for rules that support this goal and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10].",
+        "validated_answer": "Based on the provided documents, reasoning differs depending on the starting point in the following ways:\n\n* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data) such as symptoms entered by the user. The inference engine applies rules to infer new facts until a goal is reached. For example, in a medical system or a symptom checker, if a patient enters symptoms, the system finds matching rules to conclude the likely illness or provide likely diagnoses.\n* **Starting from a suspected disease (Backward Chaining / Goal-Driven Reasoning):** You start with a goal, such as asking whether a patient has a suspected disease. The system then looks for rules that support this goal and asks questions to verify the conditions of those rules.",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 8,
+            "chunk_index": 98,
+            "score": 0.7162
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 15,
+            "chunk_index": 112,
+            "score": 0.6641
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 12,
+            "chunk_index": 106,
+            "score": 0.6532
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 9,
+            "chunk_index": 99,
+            "score": 0.6523
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 10,
+            "chunk_index": 102,
+            "score": 0.6501
+          }
+        ],
+        "valid_citations_count": 5,
+        "unverified_citations_removed": 3,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 808.67,
+        "token_f1": 0.2147
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, reasoning differs depending on whether you start from observed symptoms or a suspected illness in the following ways:\n\n* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data, such as symptoms entered by a user) and apply rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 8, Page 9]. For example, in a medical system or WebMD's symptom checker, a user enters their symptoms, the inference engine finds matching rules, and the system provides likely diagnoses [AI__ML_lecture_3.pdf, Page 8, Page 12].\n* **Starting from a suspected illness (Backward Chaining / Goal-Driven Reasoning):** You start with a goal\u2014such as a suspected or hypothesized disease (e.g., \"Does the patient have flu?\")\u2014look for rules that support this goal, and then check for symptoms or ask questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10].",
+        "validated_answer": "Based on the provided documents, reasoning differs depending on whether you start from observed symptoms or a suspected illness in the following ways:\n\n* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data, such as symptoms entered by a user) and apply rules to infer new facts until a goal is reached. For example, in a medical system or WebMD's symptom checker, a user enters their symptoms, the inference engine finds matching rules, and the system provides likely diagnoses.\n* **Starting from a suspected illness (Backward Chaining / Goal-Driven Reasoning):** You start with a goal\u2014such as a suspected or hypothesized disease (e.g., \"Does the patient have flu?\")\u2014look for rules that support this goal, and then check for symptoms or ask questions to verify the conditions of those rules.",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 8,
+            "chunk_index": 98,
+            "score": 0.7162
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 15,
+            "chunk_index": 112,
+            "score": 0.6641
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 12,
+            "chunk_index": 106,
+            "score": 0.6532
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 9,
+            "chunk_index": 99,
+            "score": 0.6523
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 10,
+            "chunk_index": 102,
+            "score": 0.6501
+          }
+        ],
+        "valid_citations_count": 5,
+        "unverified_citations_removed": 3,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 864.08,
+        "token_f1": 0.1925
+      }
+    },
+    {
+      "query_id": "T16",
+      "slice": "paraphrased",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "198da24d-84c3-54b6-928d-c158e8d74337",
+        "4c0f6b74-7a99-5b6d-b3ee-58429c95e9a7",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "91467342-4313-5ec6-b89e-c81225f72120",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "198da24d-84c3-54b6-928d-c158e8d74337",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "91467342-4313-5ec6-b89e-c81225f72120",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "4c0f6b74-7a99-5b6d-b3ee-58429c95e9a7"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, numerical features should be scaled because \"the machine may give more attention to bigger numbers.\" Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].",
+        "validated_answer": "Based on the provided documents, numerical features should be scaled because \"the machine may give more attention to bigger numbers.\" Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 15,
+            "chunk_index": 17,
+            "score": 0.7447
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 476.01,
+        "token_f1": 0.4667
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Numerical features with different scales should be rescaled because a machine may give more attention to bigger numbers. Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].",
+        "validated_answer": "Numerical features with different scales should be rescaled because a machine may give more attention to bigger numbers. Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 15,
+            "chunk_index": 17,
+            "score": 0.7447
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 433.24,
+        "token_f1": 0.4483
+      }
+    },
+    {
+      "query_id": "T17",
+      "slice": "paraphrased",
+      "answerable": true,
+      "context_identical": true,
+      "llm_call_reused": true,
+      "dense_ordered_chunk_ids": [
+        "08850e80-bd75-5803-bbe8-d8321d6fee5f",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d",
+        "0c238be9-fb81-5b5b-b84c-2a77a0be2fdd",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2",
+        "106fbbc8-5b1c-5a07-8c5c-bffe96453d2d"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "08850e80-bd75-5803-bbe8-d8321d6fee5f",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d",
+        "0c238be9-fb81-5b5b-b84c-2a77a0be2fdd",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2",
+        "106fbbc8-5b1c-5a07-8c5c-bffe96453d2d"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided context:\n\n* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. Furthermore, a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52].\n* **How repeating splits solves it:** Cross-validation (which splits data and tests the model more than once) helps check if your model performs consistently [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-fold cross-validation, the data is split into $K$ equal parts, training occurs on $K-1$ folds and testing on the remaining fold, and this process is repeated $K$ times with each fold changing as the test fold. Calculating the average score from these repetitions provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].",
+        "validated_answer": "Based on the provided context:\n\n* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. Furthermore, a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52].\n* **How repeating splits solves it:** Cross-validation (which splits data and tests the model more than once) helps check if your model performs consistently [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-fold cross-validation, the data is split into $K$ equal parts, training occurs on $K-1$ folds and testing on the remaining fold, and this process is repeated $K$ times with each fold changing as the test fold. Calculating the average score from these repetitions provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 48,
+            "chunk_index": 68,
+            "score": 0.7091
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 49,
+            "chunk_index": 69,
+            "score": 0.6818
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 52,
+            "chunk_index": 72,
+            "score": 0.6186
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1024.29,
+        "token_f1": 0.3425
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided context:\n\n* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. Furthermore, a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52].\n* **How repeating splits solves it:** Cross-validation (which splits data and tests the model more than once) helps check if your model performs consistently [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-fold cross-validation, the data is split into $K$ equal parts, training occurs on $K-1$ folds and testing on the remaining fold, and this process is repeated $K$ times with each fold changing as the test fold. Calculating the average score from these repetitions provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].",
+        "validated_answer": "Based on the provided context:\n\n* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. Furthermore, a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52].\n* **How repeating splits solves it:** Cross-validation (which splits data and tests the model more than once) helps check if your model performs consistently [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-fold cross-validation, the data is split into $K$ equal parts, training occurs on $K-1$ folds and testing on the remaining fold, and this process is repeated $K$ times with each fold changing as the test fold. Calculating the average score from these repetitions provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 48,
+            "chunk_index": 68,
+            "score": 0.7091
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 49,
+            "chunk_index": 69,
+            "score": 0.6818
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 52,
+            "chunk_index": 72,
+            "score": 0.6186
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1024.29,
+        "token_f1": 0.3425
+      }
+    },
+    {
+      "query_id": "T18",
+      "slice": "paraphrased",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "91467342-4313-5ec6-b89e-c81225f72120",
+        "64866362-eca4-500b-8497-34a7cbcb33b1",
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "0636aa42-c8a1-5411-bdf6-5877b4fe5e79",
+        "06c2ad14-16e7-561e-b904-a20393cb31fe"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "64866362-eca4-500b-8497-34a7cbcb33b1",
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "91467342-4313-5ec6-b89e-c81225f72120",
+        "0636aa42-c8a1-5411-bdf6-5877b4fe5e79",
+        "06c2ad14-16e7-561e-b904-a20393cb31fe"
+      ],
+      "dense_only": {
+        "raw_answer": "Raw data is prepared before feeding it into a machine learning algorithm because:\n\n* Raw data is often messy, and we need to clean, fix, and prepare it for use in a model [AI___ML_lecture_4.pdf, Page 10].\n* Real-world data is frequently \"dirty\" because it can contain incorrect data (due to faulty instruments, human, computer, or transmission errors) and can be incomplete (lacking attribute values, certain attributes of interest, or containing only aggregate data) [AI___ML_lecture_4.pdf, Page 16].\n* Machines do not understand raw data the way humans do; some features are unhelpful, confusing, or hidden and need to be created, so we want to make the data clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 20].",
+        "validated_answer": "Raw data is prepared before feeding it into a machine learning algorithm because:\n\n* Raw data is often messy, and we need to clean, fix, and prepare it for use in a model [AI___ML_lecture_4.pdf, Page 10].\n* Real-world data is frequently \"dirty\" because it can contain incorrect data (due to faulty instruments, human, computer, or transmission errors) and can be incomplete (lacking attribute values, certain attributes of interest, or containing only aggregate data) [AI___ML_lecture_4.pdf, Page 16].\n* Machines do not understand raw data the way humans do; some features are unhelpful, confusing, or hidden and need to be created, so we want to make the data clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 20].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 20,
+            "chunk_index": 27,
+            "score": 0.7482
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 10,
+            "chunk_index": 11,
+            "score": 0.7438
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 16,
+            "chunk_index": 19,
+            "score": 0.6745
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 867.72,
+        "token_f1": 0.1497
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Raw data is prepared before feeding it into a machine learning model because raw data is often messy, and machines do not understand raw data the way humans do [AI___ML_lecture_4.pdf, Page 10, Page 20]. Specifically, real-world data can be dirty (containing incorrect data due to faulty instruments, human or computer errors, or transmission errors) and incomplete (lacking attribute values, certain attributes of interest, or only containing aggregate data) [AI___ML_lecture_4.pdf, Page 16]. Additionally, some features in the raw data may not be helpful, some can be confusing, and others may be hidden and need to be created [AI___ML_lecture_4.pdf, Page 20]. Therefore, data preprocessing and feature engineering are used to clean, fix, and transform the data so that it is clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 10, Page 17, Page 20].",
+        "validated_answer": "Raw data is prepared before feeding it into a machine learning model because raw data is often messy, and machines do not understand raw data the way humans do. Specifically, real-world data can be dirty (containing incorrect data due to faulty instruments, human or computer errors, or transmission errors) and incomplete (lacking attribute values, certain attributes of interest, or only containing aggregate data) [AI___ML_lecture_4.pdf, Page 16]. Additionally, some features in the raw data may not be helpful, some can be confusing, and others may be hidden and need to be created [AI___ML_lecture_4.pdf, Page 20]. Therefore, data preprocessing and feature engineering are used to clean, fix, and transform the data so that it is clean, useful, and easy for the machine to understand.",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 20,
+            "chunk_index": 27,
+            "score": 0.7482
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 16,
+            "chunk_index": 19,
+            "score": 0.6745
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 2,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1210.21,
+        "token_f1": 0.1412
+      }
+    },
+    {
+      "query_id": "T19",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d",
+        "3af0f8d5-43ce-5947-96e2-2c3e3144ff35",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "3af0f8d5-43ce-5947-96e2-2c3e3144ff35",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d",
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:\n\n*   **Knowledge Base:** Acts as the brain's memory, serving as a repository of facts and rules collected from domain experts [AI__ML_lecture_3.pdf, Page 6, Page 7]. It stores declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].\n*   **Inference Engine:** Acts as the thinker or the logical processing unit that applies reasoning to the knowledge base to derive conclusions [AI__ML_lecture_3.pdf, Page 6, Page 8]. It solves problems using \"if-then\" logic and typically uses forward chaining or backward chaining [AI__ML_lecture_3.pdf, Page 8]. \n*   **Explanation Facility:** Explains the reasoning behind decisions and explains how and why a certain conclusion was reached [AI__ML_lecture_3.pdf, Page 6, Page 14]. It functions like a teacher that justifies answers (e.g., explaining a diagnosis) to build user trust and ensure transparency [AI__ML_lecture_3.pdf, Page 14].",
+        "validated_answer": "Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:\n\n* **Knowledge Base:** Acts as the brain's memory, serving as a repository of facts and rules collected from domain experts. It stores declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].\n* **Inference Engine:** Acts as the thinker or the logical processing unit that applies reasoning to the knowledge base to derive conclusions. It solves problems using \"if-then\" logic and typically uses forward chaining or backward chaining [AI__ML_lecture_3.pdf, Page 8]. \n* **Explanation Facility:** Explains the reasoning behind decisions and explains how and why a certain conclusion was reached. It functions like a teacher that justifies answers (e.g., explaining a diagnosis) to build user trust and ensure transparency [AI__ML_lecture_3.pdf, Page 14].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 14,
+            "chunk_index": 109,
+            "score": 0.7021
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 8,
+            "chunk_index": 97,
+            "score": 0.6965
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 7,
+            "chunk_index": 95,
+            "score": 0.6852
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 3,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1332.83,
+        "token_f1": 0.2673
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:\n\n*   **Knowledge Base:** It acts as a repository for facts and rules collected from domain experts, functioning as the \"brain's memory\" where the expert's knowledge is stored [AI__ML_lecture_3.pdf, Page 7]. It includes declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].\n*   **Inference Engine:** It serves as the logical processing unit (or \"thinker\") that applies reasoning to the knowledge base to derive conclusions [AI__ML_lecture_3.pdf, Page 6, 8]. It uses \"if-then\" logic and logical steps to figure out solutions to problems by drawing conclusions from known facts and rules, supporting both forward chaining and backward chaining [AI__ML_lecture_3.pdf, Page 8, 18].\n*   **Explanation Facility:** It is the part of the system that explains how and why a specific conclusion was reached, acting like a teacher that justifies answers [AI__ML_lecture_3.pdf, Page 14]. This component helps build user trust and ensures transparency [AI__ML_lecture_3.pdf, Page 14].",
+        "validated_answer": "Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:\n\n* **Knowledge Base:** It acts as a repository for facts and rules collected from domain experts, functioning as the \"brain's memory\" where the expert's knowledge is stored [AI__ML_lecture_3.pdf, Page 7]. It includes declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].\n* **Inference Engine:** It serves as the logical processing unit (or \"thinker\") that applies reasoning to the knowledge base to derive conclusions [AI__ML_lecture_3.pdf, Page 6, 8]. It uses \"if-then\" logic and logical steps to figure out solutions to problems by drawing conclusions from known facts and rules, supporting both forward chaining and backward chaining [AI__ML_lecture_3.pdf, Page 8, 18].\n* **Explanation Facility:** It is the part of the system that explains how and why a specific conclusion was reached, acting like a teacher that justifies answers [AI__ML_lecture_3.pdf, Page 14]. This component helps build user trust and ensures transparency [AI__ML_lecture_3.pdf, Page 14].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 14,
+            "chunk_index": 109,
+            "score": 0.7021
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 7,
+            "chunk_index": 95,
+            "score": 0.6852
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 934.85,
+        "token_f1": 0.2477
+      }
+    },
+    {
+      "query_id": "T20",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "fd273b50-cb3e-5b98-835a-ad14e6416114",
+        "73fe1e2d-2317-5fe5-90c1-39822a7b1f26",
+        "dea0fee7-a581-5006-a750-ceebb145b527",
+        "0d0d1550-98b2-52d3-82ed-b49ddbe93916",
+        "e354ae91-50ad-59fd-aab0-173475511029"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "dea0fee7-a581-5006-a750-ceebb145b527",
+        "0d0d1550-98b2-52d3-82ed-b49ddbe93916",
+        "fd273b50-cb3e-5b98-835a-ad14e6416114",
+        "73fe1e2d-2317-5fe5-90c1-39822a7b1f26",
+        "e354ae91-50ad-59fd-aab0-173475511029"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:\n\n*   **Forward Chaining (Data-Driven Reasoning):**\n    *   **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9].\n    *   **Flu Diagnosis Example:** The system begins with known facts entered by the user (the patient has a fever, a headache, and a runny nose) [AI__ML_lecture_3.pdf, Page 9]. It matches these facts with a rule in the knowledge base (*IF fever AND headache AND runny nose, THEN possible flu*) [AI__ML_lecture_3.pdf, Page 9]. When all conditions are met, the rule fires, and the conclusion (\"The patient might have flu\") is added to the known facts [AI__ML_lecture_3.pdf, Page 9].\n\n*   **Backward Chaining (Goal-Driven Reasoning):**\n    *   **Concept:** Starts with a goal and looks for rules that support it, then asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10]. It goes from a suspected disease to checking for symptoms [AI__ML_lecture_3.pdf, Page 8].\n    *   **Flu Diagnosis Example:** The system starts with the goal: \"Is the patient likely to have flu?\" [AI__ML_lecture_3.pdf, Page 10]. It looks for rules supporting this goal and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10].",
+        "validated_answer": "Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:\n\n* **Forward Chaining (Data-Driven Reasoning):**\n * **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9].\n * **Flu Diagnosis Example:** The system begins with known facts entered by the user (the patient has a fever, a headache, and a runny nose) [AI__ML_lecture_3.pdf, Page 9]. It matches these facts with a rule in the knowledge base (*IF fever AND headache AND runny nose, THEN possible flu*) [AI__ML_lecture_3.pdf, Page 9]. When all conditions are met, the rule fires, and the conclusion (\"The patient might have flu\") is added to the known facts [AI__ML_lecture_3.pdf, Page 9].\n\n* **Backward Chaining (Goal-Driven Reasoning):**\n * **Concept:** Starts with a goal and looks for rules that support it, then asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10]. It goes from a suspected disease to checking for symptoms [AI__ML_lecture_3.pdf, Page 8].\n * **Flu Diagnosis Example:** The system starts with the goal: \"Is the patient likely to have flu?\" [AI__ML_lecture_3.pdf, Page 10]. It looks for rules supporting this goal and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 8,
+            "chunk_index": 98,
+            "score": 0.7924
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 9,
+            "chunk_index": 100,
+            "score": 0.7916
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 10,
+            "chunk_index": 102,
+            "score": 0.7765
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1156.54,
+        "token_f1": 0.2418
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:\n\n*   **Forward Chaining (Data-Driven Reasoning):** \n    *   **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9]. It goes from symptoms to disease [AI__ML_lecture_3.pdf, Page 8].\n    *   **Flu Diagnosis Example:** The user enters known facts such as \"The patient has a fever,\" \"The patient has a headache,\" and \"The patient has a runny nose\" [AI__ML_lecture_3.pdf, Page 9]. The system matches these facts with a rule in the knowledge base (*IF fever AND headache AND runny nose, THEN possible flu*) [AI__ML_lecture_3.pdf, Page 9]. When all conditions are true, the rule fires and the conclusion (\"The patient might have flu\") is added to the known facts [AI__ML_lecture_3.pdf, Page 9].\n\n*   **Backward Chaining (Goal-Driven Reasoning):**\n    *   **Concept:** Starts with a goal and goes from a suspected disease to check for symptoms [AI__ML_lecture_3.pdf, Page 8, Page 10]. It looks for rules that support the goal and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10].\n    *   **Flu Diagnosis Example:** The goal is set to \"Is the patient likely to have flu?\" or \"Does the patient have flu?\" [AI__ML_lecture_3.pdf, Page 10].",
+        "validated_answer": "Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:\n\n* **Forward Chaining (Data-Driven Reasoning):** \n * **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9]. It goes from symptoms to disease [AI__ML_lecture_3.pdf, Page 8].\n * **Flu Diagnosis Example:** The user enters known facts such as \"The patient has a fever,\" \"The patient has a headache,\" and \"The patient has a runny nose\" [AI__ML_lecture_3.pdf, Page 9]. The system matches these facts with a rule in the knowledge base (*IF fever AND headache AND runny nose, THEN possible flu*) [AI__ML_lecture_3.pdf, Page 9]. When all conditions are true, the rule fires and the conclusion (\"The patient might have flu\") is added to the known facts [AI__ML_lecture_3.pdf, Page 9].\n\n* **Backward Chaining (Goal-Driven Reasoning):**\n * **Concept:** Starts with a goal and goes from a suspected disease to check for symptoms. It looks for rules that support the goal and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10].\n * **Flu Diagnosis Example:** The goal is set to \"Is the patient likely to have flu?\" or \"Does the patient have flu?\" [AI__ML_lecture_3.pdf, Page 10].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 8,
+            "chunk_index": 98,
+            "score": 0.7924
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 9,
+            "chunk_index": 100,
+            "score": 0.7916
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 10,
+            "chunk_index": 102,
+            "score": 0.7765
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 1,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1231.16,
+        "token_f1": 0.2409
+      }
+    },
+    {
+      "query_id": "T21",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "83e6c067-e754-5ee0-aacd-60705e200e0e",
+        "0636aa42-c8a1-5411-bdf6-5877b4fe5e79",
+        "e3dde8c2-419b-5ca2-8ca3-225ca9d5e81e",
+        "4a605ef8-b682-534a-84b8-8316b5fca212",
+        "64866362-eca4-500b-8497-34a7cbcb33b1"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "0636aa42-c8a1-5411-bdf6-5877b4fe5e79",
+        "64866362-eca4-500b-8497-34a7cbcb33b1",
+        "4a605ef8-b682-534a-84b8-8316b5fca212",
+        "83e6c067-e754-5ee0-aacd-60705e200e0e",
+        "e3dde8c2-419b-5ca2-8ca3-225ca9d5e81e"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, real-world data can be dirty due to the following problems described under data cleaning:\n\n* **Incomplete:** Lacking attribute values, lacking certain attributes of interest, or containing only aggregate data (e.g., Occupation = \" \") [AI___ML_lecture_4.pdf, Page 16].\n* **Noisy:** Containing noise, errors, or outliers (e.g., Salary = \"10\", which is an error) [AI___ML_lecture_4.pdf, Page 16].\n* **Inconsistent:** Containing discrepancies in codes or names (e.g., Age = \"42\", Birthday = \"03/07/2010\"; or a rating system changing from \"1, 2, 3\" to \"A, B, C\") [AI___ML_lecture_4.pdf, Page 16].\n* **Discrepancies between duplicate records** [AI___ML_lecture_4.pdf, Page 16].\n* **Intentional issues:** Such as disguised missing data (e.g., listing \"Jan. 1\" as everyone's birthday) [AI___ML_lecture_4.pdf, Page 16].\n* **Errors caused by instruments, humans, computers, or transmission** [AI___ML_lecture_4.pdf, Page 16].",
+        "validated_answer": "Based on the provided documents, real-world data can be dirty due to the following problems described under data cleaning:\n\n* **Incomplete:** Lacking attribute values, lacking certain attributes of interest, or containing only aggregate data (e.g., Occupation = \" \") [AI___ML_lecture_4.pdf, Page 16].\n* **Noisy:** Containing noise, errors, or outliers (e.g., Salary = \"10\", which is an error) [AI___ML_lecture_4.pdf, Page 16].\n* **Inconsistent:** Containing discrepancies in codes or names (e.g., Age = \"42\", Birthday = \"03/07/2010\"; or a rating system changing from \"1, 2, 3\" to \"A, B, C\") [AI___ML_lecture_4.pdf, Page 16].\n* **Discrepancies between duplicate records** [AI___ML_lecture_4.pdf, Page 16].\n* **Intentional issues:** Such as disguised missing data (e.g., listing \"Jan. 1\" as everyone's birthday) [AI___ML_lecture_4.pdf, Page 16].\n* **Errors caused by instruments, humans, computers, or transmission** [AI___ML_lecture_4.pdf, Page 16].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 16,
+            "chunk_index": 20,
+            "score": 0.7522
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 950.71,
+        "token_f1": 0.3222
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, real-world data can be dirty and presents the following quality problems under data cleaning:\n\n* **Incomplete:** Lacking attribute values, lacking certain attributes of interest, containing only aggregate data, or having missing data (e.g., Occupation = \" \") [AI___ML_lecture_4.pdf, Page 16].\n* **Noisy:** Containing noise, errors, or outliers (e.g., Salary = \"10\" as an error) [AI___ML_lecture_4.pdf, Page 16].\n* **Inconsistent:** Containing discrepancies in codes or names (e.g., Age = \"42\", Birthday = \"03/07/2010\"; rating changing from \"1, 2, 3\" to \"A, B, C\"; discrepancies between duplicate records; or intentional issues like disguised missing data, such as \"Jan. 1 as everyone's birthday\") [AI___ML_lecture_4.pdf, Page 16].\n* **Generally incorrect data:** Including data affected by faulty instruments, human or computer errors, or transmission errors [AI___ML_lecture_4.pdf, Page 16].",
+        "validated_answer": "Based on the provided documents, real-world data can be dirty and presents the following quality problems under data cleaning:\n\n* **Incomplete:** Lacking attribute values, lacking certain attributes of interest, containing only aggregate data, or having missing data (e.g., Occupation = \" \") [AI___ML_lecture_4.pdf, Page 16].\n* **Noisy:** Containing noise, errors, or outliers (e.g., Salary = \"10\" as an error) [AI___ML_lecture_4.pdf, Page 16].\n* **Inconsistent:** Containing discrepancies in codes or names (e.g., Age = \"42\", Birthday = \"03/07/2010\"; rating changing from \"1, 2, 3\" to \"A, B, C\"; discrepancies between duplicate records; or intentional issues like disguised missing data, such as \"Jan. 1 as everyone's birthday\") [AI___ML_lecture_4.pdf, Page 16].\n* **Generally incorrect data:** Including data affected by faulty instruments, human or computer errors, or transmission errors [AI___ML_lecture_4.pdf, Page 16].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 16,
+            "chunk_index": 20,
+            "score": 0.7522
+          }
+        ],
+        "valid_citations_count": 1,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 899.81,
+        "token_f1": 0.3605
+      }
+    },
+    {
+      "query_id": "T22",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "bc899ac1-cd36-5260-9701-f3691ef9677c",
+        "18fb35df-eb8a-5bac-96bd-c44f07388838",
+        "3d843396-6b06-5d83-b483-873a1da3b2b0",
+        "733c5124-015c-56c0-805e-c68205034d39",
+        "a82b8f52-d77f-552b-8e82-f48db3c7e4ea"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "18fb35df-eb8a-5bac-96bd-c44f07388838",
+        "3d843396-6b06-5d83-b483-873a1da3b2b0",
+        "733c5124-015c-56c0-805e-c68205034d39",
+        "a82b8f52-d77f-552b-8e82-f48db3c7e4ea",
+        "bc899ac1-cd36-5260-9701-f3691ef9677c"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, feature selection methods are categorized into three main types: Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]. They can be compared across their approaches and key characteristics as follows:\n\n*   **Filter Methods**\n    *   **Approach:** Selects features based on statistical tests and the intrinsic properties of the data, operating independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n*   **Wrapper Methods**\n    *   **Approach:** Evaluates different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n*   **Embedded Methods**\n    *   **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n    *   **Key Characteristics:** Strikes a balance between performance and computational cost, is model-specific, and automatically selects features during training [AI___ML_lecture_4.pdf, Page 35].",
+        "validated_answer": "Based on the provided documents, feature selection methods are categorized into three main types: Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]. They can be compared across their approaches and key characteristics as follows:\n\n* **Filter Methods**\n * **Approach:** Selects features based on statistical tests and the intrinsic properties of the data, operating independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n * **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n* **Wrapper Methods**\n * **Approach:** Evaluates different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n * **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n* **Embedded Methods**\n * **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n * **Key Characteristics:** Strikes a balance between performance and computational cost, is model-specific, and automatically selects features during training [AI___ML_lecture_4.pdf, Page 35].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 30,
+            "chunk_index": 44,
+            "score": 0.7561
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 33,
+            "chunk_index": 48,
+            "score": 0.7313
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 35,
+            "chunk_index": 51,
+            "score": 0.7261
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 31,
+            "chunk_index": 45,
+            "score": 0.6815
+          }
+        ],
+        "valid_citations_count": 4,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1098.48,
+        "token_f1": 0.2551
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, feature selection methods are categorized into three main types\u2014Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]\u2014which can be compared through their approaches and key characteristics:\n\n*   **Filter Methods**\n    *   **Approach:** Select features based on statistical tests and the intrinsic properties of the data, independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n*   **Wrapper Methods**\n    *   **Approach:** Evaluate different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n*   **Embedded Methods**\n    *   **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n    *   **Key Characteristics:** Provide a balance between performance and computational cost, are model-specific, and automatically select features during training [AI___ML_lecture_4.pdf, Page 35].",
+        "validated_answer": "Based on the provided documents, feature selection methods are categorized into three main types\u2014Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]\u2014which can be compared through their approaches and key characteristics:\n\n* **Filter Methods**\n * **Approach:** Select features based on statistical tests and the intrinsic properties of the data, independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n * **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n* **Wrapper Methods**\n * **Approach:** Evaluate different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n * **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n* **Embedded Methods**\n * **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n * **Key Characteristics:** Provide a balance between performance and computational cost, are model-specific, and automatically select features during training [AI___ML_lecture_4.pdf, Page 35].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 30,
+            "chunk_index": 44,
+            "score": 0.7561
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 33,
+            "chunk_index": 48,
+            "score": 0.7313
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 35,
+            "chunk_index": 51,
+            "score": 0.7261
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 31,
+            "chunk_index": 45,
+            "score": 0.6815
+          }
+        ],
+        "valid_citations_count": 4,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 949.37,
+        "token_f1": 0.2667
+      }
+    },
+    {
+      "query_id": "T23",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "b4dc8213-a355-5afd-9bab-678da6d96092",
+        "020ff6c0-d0af-5811-8aee-dc5fef4e5166",
+        "74642f29-2538-51cc-8140-9afcc7c66175",
+        "be165318-3e98-5662-9952-34b1c86b4d71",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "b4dc8213-a355-5afd-9bab-678da6d96092",
+        "74642f29-2538-51cc-8140-9afcc7c66175",
+        "020ff6c0-d0af-5811-8aee-dc5fef4e5166",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2",
+        "be165318-3e98-5662-9952-34b1c86b4d71"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:\n\n* **A Good Model:** \n  * Learns patterns from the training data and generalizes well to new (unseen) data [AI___ML_lecture_4.pdf, Page 54].\n  * Makes accurate predictions rather than just memorizing [AI___ML_lecture_4.pdf, Page 54].\n\n* **Overfitting:** \n  * Occurs when the model learns too much, including noise and outliers in the training data [AI___ML_lecture_4.pdf, Page 55].\n  * Is too complex and tries to fit everything perfectly [AI___ML_lecture_4.pdf, Page 55].\n  * Performs well on training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n\n* **Underfitting:** \n  * Occurs when the model doesn't learn enough from the training data [AI___ML_lecture_4.pdf, Page 56].\n  * Is too simple and can't capture patterns [AI___ML_lecture_4.pdf, Page 56].\n  * Performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+        "validated_answer": "Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:\n\n* **A Good Model:** \n * Learns patterns from the training data and generalizes well to new (unseen) data [AI___ML_lecture_4.pdf, Page 54].\n * Makes accurate predictions rather than just memorizing [AI___ML_lecture_4.pdf, Page 54].\n\n* **Overfitting:** \n * Occurs when the model learns too much, including noise and outliers in the training data [AI___ML_lecture_4.pdf, Page 55].\n * Is too complex and tries to fit everything perfectly [AI___ML_lecture_4.pdf, Page 55].\n * Performs well on training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n\n* **Underfitting:** \n * Occurs when the model doesn't learn enough from the training data [AI___ML_lecture_4.pdf, Page 56].\n * Is too simple and can't capture patterns [AI___ML_lecture_4.pdf, Page 56].\n * Performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 54,
+            "chunk_index": 75,
+            "score": 0.6948
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 56,
+            "chunk_index": 77,
+            "score": 0.6691
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 55,
+            "chunk_index": 76,
+            "score": 0.6652
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 1066.6,
+        "token_f1": 0.3246
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:\n\n* **A Good Model:** Learns patterns from training data, generalizes well to new (unseen) data, and makes accurate predictions rather than just memorizing [AI___ML_lecture_4.pdf, Page 54].\n* **Overfitting:** Occurs when the model is too complex and learns too much, including noise and outliers in the training data in an attempt to fit everything perfectly. While it performs well on training data, it performs poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n* **Underfitting:** Occurs when the model is too simple and does not learn enough from the training data, meaning it cannot capture patterns. It performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+        "validated_answer": "Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:\n\n* **A Good Model:** Learns patterns from training data, generalizes well to new (unseen) data, and makes accurate predictions rather than just memorizing [AI___ML_lecture_4.pdf, Page 54].\n* **Overfitting:** Occurs when the model is too complex and learns too much, including noise and outliers in the training data in an attempt to fit everything perfectly. While it performs well on training data, it performs poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n* **Underfitting:** Occurs when the model is too simple and does not learn enough from the training data, meaning it cannot capture patterns. It performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+        "valid_citations": [
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 54,
+            "chunk_index": 75,
+            "score": 0.6948
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 56,
+            "chunk_index": 77,
+            "score": 0.6691
+          },
+          {
+            "filename": "AI___ML_lecture_4.pdf",
+            "page_number": 55,
+            "chunk_index": 76,
+            "score": 0.6652
+          }
+        ],
+        "valid_citations_count": 3,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 747.03,
+        "token_f1": 0.3704
+      }
+    },
+    {
+      "query_id": "T24",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "954828a3-e935-57f5-860a-855ae8f79918",
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "8521f78b-ffae-5c98-b4b8-9b8f09290395"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "954828a3-e935-57f5-860a-855ae8f79918",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "8521f78b-ffae-5c98-b4b8-9b8f09290395",
+        "cb9a795f-0095-5907-bc66-375126a568b1"
+      ],
+      "dense_only": {
+        "raw_answer": "Based on the provided documents:\n\n* **What is an Ontology:** An ontology is a structured way to represent knowledge\u2014including concepts (things), properties (features), and relationships between those concepts\u2014in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].\n* **Its four properties:** \n  1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n  2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n  3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n  4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].\n* **Its main challenges:** \n  * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n  * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, or audio [AI__ML_lecture_3.pdf, Page 29].\n  * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].",
+        "validated_answer": "Based on the provided documents:\n\n* **What is an Ontology:** An ontology is a structured way to represent knowledge\u2014including concepts (things), properties (features), and relationships between those concepts\u2014in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].\n* **Its four properties:** \n 1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n 2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n 3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n 4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].\n* **Its main challenges:** \n * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, or audio [AI__ML_lecture_3.pdf, Page 29].\n * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 22,
+            "chunk_index": 123,
+            "score": 0.703
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 29,
+            "chunk_index": 134,
+            "score": 0.7013
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 880.77,
+        "token_f1": 0.2069
+      },
+      "tinybert_rerank": {
+        "raw_answer": "Based on the provided documents:\n\n* **What is an Ontology:** An ontology is a structured way to represent knowledge\u2014including concepts (things), properties (features), and relationships between those concepts\u2014in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].\n* **Its four properties:**\n  1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n  2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n  3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n  4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].\n* **Its main challenges:**\n  * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n  * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, and audio [AI__ML_lecture_3.pdf, Page 29].\n  * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].",
+        "validated_answer": "Based on the provided documents:\n\n* **What is an Ontology:** An ontology is a structured way to represent knowledge\u2014including concepts (things), properties (features), and relationships between those concepts\u2014in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].\n* **Its four properties:**\n 1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n 2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n 3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n 4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].\n* **Its main challenges:**\n * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, and audio [AI__ML_lecture_3.pdf, Page 29].\n * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].",
+        "valid_citations": [
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 22,
+            "chunk_index": 123,
+            "score": 0.703
+          },
+          {
+            "filename": "AI__ML_lecture_3.pdf",
+            "page_number": 29,
+            "chunk_index": 134,
+            "score": 0.7013
+          }
+        ],
+        "valid_citations_count": 2,
+        "unverified_citations_removed": 0,
+        "used_fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 887.31,
+        "token_f1": 0.2069
+      }
+    },
+    {
+      "query_id": "T25",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "198da24d-84c3-54b6-928d-c158e8d74337",
+        "7d86dee6-0063-538e-9ea2-b59381566816",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2",
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "198da24d-84c3-54b6-928d-c158e8d74337",
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2",
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "7d86dee6-0063-538e-9ea2-b59381566816"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 406.72,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 686.27,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T26",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "8bdddcf4-7ef2-5e2a-82d8-e68dadb750c1",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848",
+        "17dd70e9-8be4-56bb-906e-5fd169b34e56",
+        "c0bfbaa5-dda4-5097-b154-a44037e5f63f"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "17dd70e9-8be4-56bb-906e-5fd169b34e56",
+        "c0bfbaa5-dda4-5097-b154-a44037e5f63f",
+        "8bdddcf4-7ef2-5e2a-82d8-e68dadb750c1",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848",
+        "a11d4fc7-057f-5485-911f-862df6aaf169"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 451.69,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 844.33,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T27",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "80c69f13-8875-53d9-a7ab-618d48d51e59",
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "4960fad3-cc17-5a78-a561-1a3454784b2d",
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a",
+        "80c69f13-8875-53d9-a7ab-618d48d51e59",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "a11d4fc7-057f-5485-911f-862df6aaf169"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 424.72,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 441.84,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T28",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "7d86dee6-0063-538e-9ea2-b59381566816",
+        "8bdddcf4-7ef2-5e2a-82d8-e68dadb750c1",
+        "dc614528-ec3e-5766-811a-13ba818234db"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "7d86dee6-0063-538e-9ea2-b59381566816",
+        "dc614528-ec3e-5766-811a-13ba818234db",
+        "8bdddcf4-7ef2-5e2a-82d8-e68dadb750c1"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 633.01,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 552.82,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T29",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "f4e5a86e-493a-53a6-8156-5ef235c26c2e",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "266e5ff2-e26d-59ec-ada1-1e8012cf422a",
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "f4e5a86e-493a-53a6-8156-5ef235c26c2e",
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "266e5ff2-e26d-59ec-ada1-1e8012cf422a"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 456.34,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 366.0,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T30",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "7808168c-3948-5a0d-8193-e7be675d77c2",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd",
+        "6cdf2072-0da7-5b0d-a91f-6e767d6db350",
+        "fbc977d4-ca50-5baf-9333-f5f04a3b4b1a"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "fbc977d4-ca50-5baf-9333-f5f04a3b4b1a",
+        "6cdf2072-0da7-5b0d-a91f-6e767d6db350",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "7808168c-3948-5a0d-8193-e7be675d77c2",
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 402.67,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 345.83,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T31",
+      "slice": "far_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "d8227f21-3eb7-5b91-890f-be27d93e477e",
+        "4893fe80-c695-51fc-bb77-9a580678e399",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "d8227f21-3eb7-5b91-890f-be27d93e477e",
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "4893fe80-c695-51fc-bb77-9a580678e399",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 367.81,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 494.54,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T32",
+      "slice": "far_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "545c9661-ff8f-5da2-9cc9-c25ce991be0c",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "53b5eec0-554c-53a9-8111-69c763b1e21d",
+        "f428dcfb-1fec-5a1b-b636-f2150c2af69d",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "545c9661-ff8f-5da2-9cc9-c25ce991be0c",
+        "a11d4fc7-057f-5485-911f-862df6aaf169"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 361.65,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 411.97,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T33",
+      "slice": "far_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "456eab35-c1e2-57e1-8482-e049423cd1a5",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "7808168c-3948-5a0d-8193-e7be675d77c2",
+        "410c633a-de02-5545-9510-99bf1a4336a3"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "456eab35-c1e2-57e1-8482-e049423cd1a5",
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "f121c0ef-c46e-59e7-a570-78d84b6f7140",
+        "7808168c-3948-5a0d-8193-e7be675d77c2",
+        "410c633a-de02-5545-9510-99bf1a4336a3"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 419.15,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 368.56,
+        "token_f1": null
+      }
+    },
+    {
+      "query_id": "T34",
+      "slice": "far_oos",
+      "answerable": false,
+      "context_identical": false,
+      "llm_call_reused": false,
+      "dense_ordered_chunk_ids": [
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd",
+        "1cfdd17b-60ca-5095-a36e-94c00ff43bee",
+        "018ffeaa-83cb-5400-8136-06c1493daf19",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848"
+      ],
+      "reranked_ordered_chunk_ids": [
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd",
+        "1cfdd17b-60ca-5095-a36e-94c00ff43bee",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848",
+        "a11d4fc7-057f-5485-911f-862df6aaf169",
+        "018ffeaa-83cb-5400-8136-06c1493daf19"
+      ],
+      "dense_only": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 358.4,
+        "token_f1": null
+      },
+      "tinybert_rerank": {
+        "raw_answer": "I could not find this information in the uploaded documents.",
+        "validated_answer": "I could not find this information in the uploaded documents.",
+        "valid_citations": [],
+        "valid_citations_count": 0,
+        "unverified_citations_removed": 0,
+        "used_fallback": true,
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "generation_latency_ms": 744.21,
+        "token_f1": null
+      }
+    }
+  ]
+}

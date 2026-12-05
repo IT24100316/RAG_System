@@ -1,6 +1,9 @@
 from datetime import datetime, timedelta, timezone
 import uuid
 
+from pydantic import ValidationError
+import pytest
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -304,4 +307,85 @@ def test_claim_ownership_guards_and_stale_uploading_recovery():
     assert active_doc is not None and active_doc.status == DocumentStatus.UPLOADING.value
 
     assert DocumentRepository.delete(db, doc_id, expected_claim_id=active_claim) is True
+    db.close()
+
+
+def test_settings_phase_2_5_llm_defaults_and_temperature_validation():
+    settings = Settings(_env_file=None)
+    assert settings.GEMINI_LLM_MODEL == "gemini-3.5-flash-lite"
+    assert settings.LLM_TEMPERATURE == 0.0
+
+    assert Settings(_env_file=None, LLM_TEMPERATURE=2.0).LLM_TEMPERATURE == 2.0
+    assert Settings(_env_file=None, LLM_TEMPERATURE=0.5).LLM_TEMPERATURE == 0.5
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, LLM_TEMPERATURE=-0.1)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, LLM_TEMPERATURE=2.1)
+
+
+def test_list_active_ingestion_runs_filters_and_preserves_valid_runs():
+    db = _create_in_memory_session()
+    doc_uploading = uuid.uuid4()
+    doc_uploaded = uuid.uuid4()
+    doc_failed_initial = uuid.uuid4()
+    doc_indexed = uuid.uuid4()
+    doc_reindexing = uuid.uuid4()
+    doc_failed_reindex = uuid.uuid4()
+    run_indexed = uuid.uuid4()
+    run_reindexing = uuid.uuid4()
+    run_failed_reindex = uuid.uuid4()
+
+    for did in (
+        doc_uploading,
+        doc_uploaded,
+        doc_failed_initial,
+        doc_indexed,
+        doc_reindexing,
+        doc_failed_reindex,
+    ):
+        DocumentRepository.create_uploading(
+            db,
+            document_id=did,
+            filename=f"{did}.pdf",
+            storage_bucket="rag-documents-dev",
+            file_size_bytes=100,
+        )
+
+    DocumentRepository.mark_uploaded(db, doc_uploaded, storage_path="p1")
+    DocumentRepository.mark_uploaded(db, doc_failed_initial, storage_path="p2")
+    DocumentRepository.mark_failed(db, doc_failed_initial, error_message="Initial fail")
+
+    DocumentRepository.mark_uploaded(db, doc_indexed, storage_path="p3")
+    DocumentRepository.mark_indexed(
+        db, doc_indexed, page_count=1, chunk_count=1, active_ingestion_run_id=run_indexed
+    )
+
+    DocumentRepository.mark_uploaded(db, doc_reindexing, storage_path="p4")
+    DocumentRepository.mark_indexed(
+        db, doc_reindexing, page_count=1, chunk_count=1, active_ingestion_run_id=run_reindexing
+    )
+    DocumentRepository.claim_for_processing(db, doc_reindexing)
+
+    DocumentRepository.mark_uploaded(db, doc_failed_reindex, storage_path="p5")
+    DocumentRepository.mark_indexed(
+        db, doc_failed_reindex, page_count=1, chunk_count=1, active_ingestion_run_id=run_failed_reindex
+    )
+    DocumentRepository.claim_for_processing(db, doc_failed_reindex)
+    DocumentRepository.mark_failed(db, doc_failed_reindex, error_message="Re-index fail")
+
+    active = DocumentRepository.list_active_ingestion_runs(db)
+    assert active == {
+        doc_indexed: run_indexed,
+        doc_reindexing: run_reindexing,
+        doc_failed_reindex: run_failed_reindex,
+    }
+
+    DocumentRepository.delete(db, doc_indexed)
+    active_after_delete = DocumentRepository.list_active_ingestion_runs(db)
+    assert doc_indexed not in active_after_delete
+    assert active_after_delete == {
+        doc_reindexing: run_reindexing,
+        doc_failed_reindex: run_failed_reindex,
+    }
     db.close()

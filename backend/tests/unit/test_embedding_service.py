@@ -240,3 +240,74 @@ def test_embed_chunks_invokes_on_batch_complete_callback():
     )
     service.embed_chunks(chunks, on_batch_complete=lambda: callbacks.append("tick"))
     assert callbacks == ["tick", "tick", "tick"]
+
+
+def test_embed_query_success_model_task_type_dims_and_l2_normalization():
+    fake_client = _FakeGenAIClient(
+        lambda **kw: SimpleNamespace(
+            embeddings=[SimpleNamespace(values=_make_raw_vector(2.0, dims=768))]
+        )
+    )
+    service = EmbeddingService(
+        settings=Settings(_env_file=None, GEMINI_API_KEY="query-secret"),
+        client=fake_client,
+    )
+
+    vector = service.embed_query("  What is Forward Chaining?  ")
+
+    assert len(fake_client.models.calls) == 1
+    call = fake_client.models.calls[0]
+    assert call["model"] == "gemini-embedding-001"
+    assert call["contents"] == ["What is Forward Chaining?"]
+    assert call["config"].task_type == "RETRIEVAL_QUERY"
+    assert call["config"].output_dimensionality == 768
+    assert len(vector) == 768
+    norm = math.sqrt(sum(x * x for x in vector))
+    assert math.isclose(norm, 1.0, rel_tol=1e-6, abs_tol=1e-6)
+
+
+@pytest.mark.parametrize("bad_query", ["", "   ", None])
+def test_embed_query_rejects_empty_or_invalid_query_without_api_calls(bad_query):
+    fake_client = _FakeGenAIClient(lambda **kw: SimpleNamespace(embeddings=[]))
+    service = EmbeddingService(
+        settings=Settings(_env_file=None, GEMINI_API_KEY="k"),
+        client=fake_client,
+    )
+
+    with pytest.raises(EmbeddingServiceError, match="non-empty string"):
+        service.embed_query(bad_query)
+    assert fake_client.models.calls == []
+
+
+def test_embed_query_retries_transient_error_and_rejects_bad_vectors():
+    sleeps: list[float] = []
+    attempts = {"count": 0}
+
+    def flaky_query(**kw):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise TimeoutError("503 Service Unavailable")
+        return SimpleNamespace(embeddings=[SimpleNamespace(values=[3.0] + [0.0] * 767)])
+
+    fake_client = _FakeGenAIClient(flaky_query)
+    service = EmbeddingService(
+        settings=Settings(_env_file=None, GEMINI_API_KEY="k"),
+        client=fake_client,
+        max_retries=2,
+        base_retry_delay_sec=0.5,
+        sleep_fn=sleeps.append,
+    )
+    vec = service.embed_query("Explain K-Fold.")
+    assert len(vec) == 768
+    assert math.isclose(vec[0], 1.0, rel_tol=1e-6)
+    assert sleeps == [0.5]
+
+    bad_dim_client = _FakeGenAIClient(
+        lambda **kw: SimpleNamespace(embeddings=[SimpleNamespace(values=[1.0] * 128)])
+    )
+    service_bad = EmbeddingService(
+        settings=Settings(_env_file=None, GEMINI_API_KEY="k"),
+        client=bad_dim_client,
+    )
+    with pytest.raises(EmbeddingServiceError, match="Expected 768-d"):
+        service_bad.embed_query("Explain K-Fold.")

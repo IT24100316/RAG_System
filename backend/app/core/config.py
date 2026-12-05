@@ -47,7 +47,8 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
     EMBEDDING_BATCH_SIZE: int = 20
-    GEMINI_LLM_MODEL: str = ""
+    GEMINI_LLM_MODEL: str = "gemini-3.5-flash-lite"
+    LLM_TEMPERATURE: float = 0.0
 
     # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized in Phase 2.3)
     MAX_UPLOAD_SIZE_MB: int = 20
@@ -85,6 +86,13 @@ class Settings(BaseSettings):
     def empty_str_to_none(cls, value: object) -> object:
         if isinstance(value, str) and value.strip() == "":
             return None
+        return value
+
+    @field_validator("LLM_TEMPERATURE")
+    @classmethod
+    def validate_llm_temperature(cls, value: float) -> float:
+        if not 0.0 <= value <= 2.0:
+            raise ValueError("LLM_TEMPERATURE must be between 0.0 and 2.0.")
         return value
 
 

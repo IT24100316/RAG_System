@@ -10,6 +10,7 @@ from qdrant_client.models import (
     FieldCondition,
     Filter,
     FilterSelector,
+    MatchAny,
     MatchValue,
     PayloadSchemaType,
     PointStruct,
@@ -64,6 +65,20 @@ def build_point_id(
     if isinstance(chunk_index, bool) or not isinstance(chunk_index, int) or chunk_index < 0:
         raise QdrantServiceError("chunk_index must be a non-negative integer.")
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{doc_str}:{run_str}:{chunk_index}"))
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    """Validated vector search hit returned from Qdrant with citation metadata."""
+
+    document_id: str
+    ingestion_run_id: str
+    filename: str
+    page_number: int
+    chunk_index: int
+    total_pages: Optional[int]
+    text: str
+    score: float
 
 
 @dataclass(frozen=True)
@@ -354,3 +369,132 @@ class QdrantVectorStoreService:
         except Exception as exc:
             safe_msg = _sanitize_error(exc, self._settings.QDRANT_API_KEY)
             raise QdrantServiceError(f"Qdrant delete failed: {safe_msg}") from exc
+
+    def _parse_validated_hit(
+        self,
+        point: Any,
+        active_map: dict[str, str],
+    ) -> Optional[RetrievedChunk]:
+        payload = getattr(point, "payload", None)
+        if not isinstance(payload, dict):
+            logger.warning("Skipping Qdrant point %s: missing payload dict.", getattr(point, "id", "?"))
+            return None
+
+        try:
+            doc_id = _normalize_uuid_str(payload.get("document_id"), "document_id")
+            run_id = _normalize_uuid_str(payload.get("ingestion_run_id"), "ingestion_run_id")
+        except QdrantServiceError:
+            logger.warning(
+                "Skipping Qdrant point %s: invalid document_id or ingestion_run_id.",
+                getattr(point, "id", "?"),
+            )
+            return None
+
+        if active_map.get(doc_id) != run_id:
+            logger.warning(
+                "Skipping Qdrant point %s: mismatched (document_id=%s, ingestion_run_id=%s).",
+                getattr(point, "id", "?"),
+                doc_id,
+                run_id,
+            )
+            return None
+
+        filename = payload.get("filename")
+        page_number = payload.get("page_number")
+        chunk_index = payload.get("chunk_index")
+        total_pages = payload.get("total_pages")
+        text = payload.get("text")
+
+        if not isinstance(filename, str) or not filename.strip():
+            logger.warning("Skipping Qdrant point %s: invalid filename.", getattr(point, "id", "?"))
+            return None
+        if isinstance(page_number, bool) or not isinstance(page_number, int) or page_number < 1:
+            logger.warning("Skipping Qdrant point %s: invalid page_number.", getattr(point, "id", "?"))
+            return None
+        if isinstance(chunk_index, bool) or not isinstance(chunk_index, int) or chunk_index < 0:
+            logger.warning("Skipping Qdrant point %s: invalid chunk_index.", getattr(point, "id", "?"))
+            return None
+        if not isinstance(text, str) or not text.strip():
+            logger.warning("Skipping Qdrant point %s: empty or invalid text.", getattr(point, "id", "?"))
+            return None
+        if total_pages is not None and (isinstance(total_pages, bool) or not isinstance(total_pages, int)):
+            total_pages = None
+
+        return RetrievedChunk(
+            document_id=doc_id,
+            ingestion_run_id=run_id,
+            filename=filename,
+            page_number=page_number,
+            chunk_index=chunk_index,
+            total_pages=total_pages,
+            text=text,
+            score=float(getattr(point, "score", 0.0)),
+        )
+
+    def search_similar_chunks(
+        self,
+        query_vector: Sequence[float],
+        *,
+        active_runs: dict[uuid.UUID, uuid.UUID] | dict[str, str],
+        top_k: Optional[int] = None,
+        score_threshold: Optional[float] = None,
+    ) -> list[RetrievedChunk]:
+        """Search Qdrant for Top-K chunks restricted strictly to active (doc_id, run_id) pairs."""
+        expected_size = self.collection_config.vector_size
+        if len(query_vector) != expected_size:
+            raise QdrantServiceError(
+                f"Expected {expected_size}-d query vector, got {len(query_vector)}-d."
+            )
+        vector = [float(x) for x in query_vector]
+        if not all(math.isfinite(x) for x in vector):
+            raise QdrantServiceError("Query vector contains non-finite (NaN/Inf) values.")
+        if not any(x != 0.0 for x in vector):
+            raise QdrantServiceError("Query vector must be non-zero.")
+
+        if not active_runs:
+            return []
+
+        active_map = {
+            _normalize_uuid_str(doc_id, "document_id"): _normalize_uuid_str(
+                run_id, "active_ingestion_run_id"
+            )
+            for doc_id, run_id in active_runs.items()
+        }
+
+        resolved_top_k = top_k if top_k is not None else self._settings.RAG_TOP_K
+        if resolved_top_k <= 0:
+            raise QdrantServiceError("RAG_TOP_K must be a positive integer.")
+        resolved_threshold = (
+            score_threshold if score_threshold is not None else self._settings.RAG_SCORE_THRESHOLD
+        )
+
+        query_filter = Filter(
+            must=[
+                FieldCondition(
+                    key="ingestion_run_id",
+                    match=MatchAny(any=list(active_map.values())),
+                )
+            ]
+        )
+
+        client = self._get_client()
+        try:
+            response = client.query_points(
+                collection_name=self.collection_name,
+                query=vector,
+                query_filter=query_filter,
+                limit=resolved_top_k,
+                score_threshold=resolved_threshold,
+                with_payload=True,
+            )
+        except Exception as exc:
+            safe_msg = _sanitize_error(exc, self._settings.QDRANT_API_KEY)
+            raise QdrantServiceError(f"Qdrant search failed: {safe_msg}") from exc
+
+        points = getattr(response, "points", None) or []
+        results: list[RetrievedChunk] = []
+        for point in points:
+            hit = self._parse_validated_hit(point, active_map)
+            if hit is not None:
+                results.append(hit)
+        return results

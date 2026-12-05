@@ -369,6 +369,19 @@ class DocumentRepository:
         return list(db.scalars(stmt).all())
 
     @staticmethod
+    def list_active_ingestion_runs(db: Session) -> dict[uuid.UUID, uuid.UUID]:
+        """Return {document_id: active_ingestion_run_id} for all searchable documents."""
+        stmt = select(Document.id, Document.active_ingestion_run_id).where(
+            Document.active_ingestion_run_id.is_not(None)
+        )
+        rows = db.execute(stmt).all()
+        return {
+            row.id: row.active_ingestion_run_id
+            for row in rows
+            if row.active_ingestion_run_id is not None
+        }
+
+    @staticmethod
     def _get_or_raise(db: Session, document_id: uuid.UUID) -> Document:
         document = db.get(Document, document_id)
         if document is None:

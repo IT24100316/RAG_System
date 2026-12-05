@@ -128,29 +128,25 @@ class EmbeddingService:
             msg = msg.replace(self._api_key, "[REDACTED]")
         return msg
 
-    def _embed_batch_with_retry(self, batch: Sequence[TextChunk]) -> list[list[float]]:
+    def _embed_texts_with_retry(
+        self,
+        *,
+        texts: Sequence[str],
+        config: types.EmbedContentConfig,
+    ) -> list[list[float]]:
         client = self._get_client()
-        texts = [c.text for c in batch]
-        filenames = {c.filename for c in batch}
-        title = next(iter(filenames)) if len(filenames) == 1 else None
-        config = types.EmbedContentConfig(
-            task_type="RETRIEVAL_DOCUMENT",
-            output_dimensionality=self.dimensions,
-            title=title,
-        )
-
         last_exc: Optional[Exception] = None
         for attempt in range(self.max_retries + 1):
             try:
                 response = client.models.embed_content(
                     model=self.model,
-                    contents=texts,
+                    contents=list(texts),
                     config=config,
                 )
                 embeddings = getattr(response, "embeddings", None) or []
-                if len(embeddings) != len(batch):
+                if len(embeddings) != len(texts):
                     raise EmbeddingServiceError(
-                        f"Expected {len(batch)} embeddings from Gemini API, received {len(embeddings)}."
+                        f"Expected {len(texts)} embeddings from Gemini API, received {len(embeddings)}."
                     )
 
                 normalized: list[list[float]] = []
@@ -188,6 +184,17 @@ class EmbeddingService:
 
         raise EmbeddingServiceError(f"Gemini embedding failed: {self._sanitize_error(last_exc)}")
 
+    def _embed_batch_with_retry(self, batch: Sequence[TextChunk]) -> list[list[float]]:
+        texts = [c.text for c in batch]
+        filenames = {c.filename for c in batch}
+        title = next(iter(filenames)) if len(filenames) == 1 else None
+        config = types.EmbedContentConfig(
+            task_type="RETRIEVAL_DOCUMENT",
+            output_dimensionality=self.dimensions,
+            title=title,
+        )
+        return self._embed_texts_with_retry(texts=texts, config=config)
+
     def embed_chunks(
         self,
         chunks: Sequence[TextChunk],
@@ -207,3 +214,15 @@ class EmbeddingService:
             if on_batch_complete is not None:
                 on_batch_complete()
         return results
+
+    def embed_query(self, query_text: str) -> list[float]:
+        """Embed a user question with RETRIEVAL_QUERY, 768 dimensions, and L2 normalization."""
+        if not isinstance(query_text, str) or not query_text.strip():
+            raise EmbeddingServiceError("Query text must be a non-empty string.")
+
+        cleaned = query_text.strip()
+        config = types.EmbedContentConfig(
+            task_type="RETRIEVAL_QUERY",
+            output_dimensionality=self.dimensions,
+        )
+        return self._embed_texts_with_retry(texts=[cleaned], config=config)[0]

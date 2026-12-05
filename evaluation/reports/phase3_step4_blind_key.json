@@ -1,0 +1,141 @@
+{
+  "seed": 42,
+  "assignments": {
+    "T01": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T02": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T03": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T04": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T05": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T06": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T07": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T08": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T09": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T10": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T11": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T12": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T13": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T14": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T15": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T16": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T17": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T18": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T19": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T20": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T21": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T22": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T23": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T24": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T25": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T26": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T27": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T28": {
+      "candidate_a": "dense_only",
+      "candidate_b": "tinybert_rerank"
+    },
+    "T29": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T30": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T31": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T32": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T33": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    },
+    "T34": {
+      "candidate_a": "tinybert_rerank",
+      "candidate_b": "dense_only"
+    }
+  }
+}
