@@ -1,0 +1,189 @@
+{
+  "dataset_name": "IT2011_ML_Lecture_3_4_Phase3_Holdout_Blind",
+  "version": "3.0",
+  "source_collection": "eval_chunking_a_300_50",
+  "questions": [
+    {
+      "id": "BH01",
+      "split": "holdout",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is the difference between a parameter and a hyperparameter in machine learning?",
+      "expected_answer": "A parameter is learned by the model from the data (such as weights in linear regression), whereas a hyperparameter is a setting defined before training that can be tuned to improve model performance.",
+      "relevant_chunk_ids": [
+        "fbc977d4-ca50-5baf-9333-f5f04a3b4b1a",
+        "7808168c-3948-5a0d-8193-e7be675d77c2"
+      ]
+    },
+    {
+      "id": "BH02",
+      "split": "holdout",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What four factors should be considered when selecting a machine learning model?",
+      "expected_answer": "The problem type (Classification, Regression, or Clustering), how much data is available, whether the model needs to be explainable, and whether accuracy or speed is preferred.",
+      "relevant_chunk_ids": [
+        "6d37f7f2-94dc-5e63-876b-366ff3640868"
+      ]
+    },
+    {
+      "id": "BH03",
+      "split": "holdout",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is Feature Engineering and where does it sit in the Machine Learning pipeline?",
+      "expected_answer": "Feature Engineering is the process of transforming raw data into meaningful features to improve model performance; in the ML pipeline, it comes after data preprocessing and before model training.",
+      "relevant_chunk_ids": [
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "d8832a60-481f-5843-92ab-75539a064dd7"
+      ]
+    },
+    {
+      "id": "BH04",
+      "split": "holdout",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "How does WebMD's symptom checker illustrate the User Interface component of an Expert System?",
+      "expected_answer": "Users click checkboxes for symptoms in the interface, and the system provides likely diagnoses as a communication bridge between the user and the expert system.",
+      "relevant_chunk_ids": [
+        "485b0ad2-445c-5658-bd1f-b2141dd54894",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2"
+      ]
+    },
+    {
+      "id": "BH05",
+      "split": "holdout",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "How does Model-Based Selection work with Random Forest and the .feature importances attribute?",
+      "expected_answer": "You train a model such as Random Forest, access its .feature importances attribute to see which features were most helpful, and remove features with low importance.",
+      "relevant_chunk_ids": [
+        "f4e5a86e-493a-53a6-8156-5ef235c26c2e",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "e0e7fd42-5ddf-5372-a861-c47d23eff9cb"
+      ]
+    },
+    {
+      "id": "BH06",
+      "split": "holdout",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "Which two books and authors are recommended under Further Reading and Resources in Lecture 4?",
+      "expected_answer": "Hands-On ML with Scikit-Learn & TensorFlow by Aurélien Géron, and Pattern Recognition and Machine Learning by Christopher Bishop.",
+      "relevant_chunk_ids": [
+        "e46a9ec1-1394-594d-9cdb-717e9c9e6ab0"
+      ]
+    },
+    {
+      "id": "BH07",
+      "split": "holdout",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "How do structured knowledge representations help computers go beyond reading plain words to share meaning across different software?",
+      "expected_answer": "Ontologies give meaning to data by representing relationships and structure, enable reasoning to infer new facts from existing ones, and provide semantic interoperability so data is sharable and understandable across systems.",
+      "relevant_chunk_ids": [
+        "8521f78b-ffae-5c98-b4b8-9b8f09290395"
+      ]
+    },
+    {
+      "id": "BH08",
+      "split": "holdout",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why is a dataset column where nearly every record has the exact same value removed before training, and how is it filtered out?",
+      "expected_answer": "A constant or near-constant column carries little information for prediction; Variance Threshold calculates each feature's variance and removes any feature whose variance is below a user-defined threshold (default 0).",
+      "relevant_chunk_ids": [
+        "8b6d1693-98db-5edd-a751-8376ab8ccde8",
+        "2fa38a64-2f23-5932-8b5b-81090dcbd4ac"
+      ]
+    },
+    {
+      "id": "BH09",
+      "split": "holdout",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why is strong performance on training examples insufficient to judge a model, and what questions does proper testing answer?",
+      "expected_answer": "A model that performs well on training data may fail on new data, so it must be evaluated on unseen test data to check whether it is accurate, whether it makes too many mistakes, and whether it works well across all types of data.",
+      "relevant_chunk_ids": [
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2",
+        "be165318-3e98-5662-9952-34b1c86b4d71"
+      ]
+    },
+    {
+      "id": "BH10",
+      "split": "holdout",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "What techniques are taught in Lecture 4 for handling missing values and converting categorical data during preprocessing?",
+      "expected_answer": "Missing values can be filled with the mean, filled with zero or 'unknown', or the row can be dropped; categorical data is converted using Label Encoding, One-Hot Encoding, or Target Encoding (replacing categories with the mean of the target variable).",
+      "relevant_chunk_ids": [
+        "80c69f13-8875-53d9-a7ab-618d48d51e59",
+        "e74b3048-f270-57f6-b7e9-c09365f327f2",
+        "63652a33-2595-54f0-a3ab-de77c53491ac"
+      ]
+    },
+    {
+      "id": "BH11",
+      "split": "holdout",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "How do the Library Catalog and Family Tree analogies in Lecture 3 illustrate how ontologies organize and infer knowledge?",
+      "expected_answer": "The Library Catalog (Dewey Decimal System) shows how classifying items into related categories makes knowledge easy to search and retrieve; the Family Tree shows classes, instances, and relationships (like hasSibling) that let a system infer unstated facts such as John and Anna sharing a mother.",
+      "relevant_chunk_ids": [
+        "ae030628-c83b-573b-bf19-5b0b8e7115e8",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "d8227f21-3eb7-5b91-890f-be27d93e477e",
+        "4893fe80-c695-51fc-bb77-9a580678e399"
+      ]
+    },
+    {
+      "id": "BH12",
+      "split": "holdout",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "How does Mutual Information differ from correlation in feature selection, and when is it especially useful?",
+      "expected_answer": "Mutual Information measures shared information between a feature and the target and captures both linear and non-linear dependencies (unlike correlation, which only captures linear relationships); it works for both categorical and numerical data and is especially useful when the target has a non-linear relationship with input features.",
+      "relevant_chunk_ids": [
+        "ad7354ba-f0df-593f-8125-070b14d14781",
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7",
+        "73c3bcf3-e3a2-540d-9a70-c65b1961071a"
+      ]
+    },
+    {
+      "id": "BH13",
+      "split": "holdout",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How does the backpropagation through time (BPTT) algorithm update weights in a Recurrent Neural Network?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "BH14",
+      "split": "holdout",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "What is the difference between Q-learning and SARSA in reinforcement learning?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "BH15",
+      "split": "holdout",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "How does the TCP three-way handshake establish a reliable network connection?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "BH16",
+      "split": "holdout",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "What are the main architectural differences between Romanesque and Gothic cathedrals?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    }
+  ]
+}

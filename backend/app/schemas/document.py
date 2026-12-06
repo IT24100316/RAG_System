@@ -16,6 +16,9 @@ class DocumentResponse(BaseModel):
     file_size_bytes: int
     page_count: Optional[int] = None
     chunk_count: int
+    active_ingestion_run_id: Optional[uuid.UUID] = None
+    processing_claim_id: Optional[uuid.UUID] = None
+    processing_heartbeat_at: Optional[datetime] = None
     status: str
     error_message: Optional[str] = None
     created_at: datetime
@@ -29,3 +32,12 @@ class DocumentListResponse(BaseModel):
 
     documents: List[DocumentResponse]
     total: int
+
+
+class DocumentDeleteResponse(BaseModel):
+    """Confirmation payload after deleting a document and its associated resources."""
+
+    document_id: uuid.UUID
+    filename: str
+    status: str = "deleted"
+    detail: str

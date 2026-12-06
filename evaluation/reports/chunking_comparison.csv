@@ -1,0 +1,5 @@
+experiment_id,chunk_size,chunk_overlap,total_chunks,indexing_time_sec,precision_at_5,recall_at_5,mrr,avg_relevant_score,avg_max_oos_score,avg_key_point_coverage,oos_fallback_accuracy
+A,300,50,140,4.29,0.4,1.0,0.975,0.7228,0.5261,0.5108,1.0
+B,500,100,103,4.19,0.31,1.0,0.975,0.7311,0.5265,0.415,1.0
+C,800,150,96,2.12,0.29,1.0,0.975,0.734,0.5265,,
+D,1000,200,96,2.13,0.29,1.0,0.975,0.734,0.5265,,

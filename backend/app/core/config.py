@@ -41,18 +41,23 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION_NAME: str = "document_chunks"
     QDRANT_VECTOR_SIZE: int = 768
     QDRANT_DISTANCE_METRIC: str = "Cosine"
+    QDRANT_UPSERT_BATCH_SIZE: int = 64
 
     # Gemini API (Verified in Sub-Phase 2.3/2.4)
     GEMINI_API_KEY: str = ""
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
-    GEMINI_LLM_MODEL: str = ""
+    EMBEDDING_BATCH_SIZE: int = 20
+    GEMINI_LLM_MODEL: str = "gemini-3.5-flash-lite"
+    LLM_TEMPERATURE: float = 0.0
 
-    # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized after Phase 2.3)
+    # Ingestion & Basic RAG Settings (CHUNK_SIZE/OVERLAP finalized in Phase 2.3)
     MAX_UPLOAD_SIZE_MB: int = 20
-    CHUNK_SIZE: Optional[int] = None
-    CHUNK_OVERLAP: Optional[int] = None
+    CHUNK_SIZE: Optional[int] = 300
+    CHUNK_OVERLAP: Optional[int] = 50
+    STALE_UPLOADING_TIMEOUT_MINUTES: int = 5
+    STALE_PROCESSING_TIMEOUT_MINUTES: int = 15
     RAG_TOP_K: int = 5
-    RAG_SCORE_THRESHOLD: Optional[float] = None
+    RAG_SCORE_THRESHOLD: Optional[float] = 0.60
 
     STORAGE_DIR: str = str(BASE_DIR.parent / "storage" / "documents")
 
@@ -81,6 +86,13 @@ class Settings(BaseSettings):
     def empty_str_to_none(cls, value: object) -> object:
         if isinstance(value, str) and value.strip() == "":
             return None
+        return value
+
+    @field_validator("LLM_TEMPERATURE")
+    @classmethod
+    def validate_llm_temperature(cls, value: float) -> float:
+        if not 0.0 <= value <= 2.0:
+            raise ValueError("LLM_TEMPERATURE must be between 0.0 and 2.0.")
         return value
 
 

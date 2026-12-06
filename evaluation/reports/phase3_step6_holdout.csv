@@ -1,0 +1,17 @@
+query_id,slice,answerable,max_dense_score,surviving_chunks_count,llm_called,used_fallback,token_f1,valid_citations_count,unverified_citations_removed
+BH01,direct,True,0.7355,5,True,False,0.58,1,0
+BH02,direct,True,0.7702,5,True,False,0.3564,1,0
+BH03,direct,True,0.7233,5,True,False,0.4404,2,0
+BH04,keyword_identifier,True,0.7426,5,True,False,0.459,1,0
+BH05,keyword_identifier,True,0.7744,5,True,False,0.3519,1,0
+BH06,keyword_identifier,True,0.7727,5,True,False,0.5676,1,0
+BH07,paraphrased,True,0.6677,5,True,False,0.4045,1,1
+BH08,paraphrased,True,0.7439,5,True,False,0.3866,1,0
+BH09,paraphrased,True,0.6948,5,True,False,0.3605,2,0
+BH10,multi_chunk,True,0.7645,5,True,False,0.3509,2,2
+BH11,multi_chunk,True,0.7687,5,True,False,0.3564,2,0
+BH12,multi_chunk,True,0.7447,5,True,False,0.383,1,0
+BH13,near_domain_oos,False,0.5486,0,False,True,,0,0
+BH14,near_domain_oos,False,0.529,0,False,True,,0,0
+BH15,far_oos,False,0.4998,0,False,True,,0,0
+BH16,far_oos,False,0.4558,0,False,True,,0,0

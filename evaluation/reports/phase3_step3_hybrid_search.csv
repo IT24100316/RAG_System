@@ -1,0 +1,9 @@
+method_label,strategy,precision_at_5,recall_at_5,mrr,hit_at_5,ndcg_at_5,keyword_recall_at_5,keyword_mrr,false_rejected_count,oos_rejection_rate,near_domain_oos_rejection_rate,far_oos_rejection_rate,avg_answerable_chunks
+1a_dense_p32_repro,top10_cos>=0.60_top5,0.3833,0.8819,0.9167,1.0,0.8671,1.0,1.0,0,0.9,0.8333,1.0,4.75
+1b_dense_top20_thresholded,top20_cos>=0.60_top5,0.3833,0.8819,0.9167,1.0,0.8671,1.0,1.0,0,0.9,0.8333,1.0,4.75
+2_exact_bm25,chunk_thr>=7.3125,0.2917,0.7257,0.7951,0.9583,0.6788,0.9286,0.8929,1,0.7,0.6667,0.75,4.42
+3_qdrant_sparse,chunk_thr>=6.7736,0.3,0.7396,0.7875,1.0,0.6837,0.9286,0.8857,0,0.6,0.5,0.75,4.46
+4_dense_qdrant_sparse_rrf_best_A,A_rrf_chunk_thr>=0.0,0.3583,0.8472,0.9236,1.0,0.8365,1.0,1.0,0,0.0,0.0,0.0,5.0
+4_dense_qdrant_sparse_rrf_best_B,B_gate_dense<0.65_lex<16.5629,0.3583,0.8472,0.9236,1.0,0.8365,1.0,1.0,0,1.0,1.0,1.0,5.0
+5_dense_exact_bm25_py_rrf60_best_A,A_rrf_chunk_thr>=0.0274,0.3417,0.8125,0.9271,1.0,0.82,1.0,1.0,0,0.1,0.1667,0.0,4.75
+5_dense_exact_bm25_py_rrf60_best_B,B_gate_dense<0.65_lex<16.0341,0.3417,0.8125,0.9271,1.0,0.82,1.0,1.0,0,1.0,1.0,1.0,5.0

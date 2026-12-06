@@ -2,15 +2,25 @@ from unittest.mock import MagicMock, patch
 import uuid
 
 from fastapi.testclient import TestClient
+import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.api.routes.documents import get_storage_service
+from app.api.routes.documents import (
+    get_db_session_factory,
+    get_ingestion_service,
+    get_storage_service,
+)
 from app.database.session import Base, get_db
 from app.main import app
 from app.models.document import DocumentStatus
-from app.services.storage_service import StorageServiceError, build_storage_path, sanitize_filename
+from app.services.storage_service import (
+    StorageService,
+    StorageServiceError,
+    build_storage_path,
+    sanitize_filename,
+)
 
 
 def _make_test_client(mock_storage: MagicMock) -> TestClient:
@@ -31,6 +41,8 @@ def _make_test_client(mock_storage: MagicMock) -> TestClient:
 
     app.dependency_overrides[get_db] = override_get_db
     app.dependency_overrides[get_storage_service] = lambda: mock_storage
+    app.dependency_overrides[get_ingestion_service] = lambda: MagicMock()
+    app.dependency_overrides[get_db_session_factory] = lambda: TestingSessionLocal
     return TestClient(app)
 
 
@@ -153,3 +165,23 @@ def test_upload_rolls_back_storage_if_db_mark_uploaded_fails():
         mock_storage.delete_pdf.assert_called_once()
     finally:
         app.dependency_overrides.clear()
+
+
+def test_storage_service_explicit_and_invalid_bucket_selection():
+    mock_client = MagicMock()
+    bucket_proxy = MagicMock()
+    bucket_proxy.download.return_value = b"%PDF-1.4"
+    mock_client.storage.from_.return_value = bucket_proxy
+
+    service = StorageService(client=mock_client)
+    data = service.download_pdf("documents/1/a.pdf", bucket="custom-bucket")
+    assert data == b"%PDF-1.4"
+    mock_client.storage.from_.assert_called_with("custom-bucket")
+
+    service.delete_pdf("documents/1/a.pdf", bucket="custom-bucket")
+    bucket_proxy.remove.assert_called_once_with(["documents/1/a.pdf"])
+
+    with pytest.raises(StorageServiceError, match="non-empty string"):
+        service.download_pdf("documents/1/a.pdf", bucket="   ")
+    with pytest.raises(StorageServiceError, match="non-empty string"):
+        service.delete_pdf("documents/1/a.pdf", bucket="")

@@ -12,3 +12,8 @@ httpx==0.28.1
 
 python-multipart==0.0.20
 supabase==2.34.1
+pymupdf==1.25.5
+langchain-text-splitters==0.3.8
+langchain-core==0.3.59
+google-genai==1.15.0
+ipykernel==6.29.5

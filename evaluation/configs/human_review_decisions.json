@@ -1,0 +1,15 @@
+{
+  "Q07": {
+    "no improvement over time": {
+      "required_phrase_in_answer": "do not improve with experience",
+      "decision": "accepted_human_review",
+      "reviewer_note": "Verified against Lecture 3 p.20 ('no improvement over time') and p.30 ('don't improve with experience')."
+    }
+  },
+  "Q17": {
+    "shared information": {
+      "decision": "rejected_human_review",
+      "reviewer_note": "Saved answers only mention 'mutual information' and omit 'shared information' from Lecture 4 p.25."
+    }
+  }
+}

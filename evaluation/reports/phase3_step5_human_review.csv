@@ -1,0 +1,358 @@
+query_id,slice,answerable,is_identical_control,question,expected_answer,candidate_a_raw_answer,candidate_b_raw_answer,candidate_c_raw_answer,a_correctness_1_to_5,a_relevance_1_to_5,a_completeness_1_to_5,a_groundedness_1_to_5,b_correctness_1_to_5,b_relevance_1_to_5,b_completeness_1_to_5,b_groundedness_1_to_5,c_correctness_1_to_5,c_relevance_1_to_5,c_completeness_1_to_5,c_groundedness_1_to_5,a_oos_fallback_correct_yes_no,a_oos_unsupported_claims_yes_no,b_oos_fallback_correct_yes_no,b_oos_unsupported_claims_yes_no,c_oos_fallback_correct_yes_no,c_oos_unsupported_claims_yes_no,best_preference,reviewer_notes
+T01,direct,True,False,What are the five key components of an Expert System?,"Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface.","Based on the provided documents, the key components of an expert system include:
+
+1. **Knowledge Base:** Stores facts and rules (the brain) [AI__ML_lecture_3.pdf, Page 6].
+2. **Inference Engine:** Applies rules to facts (the thinker) [AI__ML_lecture_3.pdf, Page 6].
+3. **User Interface:** Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].
+4. **Explanation Facility:** Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].
+5. **Developer Interface** (also referred to as the Knowledge Acquisition Module): Helps experts and engineers input, update, add, or remove knowledge [AI__ML_lecture_3.pdf, Page 6, Page 13].
+
+*(Note: The documents also mention ""External Interfaces (optional)"" as an optional component [AI__ML_lecture_3.pdf, Page 16].)*","Based on the provided documents, the key components of an Expert System are:
+
+1. **Knowledge Base** [AI__ML_lecture_3.pdf, Page 6]
+2. **Inference Engine** [AI__ML_lecture_3.pdf, Page 6]
+3. **User Interface** [AI__ML_lecture_3.pdf, Page 6]
+4. **Explanation Facility** [AI__ML_lecture_3.pdf, Page 6]
+5. **Developer Interface** (also referred to as the Knowledge Acquisition Module) [AI__ML_lecture_3.pdf, Page 6, Page 13]","Based on the provided documents, the key components of an Expert System are:
+
+1. **Knowledge Base**: Stores facts and rules (the brain) [AI__ML_lecture_3.pdf, Page 6, Page 7].
+2. **Inference Engine**: Applies rules to facts (the thinker) [AI__ML_lecture_3.pdf, Page 6].
+3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].
+4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].
+5. **Developer Interface** (also referred to as the Knowledge Acquisition Module): Helps experts and engineers input and update knowledge [AI__ML_lecture_3.pdf, Page 6, Page 13].",,,,,,,,,,,,,,,,,,,,
+T02,direct,True,False,What is an Expert System and how does it reach conclusions?,An Expert System simulates human expert decision-making in a specific domain by following if-then rules based on stored expert knowledge.,"An **Expert System** is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain (such as medicine, engineering, or finance) [AI__ML_lecture_3.pdf, Page 3]. 
+
+It reaches conclusions by following ""if-then"" rules based on expert knowledge stored within its system [AI__ML_lecture_3.pdf, Page 3, Page 8]. Specifically, reasoning in expert systems involves drawing conclusions from known facts and rules using logical steps handled by the **Inference Engine** (the logical processing unit/thinker component that applies reasoning to the knowledge base) [AI__ML_lecture_3.pdf, Page 6, Page 18, Page 8]. This reasoning process uses ""if-then"" logic and can support techniques such as **Forward Chaining** (moving from symptoms to disease) and **Backward Chaining** [AI__ML_lecture_3.pdf, Page 8].","An **Expert System** is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3]. 
+
+It reaches conclusions by following ""if-then"" rules based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. Specifically, reasoning in expert systems is the process of drawing conclusions from known facts and rules using an **Inference Engine** (the system's logical processing unit or thinker) [AI__ML_lecture_3.pdf, Page 6, Page 8, Page 18]. The inference engine applies logical steps to figure out solutions and typically uses techniques like **Forward Chaining** (moving from symptoms to disease) and **Backward Chaining** [AI__ML_lecture_3.pdf, Page 8, Page 18].","An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain, such as medicine, engineering, or finance [AI__ML_lecture_3.pdf, Page 3]. 
+
+It reaches conclusions by following if-then rules based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3]. Specifically, reasoning in expert systems involves drawing conclusions from known facts and rules using an Inference Engine, which is the logical processing unit (or the ""thinker"") that applies reasoning to the knowledge base to derive conclusions using ""if-then"" logic [AI__ML_lecture_3.pdf, Page 6, 8, 18].",,,,,,,,,,,,,,,,,,,,
+T03,direct,True,True,"How do Data, Information, and Knowledge differ according to Lecture 3?","Data are raw facts (e.g., 98.6), Information is organized data (e.g., Temperature = 98.6°F), and Knowledge is meaningful insights (e.g., 98.6°F is a normal body temperature).","According to Lecture 3, data, information, and knowledge differ in the following ways:
+
+* **Data:** Defined as raw facts (e.g., “98.6”) [AI__ML_lecture_3.pdf, Page 4].
+* **Information:** Defined as organized data (e.g., “Temperature = 98.6°F”) [AI__ML_lecture_3.pdf, Page 4].
+* **Knowledge:** Defined as meaningful insights (e.g., “98.6°F is a normal body temperature”) [AI__ML_lecture_3.pdf, Page 4].","According to Lecture 3, data, information, and knowledge differ in the following ways:
+
+* **Data:** Defined as raw facts (e.g., “98.6”) [AI__ML_lecture_3.pdf, Page 4].
+* **Information:** Defined as organized data (e.g., “Temperature = 98.6°F”) [AI__ML_lecture_3.pdf, Page 4].
+* **Knowledge:** Defined as meaningful insights (e.g., “98.6°F is a normal body temperature”) [AI__ML_lecture_3.pdf, Page 4].","According to Lecture 3, data, information, and knowledge differ in the following ways:
+
+* **Data:** Defined as raw facts (e.g., “98.6”) [AI__ML_lecture_3.pdf, Page 4].
+* **Information:** Defined as organized data (e.g., “Temperature = 98.6°F”) [AI__ML_lecture_3.pdf, Page 4].
+* **Knowledge:** Defined as meaningful insights (e.g., “98.6°F is a normal body temperature”) [AI__ML_lecture_3.pdf, Page 4].",,,,,,,,,,,,,,,,,,,,
+T04,direct,True,False,What is Working Memory (Fact Base) in an Expert System?,Temporary memory that stores current facts during a reasoning session and is used by the inference engine to track reasoning progress.,"Based on the provided documents, Working Memory (Fact Base) is defined as:
+
+* **What it is:** A temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15].
+* **Its purpose:** Used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15].
+* **Real-World Example:** When diagnosing a patient, it stores entered symptoms such as “fever,” “headache,” and “nausea” [AI__ML_lecture_3.pdf, Page 15].","Based on the provided documents, Working Memory (Fact Base) is defined as a temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15]. It is used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15]. For example, when diagnosing a patient, the working memory stores entered symptoms such as “fever,” “headache,” and “nausea” [AI__ML_lecture_3.pdf, Page 15].","Based on the provided documents, Working Memory (Fact Base) is defined as a temporary memory that stores current facts during a reasoning session [AI__ML_lecture_3.pdf, Page 15]. It is used by the inference engine to track the progress of reasoning [AI__ML_lecture_3.pdf, Page 15]. 
+
+For example, when diagnosing a patient, the working memory stores entered symptoms such as “fever,” “headache,” and “nausea” [AI__ML_lecture_3.pdf, Page 15].",,,,,,,,,,,,,,,,,,,,
+T05,direct,True,False,What is a Machine Learning Pipeline and what four things does it help automate and streamline?,"A sequence of steps transforming raw data into predictions; it automates and streamlines Data flow, Model building, Evaluation, and Deployment.","Based on the provided documents:
+
+* **Definition of a Machine Learning Pipeline:** A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4].
+* **Four things it helps automate and streamline:**
+  1. Data flow [AI___ML_lecture_4.pdf, Page 4]
+  2. Model building [AI___ML_lecture_4.pdf, Page 4]
+  3. Evaluation [AI___ML_lecture_4.pdf, Page 4]
+  4. Deployment [AI___ML_lecture_4.pdf, Page 4]","Based on the provided documents, a Machine Learning Pipeline is defined as a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4]. 
+
+It helps automate and streamline the following four things:
+1. Data flow [AI___ML_lecture_4.pdf, Page 4]
+2. Model building [AI___ML_lecture_4.pdf, Page 4]
+3. Evaluation [AI___ML_lecture_4.pdf, Page 4]
+4. Deployment [AI___ML_lecture_4.pdf, Page 4]","A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4]. 
+
+It helps automate and streamline the following four things:
+1. Data flow [AI___ML_lecture_4.pdf, Page 4]
+2. Model building [AI___ML_lecture_4.pdf, Page 4]
+3. Evaluation [AI___ML_lecture_4.pdf, Page 4]
+4. Deployment [AI___ML_lecture_4.pdf, Page 4]",,,,,,,,,,,,,,,,,,,,
+T06,direct,True,False,What is model deployment and what must happen post-deployment?,"Deployment makes a trained and tested model available for real-world use outside a notebook; post-deployment requires monitoring performance, handling user feedback/bugs, and retraining with new data.","Based on the provided documents:
+
+* **Model deployment** is the process of taking a machine learning model that has been trained and tested and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].
+* **Post-deployment**, you must:
+  * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].
+  * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].
+  * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].","Based on the provided documents:
+
+* **Model deployment** is the process of taking a machine learning model that has been trained and tested and making it available for real-world use so that it can run outside a notebook and be used by other people via a website, app, or system [AI___ML_lecture_4.pdf, Page 59].
+* **Post-deployment**, you must monitor and maintain the model by doing the following:
+  * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].
+  * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].
+  * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].","Based on the provided documents:
+
+* **Model deployment** is the process of taking a machine learning model that has been trained and tested, and making it available for real-world use so that it can run outside a notebook and be used by other people via a website app or system [AI___ML_lecture_4.pdf, Page 59].
+* **Post-deployment**, you must monitor and maintain the model by doing the following:
+  * Monitor model performance, as accuracy may drop over time [AI___ML_lecture_4.pdf, Page 61].
+  * Handle user feedback and bugs [AI___ML_lecture_4.pdf, Page 61].
+  * Update the model with new data through retraining [AI___ML_lecture_4.pdf, Page 61].",,,,,,,,,,,,,,,,,,,,
+T07,keyword_identifier,True,True,What were MYCIN and DENDRAL used for in real-world expert systems?,MYCIN diagnosed blood infections (healthcare) and DENDRAL predicted molecular structures using spectra data (chemistry).,"Based on the provided documents:
+
+* **MYCIN** (Healthcare) was used to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].
+* **DENDRAL** (Chemistry) was used to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].","Based on the provided documents:
+
+* **MYCIN** (Healthcare) was used to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].
+* **DENDRAL** (Chemistry) was used to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].","Based on the provided documents:
+
+* **MYCIN** (Healthcare) was used to diagnose blood infections and served as an example of rule-based treatment suggestions [AI__ML_lecture_3.pdf, Page 19].
+* **DENDRAL** (Chemistry) was used to predict molecular structures using spectra data [AI__ML_lecture_3.pdf, Page 19].",,,,,,,,,,,,,,,,,,,,
+T08,keyword_identifier,True,False,"What did XCON save for DEC, and what was HEARSAY used for?",XCON automated computer system configuration and saved $25 million for DEC; HEARSAY performed voice recognition for submarine sonar detection.,"Based on the provided documents:
+
+* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].
+* **HEARSAY** was used for voice recognition for submarine sonar detection [AI__ML_lecture_3.pdf, Page 19].","Based on the provided documents:
+
+* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].
+* **HEARSAY** was used for voice recognition and submarine sonar detection [AI__ML_lecture_3.pdf, Page 19].","Based on the provided documents:
+
+* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].
+* **HEARSAY** was used for voice recognition for submarine sonar detection (Military/Voice) [AI__ML_lecture_3.pdf, Page 19].",,,,,,,,,,,,,,,,,,,,
+T09,keyword_identifier,True,False,Who is the lecturer for IT2011 Artificial Intelligence and Machine Learning?,Dr. Lakmini Abeywardhana.,"Based on the provided documents, the lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana [AI___ML_lecture_4.pdf, Page 1; AI__ML_lecture_3.pdf, Page 1].","Based on the provided documents, the lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana [AI___ML_lecture_4.pdf, Page 1, AI__ML_lecture_3.pdf, Page 1].","Based on the provided documents, the lecturer for IT2011 Artificial Intelligence and Machine Learning is Dr. Lakmini Abeywardhana [AI___ML_lecture_4.pdf, Page 1; AI__ML_lecture_3.pdf, Page 1].",,,,,,,,,,,,,,,,,,,,
+T10,keyword_identifier,True,True,"Which data acquisition tools are listed for web scraping, API clients, and ETL?","Web scraping: BeautifulSoup, Scrapy; API clients: Postman, Python Requests; ETL tools: Apache NiFi, Talend, Airbyte.","Based on the provided documents, the following data acquisition tools are listed:
+
+* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]
+* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]
+* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]","Based on the provided documents, the following data acquisition tools are listed:
+
+* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]
+* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]
+* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]","Based on the provided documents, the following data acquisition tools are listed:
+
+* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]
+* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]
+* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",,,,,,,,,,,,,,,,,,,,
+T11,keyword_identifier,True,False,How do SelectKBest and SelectPercentile work and which statistical scoring functions are mentioned?,"They calculate a univariate score using tests like chi-square, mutual information, or ANOVA F-value and select the top K features or top X percentile.","Based on the provided documents, **SelectKBest** and **SelectPercentile** work through the following steps:
+1. Calculate a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].
+2. Select the top $K$ best features, or the top $X$ percent, based on a scoring function [AI___ML_lecture_4.pdf, Page 27]. They are general-purpose selection wrappers that act as plug-and-play tools with any scoring function [AI___ML_lecture_4.pdf, Page 27].
+
+The statistical scoring functions explicitly mentioned are:
+* Chi-square [AI___ML_lecture_4.pdf, Page 27]
+* Mutual information [AI___ML_lecture_4.pdf, Page 27]
+* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]","Based on the provided documents, **SelectKBest** and **SelectPercentile** work through the following steps:
+1. Calculate a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].
+2. Select the top $K$ features or the top $X$ percentile based on that scoring function [AI___ML_lecture_4.pdf, Page 27].
+
+The statistical scoring functions mentioned are:
+* Chi-square [AI___ML_lecture_4.pdf, Page 27]
+* Mutual information [AI___ML_lecture_4.pdf, Page 27]
+* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]","Based on the provided documents, **SelectKBest** and **SelectPercentile** work through the following steps:
+1. Calculate a univariate score for each feature using a statistical test [AI___ML_lecture_4.pdf, Page 27].
+2. Select the top $K$ features (or top $X$ percentile) based on a scoring function [AI___ML_lecture_4.pdf, Page 27]. 
+
+They are described as plug-and-play wrappers that can be used with any scoring function [AI___ML_lecture_4.pdf, Page 27]. 
+
+The statistical scoring functions explicitly mentioned are:
+* Chi-square [AI___ML_lecture_4.pdf, Page 27]
+* Mutual information [AI___ML_lecture_4.pdf, Page 27]
+* ANOVA F-value [AI___ML_lecture_4.pdf, Page 27]",,,,,,,,,,,,,,,,,,,,
+T12,keyword_identifier,True,False,What does PCA stand for and what analogy is used to explain it?,PCA stands for Principal Component Analysis; it is explained as squeezing a big photo into a smaller one while keeping the important parts visible.,"Based on the provided documents:
+
+* **PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].
+* **Analogy used to explain it:** Squeezing a big photo into a smaller one, while still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].","Based on the provided documents:
+
+* **What PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].
+* **Analogy used to explain it:** Squeezing a big photo into a smaller one while still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].","Based on the provided documents:
+
+* **PCA stands for:** Principal Component Analysis [AI___ML_lecture_4.pdf, Page 38].
+* **Analogy used to explain it:** Squeezing a big photo into a smaller one while still keeping the important parts visible [AI___ML_lecture_4.pdf, Page 38].",,,,,,,,,,,,,,,,,,,,
+T13,keyword_identifier,True,False,"Which three cross-validation techniques are listed on slide 62 of Lecture 4, including LOO?","K-Fold, Stratified K-Fold, and Leave-One-Out (LOO).","Based on slide 62 of Lecture 4, the three cross-validation techniques listed are:
+1. K-Fold
+2. Stratified K-Fold
+3. Leave-One-Out (LOO)
+
+[AI___ML_lecture_4.pdf, Page 62]","Based on the provided documents, the three cross-validation techniques listed on slide 62 are:
+1. K-Fold
+2. Stratified K-Fold
+3. Leave-One-Out (LOO)
+
+[AI___ML_lecture_4.pdf, Page 62]","Based on slide 62 of Lecture 4, the three cross-validation techniques listed are:
+1. K-Fold
+2. Stratified K-Fold
+3. Leave-One-Out (LOO)
+
+[AI___ML_lecture_4.pdf, Page 62]",,,,,,,,,,,,,,,,,,,,
+T14,paraphrased,True,False,Why do traditional rule-based expert systems fail to get smarter over time?,"They are built entirely from manual human rules, cannot learn from data or improve with experience, and are hard to update as domains evolve.","Traditional rule-based expert systems fail to get smarter over time because they cannot learn from data and lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 20, Page 30].","Based on the provided documents, traditional rule-based expert systems fail to get smarter over time because they cannot learn from data [AI__ML_lecture_3.pdf, Page 20] and lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 30].","Based on the provided documents, traditional rule-based expert systems fail to get smarter over time because they cannot learn from data [AI__ML_lecture_3.pdf, Page 20] and lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 30].",,,,,,,,,,,,,,,,,,,,
+T15,paraphrased,True,False,How does reasoning differ when starting from observed symptoms versus starting from a suspected illness?,"Forward Chaining goes from symptoms to disease (data-driven), while Backward Chaining starts from a suspected disease and checks for supporting symptoms (goal-driven).","Based on the provided documents, reasoning differs depending on the starting point as follows:
+
+* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data, such as symptoms entered by the user) and apply rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9]. For example, in a medical system, if a patient enters symptoms, the inference engine finds matching rules and concludes the likely illness [AI__ML_lecture_3.pdf, Page 8]. 
+* **Starting from a suspected illness (Backward Chaining / Goal-Driven Reasoning):** You start with a goal (such as ""Does the patient have flu?"" or a suspected disease), look for rules that support this goal, and then ask questions or check to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10].","Based on the provided documents, reasoning differs depending on the starting point as follows:
+
+* **Starting from symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data) such as symptoms entered by the user, and apply rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9]. For example, in a medical system or a symptom checker like WebMD, the inference engine finds matching rules based on the entered symptoms to conclude the likely illness or provide likely diagnoses [AI__ML_lecture_3.pdf, Page 8, Page 12].
+* **Starting from a suspected illness (Backward Chaining / Goal-Driven Reasoning):** You start with a goal (such as ""Does the patient have flu?"" or confirming a flu diagnosis), look for rules that support this goal, and then ask questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10].","Based on the provided documents, reasoning differs depending on the starting point as follows:
+
+* **Starting from observed symptoms (Forward Chaining / Data-Driven Reasoning):** You start with known facts (input data, such as symptoms entered by the user) and apply rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9]. For example, in a medical system or WebMD's symptom checker, a user enters their symptoms, and the inference engine or system matches rules or checkboxes to conclude the likely illness or provide likely diagnoses [AI__ML_lecture_3.pdf, Page 8, 12].
+* **Starting from a suspected illness (Backward Chaining / Goal-Driven Reasoning):** You start with a goal (such as ""Does the patient have flu?"" or ""Is the patient likely to have flu?""), look for rules that support this goal, and then ask questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, 10].",,,,,,,,,,,,,,,,,,,,
+T16,paraphrased,True,False,Why should numerical features with different scales like Age and Marks be rescaled before training?,Otherwise the machine may give more attention to larger numbers; Min-Max Scaling or Standardization (Z-score) ensures features are treated on a comparable scale.,"Numerical features with different scales should be rescaled because the machine may give more attention to bigger numbers. Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].","Based on the provided documents, numerical features should be scaled because ""the machine may give more attention to bigger numbers."" Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].","Numerical features with different scales should be rescaled because the machine may give more attention to bigger numbers. Scaling ensures that all features are treated equally [AI___ML_lecture_4.pdf, Page 15].",,,,,,,,,,,,,,,,,,,,
+T17,paraphrased,True,False,Why can a single train/test split be unreliable and how does repeating splits solve it?,"A single split may give a lucky or unlucky result; K-Fold Cross-Validation splits data into K folds, trains on K-1 folds, tests on the remaining fold K times, and averages the score.","Based on the provided documents:
+
+* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. 
+* **How repeating splits (cross-validation) solves it:** Cross-validation helps check if your model performs consistently by splitting the data and testing the model more than once [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-Fold cross-validation, the data is split into $K$ equal parts (folds), the model is trained on $K-1$ folds and tested on the remaining 1 fold, and this process is repeated $K$ times (each time changing the test fold). Calculating the average score from these iterations provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].","Based on the provided documents:
+
+* **Why a single train/test split can be unreliable:** A single train/test split might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. 
+* **How repeating splits (cross-validation) solves it:** Cross-validation checks if your model performs consistently by splitting the data and testing the model more than once [AI___ML_lecture_4.pdf, Page 48]. Specifically, in K-Fold cross-validation, the data is split into $K$ equal parts (folds), the model is trained on $K-1$ folds and tested on the remaining fold, and this process is repeated $K$ times with each fold serving as the test set. Calculating the average score from these repetitions provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].","A single train/test split can be unreliable because it might give a lucky or unlucky result [AI___ML_lecture_4.pdf, Page 48]. 
+
+Repeating splits—specifically through cross-validation—solves this by:
+* Checking if the model performs consistently by splitting data and testing the model more than once [AI___ML_lecture_4.pdf, Page 48].
+* Training on $K-1$ folds, testing on the 1 remaining fold, and repeating this $K$ times, each time changing the test fold [AI___ML_lecture_4.pdf, Page 49]. 
+* Calculating an average score, which provides a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].",,,,,,,,,,,,,,,,,,,,
+T18,paraphrased,True,False,Why is raw data prepared before feeding it into a machine learning algorithm?,"Raw data is often messy, incomplete, noisy, or inconsistent, so preprocessing cleans missing values, encodes categories, and normalizes features.","Based on the provided documents, raw data is prepared before feeding it into a machine learning algorithm because:
+
+* **Raw data is often messy:** It can contain incorrect data (due to faulty instruments, human, computer, or transmission errors) and can be incomplete (lacking attribute values, certain attributes of interest, or containing only aggregate data) [AI___ML_lecture_4.pdf, Page 16]. Therefore, it needs to be cleaned, fixed, and prepared so that it is clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 10, AI___ML_lecture_4.pdf, Page 20].
+* **Machines don't understand raw data as we do:** Some features may not be helpful, some can be confusing, and some are hidden and need to be created [AI___ML_lecture_4.pdf, Page 20]. 
+* **To improve model performance:** Transforming raw data into meaningful features through feature engineering improves the performance of machine learning models. Good features can make simple models powerful, whereas poor features can render complex models useless [AI___ML_lecture_4.pdf, Page 17].","Raw data is prepared before feeding it into a machine learning algorithm because raw data is often messy, and machines do not understand raw data the way humans do [AI___ML_lecture_4.pdf, Page 10, Page 20]. Specifically:
+
+* **Data Preprocessing:** Raw data can be dirty (containing incorrect, incomplete, or aggregate data due to human, computer, transmission, or instrument errors) [AI___ML_lecture_4.pdf, Page 16]. It needs to be cleaned, fixed, and prepared through steps such as data cleaning, handling missing values, encoding categorical features, and normalization/standardization [AI___ML_lecture_4.pdf, Page 10].
+* **Feature Engineering:** Raw data is transformed into meaningful features to improve the performance of machine learning models [AI___ML_lecture_4.pdf, Page 17]. Some features may not be helpful, while others are confusing or hidden and need to be created, making the data clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 20]. Good features can make simple models powerful, whereas poor features can make complex models useless [AI___ML_lecture_4.pdf, Page 17].","Based on the provided documents, raw data is prepared before feeding it into a machine learning algorithm for the following reasons:
+
+* **Data Preprocessing:** Raw data is often messy (dirty, incomplete, or containing incorrect data due to human/computer, instrument, or transmission errors) [AI___ML_lecture_4.pdf, Page 10, 16]. It needs to be cleaned, fixed, and prepared so that it can be used effectively in a machine learning model [AI___ML_lecture_4.pdf, Page 10]. 
+* **Feature Engineering:** Machines do not understand raw data the way humans do, as some features can be unhelpful, confusing, or hidden and in need of creation [AI___ML_lecture_4.pdf, Page 20]. Transforming raw data into meaningful features improves the performance of machine learning models [AI___ML_lecture_4.pdf, Page 17]. Ultimately, the goal is to make the data clean, useful, and easy for the machine to understand [AI___ML_lecture_4.pdf, Page 20], because good features can make simple models powerful, while poor features can render complex models useless [AI___ML_lecture_4.pdf, Page 17].",,,,,,,,,,,,,,,,,,,,
+T19,multi_chunk,True,False,"Explain the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System.",The Knowledge Base stores declarative facts and procedural rules; the Inference Engine applies if-then reasoning to derive conclusions; the Explanation Facility justifies how and why conclusions were reached.,"Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:
+
+*   **Knowledge Base:** Acts as the brain's memory, serving as a repository of facts and rules collected from domain experts [AI__ML_lecture_3.pdf, Page 6, Page 7]. It stores declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].
+*   **Inference Engine:** Acts as the thinker or the logical processing unit [AI__ML_lecture_3.pdf, Page 6, Page 8]. It applies reasoning to the knowledge base to derive conclusions and solve problems using ""if-then"" logic, supporting methods such as forward chaining and backward chaining [AI__ML_lecture_3.pdf, Page 8]. Reasoning in this context refers to drawing conclusions from known facts and rules using logical steps similar to a human expert [AI__ML_lecture_3.pdf, Page 18].
+*   **Explanation Facility:** Explains the reasoning behind decisions, specifically how and why a certain conclusion was reached (acting like a teacher that justifies answers, such as explaining a diagnosis) [AI__ML_lecture_3.pdf, Page 6, Page 14]. This component helps build user trust and ensures transparency [AI__ML_lecture_3.pdf, Page 14].","Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:
+
+*   **Knowledge Base:** Acts as the brain's memory, serving as a repository of facts and rules collected from domain experts [AI__ML_lecture_3.pdf, Page 6, Page 7]. It stores declarative knowledge (facts, such as ""Fever is a body temp > 100.4°F"") and procedural knowledge (rules, such as ""IF fever AND sore throat THEN possible..."") [AI__ML_lecture_3.pdf, Page 7].
+*   **Inference Engine:** Acts as the thinker or logical processing unit that applies reasoning to the knowledge base to derive conclusions [AI__ML_lecture_3.pdf, Page 6, Page 8]. It solves problems using ""if-then"" logic and supports reasoning methods such as Forward Chaining (from symptoms to disease) and Backward Chaining [AI__ML_lecture_3.pdf, Page 8]. Reasoning refers to the process of drawing conclusions from known facts and rules using logical steps similar to a human expert [AI__ML_lecture_3.pdf, Page 18].
+*   **Explanation Facility:** Explains the reasoning behind decisions, acting as the part of the system that explains how and why a certain conclusion was reached [AI__ML_lecture_3.pdf, Page 6, Page 14]. It functions like a teacher that justifies answers (e.g., justifying a diagnosis of flu because fever and cough were observed), which builds user trust and ensures transparency [AI__ML_lecture_3.pdf, Page 14].","Based on the provided documents, the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System are as follows:
+
+*   **Knowledge Base:** Acts as the brain's memory, serving as a repository of facts and rules collected from domain experts [AI__ML_lecture_3.pdf, Page 6, Page 7]. It stores declarative knowledge (facts) and procedural knowledge (rules) [AI__ML_lecture_3.pdf, Page 7].
+*   **Inference Engine:** Acts as the thinker and logical processing unit that applies reasoning to the knowledge base to derive conclusions and solve problems using ""if-then"" logic [AI__ML_lecture_3.pdf, Page 6, Page 8]. It uses logical steps to draw conclusions from known facts and rules, similar to a human expert [AI__ML_lecture_3.pdf, Page 18]. It supports both forward chaining (from symptoms to disease) and backward chaining [AI__ML_lecture_3.pdf, Page 8].
+*   **Explanation Facility:** Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6]. It is the part of the system that explains how and why a certain conclusion was reached, acting like a teacher that justifies answers (e.g., explaining a diagnosis based on observed symptoms) [AI__ML_lecture_3.pdf, Page 14]. This facility helps build user trust and ensures transparency [AI__ML_lecture_3.pdf, Page 14].",,,,,,,,,,,,,,,,,,,,
+T20,multi_chunk,True,False,Compare Forward Chaining and Backward Chaining using the flu diagnosis examples from Lecture 3.,"Forward Chaining starts from known facts (fever, headache, runny nose) and fires matching rules to conclude flu; Backward Chaining starts with the goal ('Is the patient likely to have flu?') and checks rules to verify conditions.","Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:
+
+*   **Forward Chaining (Data-Driven Reasoning):**
+    *   **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9].
+    *   **Flu Diagnosis Example:** The system starts with the known facts entered by the user: that the patient has a fever, a headache, and a runny nose [AI__ML_lecture_3.pdf, Page 9]. It matches these facts against the rule in the knowledge base: *""IF fever AND headache AND runny nose, THEN possible flu""* [AI__ML_lecture_3.pdf, Page 9]. Once all conditions are met, the rule fires, and the conclusion (""The patient might have flu"") is added to the known facts [AI__ML_lecture_3.pdf, Page 9].
+
+*   **Backward Chaining (Goal-Driven Reasoning):**
+    *   **Concept:** Starts with a specific goal, looks for rules that support that goal, and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10]. It works backward from a suspected disease to check for symptoms [AI__ML_lecture_3.pdf, Page 8].
+    *   **Flu Diagnosis Example:** The system starts with the goal: *""Is the patient likely to have flu?""* [AI__ML_lecture_3.pdf, Page 10] It looks for rules supporting this goal to confirm the flu diagnosis [AI__ML_lecture_3.pdf, Page 10].","Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:
+
+*   **Forward Chaining (Data-Driven Reasoning):**
+    *   **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9].
+    *   **Flu Diagnosis Example:** The system begins with known facts entered by the user (the patient has a fever, a headache, and a runny nose) [AI__ML_lecture_3.pdf, Page 9]. It matches these facts with a rule in the knowledge base (""IF fever AND headache AND runny nose, THEN possible flu"") [AI__ML_lecture_3.pdf, Page 9]. When all conditions are met, the rule fires, and the conclusion (""The patient might have flu"" / flu diagnosis) is added to the known facts [AI__ML_lecture_3.pdf, Page 9].
+
+*   **Backward Chaining (Goal-Driven Reasoning):**
+    *   **Concept:** Starts with a goal and looks for rules that support it, asking questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10]. It works backward from a suspected disease to check for symptoms [AI__ML_lecture_3.pdf, Page 8].
+    *   **Flu Diagnosis Example:** The process starts with the goal: “Is the patient likely to have flu?” [AI__ML_lecture_3.pdf, Page 10]. The system looks for rules supporting this goal and checks/asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10].","Based on the provided documents, Forward Chaining and Backward Chaining can be compared using the flu diagnosis examples as follows:
+
+*   **Forward Chaining (Data-Driven Reasoning):**
+    *   **Concept:** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 9].
+    *   **Flu Diagnosis Example:** The system begins with known facts entered by the user, such as ""The patient has a fever,"" ""The patient has a headache,"" and ""The patient has a runny nose"" [AI__ML_lecture_3.pdf, Page 9]. It matches these facts against a rule in the knowledge base (*""IF fever AND headache AND runny nose, THEN possible flu""*) [AI__ML_lecture_3.pdf, Page 9]. When all conditions are true, the rule fires, adding the conclusion to the known facts, resulting in the conclusion: *""The patient might have flu.""* [AI__ML_lecture_3.pdf, Page 9].
+
+*   **Backward Chaining (Goal-Driven Reasoning):**
+    *   **Concept:** Starts with a goal and looks for rules that support it, then asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 10]. (It goes from suspected disease to checking for symptoms) [AI__ML_lecture_3.pdf, Page 8].
+    *   **Flu Diagnosis Example:** The process begins with the goal: *""Is the patient likely to have flu?""* [AI__ML_lecture_3.pdf, Page 10]. The system looks for rules supporting this goal and asks questions to verify the conditions of those rules to confirm the diagnosis [AI__ML_lecture_3.pdf, Page 10].",,,,,,,,,,,,,,,,,,,,
+T21,multi_chunk,True,False,What are the real-world data quality problems described under Data Cleaning?,"Incomplete data (lacking values/attributes), noisy data (errors/outliers like Salary='10'), inconsistent data (discrepancies in codes/names or duplicate records), and intentional disguised missing data (e.g., Jan. 1 birthday).","Based on the provided documents, real-world data is described as dirty, containing lots of potentially incorrect data (due to faulty instruments, human or computer errors, or transmission errors) [AI___ML_lecture_4.pdf, Page 16]. Specifically, the data quality problems described under Data Cleaning include:
+
+* **Incomplete:** lacking attribute values, lacking certain attributes of interest, or containing only aggregate data (e.g., `Occupation=""""` for missing data) [AI___ML_lecture_4.pdf, Page 16].
+* **Noisy:** containing noise, errors, or outliers (e.g., `Salary=""10""` as an error) [AI___ML_lecture_4.pdf, Page 16].
+* **Inconsistent:** containing discrepancies in codes or names (e.g., `Age=""42""` and `Birthday=""03/07/2010""`, or ratings changing from ""1, 2, 3"" to ""A, B, C"") [AI___ML_lecture_4.pdf, Page 16].
+* **Discrepancy between duplicate records** [AI___ML_lecture_4.pdf, Page 16].
+* **Intentional issues:** such as disguised missing data (e.g., using Jan. 1 as everyone's birthday) [AI___ML_lecture_4.pdf, Page 16].","Based on the provided documents, real-world data is described as dirty, containing lots of potentially incorrect data (due to faulty instruments, human or computer error, or transmission error) [AI___ML_lecture_4.pdf, Page 16]. Specifically, the data quality problems described under Data Cleaning include:
+
+* **Incomplete:** lacking attribute values, lacking certain attributes of interest, or containing only aggregate data (e.g., Occupation="" "" for missing data) [AI___ML_lecture_4.pdf, Page 16].
+* **Noisy:** containing noise, errors, or outliers (e.g., Salary=""10"" as an error) [AI___ML_lecture_4.pdf, Page 16].
+* **Inconsistent:** containing discrepancies in codes or names (e.g., Age=""42"", Birthday=""03/07/2010""; or a rating changing from ""1, 2, 3"" to ""A, B, C"") [AI___ML_lecture_4.pdf, Page 16].
+* **Discrepancy between duplicate records** [AI___ML_lecture_4.pdf, Page 16].
+* **Intentional issues** (e.g., disguised missing data, or everyone's birthday listed as Jan. 1) [AI___ML_lecture_4.pdf, Page 16].","Based on the provided documents, real-world data is described as dirty, containing lots of potentially incorrect data due to factors such as faulty instruments, human or computer error, or transmission error [AI___ML_lecture_4.pdf, Page 16]. Specifically, the data quality problems described under Data Cleaning are:
+
+* **Incomplete:** Lacking attribute values, lacking certain attributes of interest, or containing only aggregate data (e.g., Occupation = "" "") [AI___ML_lecture_4.pdf, Page 16].
+* **Noisy:** Containing noise, errors, or outliers (e.g., Salary = ""10"") [AI___ML_lecture_4.pdf, Page 16].
+* **Inconsistent:** Containing discrepancies in codes or names (e.g., Age = ""42"", Birthday = ""03/07/2010""; rating was ""1, 2, 3"", now ""A, B, C"") [AI___ML_lecture_4.pdf, Page 16].
+* **Discrepancies between duplicate records** [AI___ML_lecture_4.pdf, Page 16].
+* **Intentional** problems (e.g., disguised missing data, such as ""Jan. 1 as everyone's birthday?"") [AI___ML_lecture_4.pdf, Page 16].",,,,,,,,,,,,,,,,,,,,
+T22,multi_chunk,True,False,"Compare Filter, Wrapper, and Embedded feature selection methods.",Filter methods use statistical tests independent of any model (fast); Wrapper methods evaluate feature combinations with a predictive model (more accurate but expensive and prone to overfitting); Embedded methods integrate selection into model training (balanced and model-specific).,"Based on the provided documents, feature selection methods are categorized into three main types: Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]. They can be compared across their approaches and key characteristics as follows:
+
+*   **Filter Methods**
+    *   **Approach:** Selects features based on statistical tests and intrinsic properties of the data, operating independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].
+    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].
+
+*   **Wrapper Methods**
+    *   **Approach:** Evaluates different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].
+    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].
+
+*   **Embedded Methods**
+    *   **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].
+    *   **Key Characteristics:** Provides a balance between performance and computational cost, is model-specific, and automatically selects features during training [AI___ML_lecture_4.pdf, Page 35].","Based on the provided documents, feature selection methods are categorized into three main types: Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]. They can be compared across their approaches and key characteristics as follows:
+
+*   **Filter Methods**
+    *   **Approach:** Selects features based on statistical tests and intrinsic properties of the data, operating independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].
+    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].
+
+*   **Wrapper Methods**
+    *   **Approach:** Evaluates different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].
+    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].
+
+*   **Embedded Methods**
+    *   **Approach:** Integrates feature selection within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].
+    *   **Key Characteristics:** Provides a balance between performance and computational cost, is model-specific, and automatically selects features during training [AI___ML_lecture_4.pdf, Page 35].","Based on the provided documents, feature selection methods are categorized into three main types: Filter Methods, Wrapper Methods, and Embedded Methods [AI___ML_lecture_4.pdf, Page 30]. Here is a comparison based on their approaches and key characteristics:
+
+*   **Filter Methods**
+    *   **Approach:** Select features based on statistical tests and intrinsic properties of the data, making them independent of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].
+    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].
+
+*   **Wrapper Methods**
+    *   **Approach:** Evaluate different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].
+    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].
+
+*   **Embedded Methods**
+    *   **Approach:** Feature selection is integrated within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].
+    *   **Key Characteristics:** Strike a balance between performance and computational cost, are model-specific, and automatically select features during training [AI___ML_lecture_4.pdf, Page 35].",,,,,,,,,,,,,,,,,,,,
+T23,multi_chunk,True,False,"How do Overfitting, Underfitting, and a well-generalizing model differ?",Overfitting memorizes noise/outliers and performs well on training data but poorly on test data; Underfitting is too simple and performs poorly on both; a good model generalizes patterns to unseen data.,"Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:
+
+* **A Good Model:** Learns patterns from the training data rather than just memorizing it, generalizes well to new (unseen) data, and makes accurate predictions [AI___ML_lecture_4.pdf, Page 54].
+* **Overfitting:** Occurs when the model learns too much, including noise and outliers in the training data because it is too complex and tries to fit everything perfectly. As a result, it performs well on the training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].
+* **Underfitting:** Occurs when the model doesn't learn enough from the training data because it is too simple and cannot capture the patterns. Consequently, it performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].","Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:
+
+* **A Good Model:** Learns patterns from the training data, generalizes well to new (unseen) data, and makes accurate predictions rather than just memorizing [AI___ML_lecture_4.pdf, Page 54].
+* **Overfitting:** Occurs when the model learns too much, including noise and outliers in the training data because it is too complex and tries to fit everything perfectly. As a result, it performs well on the training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].
+* **Underfitting:** Occurs when the model does not learn enough from the training data because it is too simple and cannot capture patterns. Consequently, it performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].","Based on the provided documents, overfitting, underfitting, and a good model differ in the following ways:
+
+* **A Good Model:** Learns patterns from the training data, generalizes well to new (unseen) data, and makes accurate predictions rather than just memorizing the data [AI___ML_lecture_4.pdf, Page 54].
+* **Overfitting:** Occurs when the model learns too much, including noise and outliers in the training data because it is too complex and tries to fit everything perfectly. As a result, it performs well on training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].
+* **Underfitting:** Occurs when the model does not learn enough from the training data because it is too simple and cannot capture the patterns. As a result, it performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",,,,,,,,,,,,,,,,,,,,
+T24,multi_chunk,True,False,"What is an Ontology, what are its four properties, and what are its main challenges?","An ontology represents concepts, properties, and relationships with four properties (Formal, Explicit, Shared, Conceptualization); challenges include requiring experts, unsuitability for unstructured data, and difficulty capturing uncertainty.","Based on the provided documents:
+
+* **What is an Ontology:** An ontology is a structured way to represent knowledge, including concepts (things), properties (features), and relationships between those concepts, in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22]. 
+* **Four Properties:** 
+  1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].
+  2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].
+  3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].
+  4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].
+* **Main Challenges:** 
+  * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].
+  * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, and audio [AI__ML_lecture_3.pdf, Page 29].
+  * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].","Based on the provided documents:
+
+* **What is an Ontology:** An ontology is a structured way to represent knowledge, including concepts (things), properties (features), and relationships between those concepts, in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].
+* **Its Four Properties:** 
+  1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].
+  2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].
+  3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].
+  4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].
+* **Its Main Challenges:** 
+  * They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].
+  * They are best for well-structured knowledge and are not suitable for unstructured data like text, images, or audio [AI__ML_lecture_3.pdf, Page 29].
+  * They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].","Based on the provided documents:
+
+* **What is an Ontology:** An ontology is a structured way to represent knowledge, including concepts (things), properties (features), and relationships between those concepts, in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22].
+* **Four Properties:** 
+  1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].
+  2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].
+  3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].
+  4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].
+* **Main Challenges:** 
+  * Require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].
+  * Best for well-structured knowledge and are not suitable for unstructured data like text, images, or audio [AI__ML_lecture_3.pdf, Page 29].
+  * Limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].",,,,,,,,,,,,,,,,,,,,
+T25,near_domain_oos,False,True,How does the scaled dot-product self-attention formula work in Transformer neural networks?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T26,near_domain_oos,False,True,What are the mathematical equations for the Adam optimizer's first and second moment estimates?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T27,near_domain_oos,False,True,How does SMOTE generate synthetic minority-class samples for imbalanced classification?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T28,near_domain_oos,False,True,How do Support Vector Machines use the RBF kernel trick to separate non-linear data?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T29,near_domain_oos,False,True,How are Shapley (SHAP) values computed to explain gradient boosted decision trees?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T30,near_domain_oos,False,True,How does LoRA (Low-Rank Adaptation) reduce trainable parameters when fine-tuning LLMs?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T31,far_oos,False,True,What is the SQL syntax to create a B-tree index in PostgreSQL?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T32,far_oos,False,True,Explain how Kubernetes Horizontal Pod Autoscaler scales pods based on CPU usage.,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T33,far_oos,False,True,What ingredients and oven temperature are needed to bake a chocolate sponge cake?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,
+T34,far_oos,False,True,What happens during the light-dependent reactions of plant photosynthesis?,Out of scope (not covered in Lecture 3 or Lecture 4).,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,I could not find this information in the uploaded documents.,,,,,,,,,,,,,,,,,,,,

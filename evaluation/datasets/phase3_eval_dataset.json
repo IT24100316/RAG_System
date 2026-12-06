@@ -1,0 +1,393 @@
+{
+  "dataset_name": "IT2011_ML_Lecture_3_4_Phase3_Eval",
+  "version": "3.0",
+  "source_collection": "eval_chunking_a_300_50",
+  "source_pdfs": [
+    "AI__ML_lecture_3.pdf",
+    "AI___ML_lecture_4.pdf"
+  ],
+  "questions": [
+    {
+      "id": "T01",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What are the five key components of an Expert System?",
+      "expected_answer": "Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface.",
+      "relevant_chunk_ids": [
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "e9cc9434-c58a-59c2-b43f-cee6047c27a7"
+      ]
+    },
+    {
+      "id": "T02",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is an Expert System and how does it reach conclusions?",
+      "expected_answer": "An Expert System simulates human expert decision-making in a specific domain by following if-then rules based on stored expert knowledge.",
+      "relevant_chunk_ids": [
+        "e0c41506-0b33-5d82-a88f-c42ca6f11643",
+        "e0f04849-785b-550a-8189-29c7d8f3750d"
+      ]
+    },
+    {
+      "id": "T03",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "How do Data, Information, and Knowledge differ according to Lecture 3?",
+      "expected_answer": "Data are raw facts (e.g., 98.6), Information is organized data (e.g., Temperature = 98.6\u00b0F), and Knowledge is meaningful insights (e.g., 98.6\u00b0F is a normal body temperature).",
+      "relevant_chunk_ids": [
+        "77c4be3e-7ab0-5a08-af1b-3e91a02abe00"
+      ]
+    },
+    {
+      "id": "T04",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is Working Memory (Fact Base) in an Expert System?",
+      "expected_answer": "Temporary memory that stores current facts during a reasoning session and is used by the inference engine to track reasoning progress.",
+      "relevant_chunk_ids": [
+        "37f984e3-c5e3-50e7-925a-411adce12e93",
+        "acc06283-41b5-5d11-991d-6ea4ec58fe05"
+      ]
+    },
+    {
+      "id": "T05",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is a Machine Learning Pipeline and what four things does it help automate and streamline?",
+      "expected_answer": "A sequence of steps transforming raw data into predictions; it automates and streamlines Data flow, Model building, Evaluation, and Deployment.",
+      "relevant_chunk_ids": [
+        "eac6c2a4-ae47-5308-bd59-f996ec786af1",
+        "2cfbed08-5806-5a2d-8459-a7372a782f2e"
+      ]
+    },
+    {
+      "id": "T06",
+      "split": "tuning",
+      "slice": "direct",
+      "answerable": true,
+      "question": "What is model deployment and what must happen post-deployment?",
+      "expected_answer": "Deployment makes a trained and tested model available for real-world use outside a notebook; post-deployment requires monitoring performance, handling user feedback/bugs, and retraining with new data.",
+      "relevant_chunk_ids": [
+        "80f1ac0a-7449-5b95-94c0-4b19bcc9919f",
+        "018ffeaa-83cb-5400-8136-06c1493daf19",
+        "65f6aee4-1b54-588e-808d-d071c1a22de5"
+      ]
+    },
+    {
+      "id": "T07",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "What were MYCIN and DENDRAL used for in real-world expert systems?",
+      "expected_answer": "MYCIN diagnosed blood infections (healthcare) and DENDRAL predicted molecular structures using spectra data (chemistry).",
+      "relevant_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce"
+      ]
+    },
+    {
+      "id": "T08",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "What did XCON save for DEC, and what was HEARSAY used for?",
+      "expected_answer": "XCON automated computer system configuration and saved $25 million for DEC; HEARSAY performed voice recognition for submarine sonar detection.",
+      "relevant_chunk_ids": [
+        "17197544-5da3-5f5f-b4a7-50d71dfda5ce",
+        "1dc5f44e-79ce-51fe-99cb-eaba3f956c97"
+      ]
+    },
+    {
+      "id": "T09",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "Who is the lecturer for IT2011 Artificial Intelligence and Machine Learning?",
+      "expected_answer": "Dr. Lakmini Abeywardhana.",
+      "relevant_chunk_ids": [
+        "5feceb47-726c-5bdc-be52-cc82ba04b35b",
+        "410c633a-de02-5545-9510-99bf1a4336a3"
+      ]
+    },
+    {
+      "id": "T10",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "Which data acquisition tools are listed for web scraping, API clients, and ETL?",
+      "expected_answer": "Web scraping: BeautifulSoup, Scrapy; API clients: Postman, Python Requests; ETL tools: Apache NiFi, Talend, Airbyte.",
+      "relevant_chunk_ids": [
+        "3a86d8ee-4f23-5a33-b1ae-8e43fcf6ab46"
+      ]
+    },
+    {
+      "id": "T11",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "How do SelectKBest and SelectPercentile work and which statistical scoring functions are mentioned?",
+      "expected_answer": "They calculate a univariate score using tests like chi-square, mutual information, or ANOVA F-value and select the top K features or top X percentile.",
+      "relevant_chunk_ids": [
+        "d41de444-d6da-55dc-bb30-62dc8a7785af",
+        "456eab35-c1e2-57e1-8482-e049423cd1a5"
+      ]
+    },
+    {
+      "id": "T12",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "What does PCA stand for and what analogy is used to explain it?",
+      "expected_answer": "PCA stands for Principal Component Analysis; it is explained as squeezing a big photo into a smaller one while keeping the important parts visible.",
+      "relevant_chunk_ids": [
+        "10c52314-fa92-5375-9a8b-e69d66d1e501",
+        "f9a49d5c-0309-58b3-9844-76f3ad2bbebd"
+      ]
+    },
+    {
+      "id": "T13",
+      "split": "tuning",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "question": "Which three cross-validation techniques are listed on slide 62 of Lecture 4, including LOO?",
+      "expected_answer": "K-Fold, Stratified K-Fold, and Leave-One-Out (LOO).",
+      "relevant_chunk_ids": [
+        "79eca74b-7b84-585a-855f-9a969b25fe70"
+      ]
+    },
+    {
+      "id": "T14",
+      "split": "tuning",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why do traditional rule-based expert systems fail to get smarter over time?",
+      "expected_answer": "They are built entirely from manual human rules, cannot learn from data or improve with experience, and are hard to update as domains evolve.",
+      "relevant_chunk_ids": [
+        "5a44ee41-3553-5876-981f-9d57ced7675b",
+        "83b80d7f-ca99-5e8f-917f-22c17934cb1e"
+      ]
+    },
+    {
+      "id": "T15",
+      "split": "tuning",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "How does reasoning differ when starting from observed symptoms versus starting from a suspected illness?",
+      "expected_answer": "Forward Chaining goes from symptoms to disease (data-driven), while Backward Chaining starts from a suspected disease and checks for supporting symptoms (goal-driven).",
+      "relevant_chunk_ids": [
+        "53b5eec0-554c-53a9-8111-69c763b1e21d",
+        "fd273b50-cb3e-5b98-835a-ad14e6416114"
+      ]
+    },
+    {
+      "id": "T16",
+      "split": "tuning",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why should numerical features with different scales like Age and Marks be rescaled before training?",
+      "expected_answer": "Otherwise the machine may give more attention to larger numbers; Min-Max Scaling or Standardization (Z-score) ensures features are treated on a comparable scale.",
+      "relevant_chunk_ids": [
+        "198da24d-84c3-54b6-928d-c158e8d74337",
+        "4c0f6b74-7a99-5b6d-b3ee-58429c95e9a7"
+      ]
+    },
+    {
+      "id": "T17",
+      "split": "tuning",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why can a single train/test split be unreliable and how does repeating splits solve it?",
+      "expected_answer": "A single split may give a lucky or unlucky result; K-Fold Cross-Validation splits data into K folds, trains on K-1 folds, tests on the remaining fold K times, and averages the score.",
+      "relevant_chunk_ids": [
+        "08850e80-bd75-5803-bbe8-d8321d6fee5f",
+        "4960fad3-cc17-5a78-a561-1a3454784b2d"
+      ]
+    },
+    {
+      "id": "T18",
+      "split": "tuning",
+      "slice": "paraphrased",
+      "answerable": true,
+      "question": "Why is raw data prepared before feeding it into a machine learning algorithm?",
+      "expected_answer": "Raw data is often messy, incomplete, noisy, or inconsistent, so preprocessing cleans missing values, encodes categories, and normalizes features.",
+      "relevant_chunk_ids": [
+        "64866362-eca4-500b-8497-34a7cbcb33b1",
+        "80c69f13-8875-53d9-a7ab-618d48d51e59"
+      ]
+    },
+    {
+      "id": "T19",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "Explain the roles of the Knowledge Base, Inference Engine, and Explanation Facility in an Expert System.",
+      "expected_answer": "The Knowledge Base stores declarative facts and procedural rules; the Inference Engine applies if-then reasoning to derive conclusions; the Explanation Facility justifies how and why conclusions were reached.",
+      "relevant_chunk_ids": [
+        "d72fc450-0b97-5fbd-84ee-2b9b8d11015f",
+        "53b5eec0-554c-53a9-8111-69c763b1e21d",
+        "38e6ef36-2727-5d4b-9072-666b0495e92b"
+      ]
+    },
+    {
+      "id": "T20",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "Compare Forward Chaining and Backward Chaining using the flu diagnosis examples from Lecture 3.",
+      "expected_answer": "Forward Chaining starts from known facts (fever, headache, runny nose) and fires matching rules to conclude flu; Backward Chaining starts with the goal ('Is the patient likely to have flu?') and checks rules to verify conditions.",
+      "relevant_chunk_ids": [
+        "0d0d1550-98b2-52d3-82ed-b49ddbe93916",
+        "73fe1e2d-2317-5fe5-90c1-39822a7b1f26",
+        "dea0fee7-a581-5006-a750-ceebb145b527"
+      ]
+    },
+    {
+      "id": "T21",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "What are the real-world data quality problems described under Data Cleaning?",
+      "expected_answer": "Incomplete data (lacking values/attributes), noisy data (errors/outliers like Salary='10'), inconsistent data (discrepancies in codes/names or duplicate records), and intentional disguised missing data (e.g., Jan. 1 birthday).",
+      "relevant_chunk_ids": [
+        "0636aa42-c8a1-5411-bdf6-5877b4fe5e79",
+        "83e6c067-e754-5ee0-aacd-60705e200e0e",
+        "e3dde8c2-419b-5ca2-8ca3-225ca9d5e81e"
+      ]
+    },
+    {
+      "id": "T22",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "Compare Filter, Wrapper, and Embedded feature selection methods.",
+      "expected_answer": "Filter methods use statistical tests independent of any model (fast); Wrapper methods evaluate feature combinations with a predictive model (more accurate but expensive and prone to overfitting); Embedded methods integrate selection into model training (balanced and model-specific).",
+      "relevant_chunk_ids": [
+        "18fb35df-eb8a-5bac-96bd-c44f07388838",
+        "a82b8f52-d77f-552b-8e82-f48db3c7e4ea",
+        "3d843396-6b06-5d83-b483-873a1da3b2b0",
+        "733c5124-015c-56c0-805e-c68205034d39"
+      ]
+    },
+    {
+      "id": "T23",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "How do Overfitting, Underfitting, and a well-generalizing model differ?",
+      "expected_answer": "Overfitting memorizes noise/outliers and performs well on training data but poorly on test data; Underfitting is too simple and performs poorly on both; a good model generalizes patterns to unseen data.",
+      "relevant_chunk_ids": [
+        "b4dc8213-a355-5afd-9bab-678da6d96092",
+        "74642f29-2538-51cc-8140-9afcc7c66175",
+        "020ff6c0-d0af-5811-8aee-dc5fef4e5166"
+      ]
+    },
+    {
+      "id": "T24",
+      "split": "tuning",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "question": "What is an Ontology, what are its four properties, and what are its main challenges?",
+      "expected_answer": "An ontology represents concepts, properties, and relationships with four properties (Formal, Explicit, Shared, Conceptualization); challenges include requiring experts, unsuitability for unstructured data, and difficulty capturing uncertainty.",
+      "relevant_chunk_ids": [
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "954828a3-e935-57f5-860a-855ae8f79918"
+      ]
+    },
+    {
+      "id": "T25",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How does the scaled dot-product self-attention formula work in Transformer neural networks?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T26",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "What are the mathematical equations for the Adam optimizer's first and second moment estimates?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T27",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How does SMOTE generate synthetic minority-class samples for imbalanced classification?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T28",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How do Support Vector Machines use the RBF kernel trick to separate non-linear data?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T29",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How are Shapley (SHAP) values computed to explain gradient boosted decision trees?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T30",
+      "split": "tuning",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "question": "How does LoRA (Low-Rank Adaptation) reduce trainable parameters when fine-tuning LLMs?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T31",
+      "split": "tuning",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "What is the SQL syntax to create a B-tree index in PostgreSQL?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T32",
+      "split": "tuning",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "Explain how Kubernetes Horizontal Pod Autoscaler scales pods based on CPU usage.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T33",
+      "split": "tuning",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "What ingredients and oven temperature are needed to bake a chocolate sponge cake?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    },
+    {
+      "id": "T34",
+      "split": "tuning",
+      "slice": "far_oos",
+      "answerable": false,
+      "question": "What happens during the light-dependent reactions of plant photosynthesis?",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4).",
+      "relevant_chunk_ids": []
+    }
+  ]
+}

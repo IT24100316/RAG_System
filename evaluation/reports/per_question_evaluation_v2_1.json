@@ -1,0 +1,2886 @@
+{
+  "A": [
+    {
+      "id": "Q01",
+      "category": "direct",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Knowledge Base",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Inference Engine",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "User Interface",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Explanation Facility",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Developer Interface",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 6,
+        "grounded_sentences": 6,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided document, the five key components of Expert Systems are:\n\n1. **Knowledge Base**: Stores facts and rules [AI__ML_lecture_3.pdf, Page 6].\n2. **Inference Engine**: Applies rules to facts [AI__ML_lecture_3.pdf, Page 6].\n3. **User Interface**: Allows humans to interact with the system [AI__ML_lecture_3.pdf, Page 6].\n4. **Explanation Facility**: Explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6].\n5. **Developer Interface**: Helps experts [AI__ML_lecture_3.pdf, Page 6].",
+      "expected_answer": "The five key components are Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface."
+    },
+    {
+      "id": "Q02",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "simulate",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "decision-making",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "human expert",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "specific domain",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "if-then rules",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain (such as medicine, engineering, or finance). It follows if-then rules to reach conclusions based on expert knowledge stored in its system [AI__ML_lecture_3.pdf, Page 3].",
+      "expected_answer": "An Expert System is a computer program designed to simulate the decision-making ability of a human expert in a specific domain using if-then rules based on stored expert knowledge."
+    },
+    {
+      "id": "Q03",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "raw facts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "organized data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "meaningful insights",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 4,
+        "grounded_sentences": 3,
+        "sentence_grounding_ratio": 0.75,
+        "ungrounded_sentences": [
+          "According to Lecture 3, they differ as follows:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "According to Lecture 3, they differ as follows:\n* **Data** consists of raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information** is organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge** consists of meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+      "expected_answer": "Data consists of raw facts (e.g., 98.6), Information is organized data (e.g., Temperature = 98.6\u00b0F), and Knowledge is meaningful insights (e.g., 98.6\u00b0F is a normal body temperature)."
+    },
+    {
+      "id": "Q04",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Forward Chaining",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Data-Driven",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "known facts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Backward Chaining",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Goal-Driven",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "goal",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 6,
+        "valid_count": 6,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 4,
+        "sentence_grounding_ratio": 0.8,
+        "ungrounded_sentences": [
+          "Based on the provided documents, the difference is:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the difference is:\n\n* **Forward Chaining (Data-Driven Reasoning):** Starts with known facts (input data) or symptoms, applying rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 8, Page 9]. (e.g., from symptoms $\\rightarrow$ disease) [AI__ML_lecture_3.pdf, Page 8].\n* **Backward Chaining (Goal-Driven Reasoning):** Starts with a goal or suspected disease, looks for rules to support it, and checks/asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10]. (e.g., from suspected disease $\\rightarrow$ check for symptoms) [AI__ML_lecture_3.pdf, Page 8].",
+      "expected_answer": "Forward Chaining is data-driven reasoning that starts from known facts/symptoms and applies rules to infer conclusions; Backward Chaining is goal-driven reasoning that starts from a goal/suspected disease and checks rules to verify conditions."
+    },
+    {
+      "id": "Q05",
+      "category": "direct",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "XCON",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "DEC",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "$25 million",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "XCON saved $25 million for DEC by automating the configuration of computer systems [AI__ML_lecture_3.pdf, Page 19].",
+      "expected_answer": "XCON (Computing) automated configuration of computer systems and saved $25 million for DEC."
+    },
+    {
+      "id": "Q06",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "how and why",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "conclusion",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "user trust",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "transparency",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 2,
+        "valid_count": 2,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "The purpose of the Explanation Facility is to explain how and why a certain conclusion was reached, acting like a teacher that justifies answers (e.g., justifying a diagnosis by stating which symptoms were observed) [AI__ML_lecture_3.pdf, Page 14]. It builds user trust and ensures transparency, and in legal expert systems, it shows which laws and facts supported a given legal recommendation [AI__ML_lecture_3.pdf, Page 14].",
+      "expected_answer": "The Explanation Facility explains how and why a conclusion was reached, building user trust and ensuring transparency."
+    },
+    {
+      "id": "Q07",
+      "category": "paraphrased",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.6667,
+      "key_point_results": [
+        {
+          "key_point": "manual rules",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "cannot learn from data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "no improvement over time",
+          "match_type": "accepted_human_review",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Accepted via transparent human review: Verified against Lecture 3 p.20 ('no improvement over time') and p.30 ('don't improve with experience')."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 2,
+        "valid_count": 2,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Traditional rule-based expert systems fail to get smarter over time because they cannot learn from data and lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 20, Page 30].",
+      "expected_answer": "They are built entirely with manual rules created by human experts and cannot learn from data, so they show no improvement over time."
+    },
+    {
+      "id": "Q08",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "concepts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "properties",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "relationships",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Formal",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Explicit",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Shared",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Conceptualization",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 5,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "An ontology represents knowledge in a structured way that computers can understand and reason with, which includes concepts (things), properties (features), and relationships between those concepts [AI__ML_lecture_3.pdf, Page 22]. \n\nIts four core properties are:\n1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].",
+      "expected_answer": "An ontology is a structured way to represent knowledge including concepts, properties, and relationships. Its four properties are Formal, Explicit, Shared, and Conceptualization."
+    },
+    {
+      "id": "Q09",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.5,
+      "key_point_results": [
+        {
+          "key_point": "John",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Anna",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "hasSibling",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "isParentOf",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "isChildOf",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "John's mother is Anna's mother",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "The Family Tree analogy illustrates ontology reasoning by showing how you can infer new facts\u2014such as that \"John\u2019s mother is Anna\u2019s mother\"\u2014without them being explicitly stated, because the structure of the classes, instances, and relationships helps you reason about who is related to whom [AI__ML_lecture_3.pdf, Page 24].",
+      "expected_answer": "Using classes (Parent, Child, Sibling) and relationships (hasSibling, isParentOf, isChildOf) for instances like John and Anna, the ontology lets a system infer that John's mother is Anna's mother without it being explicitly stated."
+    },
+    {
+      "id": "Q10",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "domain experts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "unstructured data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "uncertainty",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "lack learning capability",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 7,
+        "valid_count": 7,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 9,
+        "grounded_sentences": 9,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the challenges of ontologies include:\n* They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n* They are best for well-structured knowledge and are not suitable for unstructured data like text, images, and audio [AI__ML_lecture_3.pdf, Page 29].\n* They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].\n* They require manual creation and do not adapt to changing data [AI__ML_lecture_3.pdf, Page 30].\n\nAI moved beyond them and rule-based systems to modern techniques because:\n* Rule-based systems are limited in flexibility and scalability [AI__ML_lecture_3.pdf, Page 30].\n* Both ontologies and rule-based systems lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 30].\n* They struggle with unstructured, ambiguous, or noisy real-world data (such as images, social media text, and sensor data) [AI__ML_lecture_3.pdf, Page 30].",
+      "expected_answer": "Ontologies require domain experts to build/maintain, are not suitable for unstructured data (text, images, audio), are limited in capturing uncertainty, and lack learning capability to adapt to noisy real-world data."
+    },
+    {
+      "id": "Q11",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "sequence of steps",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Data flow",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Model building",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Evaluation",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Deployment",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "A Machine Learning Pipeline is a sequence of steps that transforms raw data into valuable predictions using machine learning techniques [AI___ML_lecture_4.pdf, Page 4]. It helps automate and streamline:\n1. Data flow [AI___ML_lecture_4.pdf, Page 4]\n2. Model building [AI___ML_lecture_4.pdf, Page 4]\n3. Evaluation [AI___ML_lecture_4.pdf, Page 4]\n4. Deployment [AI___ML_lecture_4.pdf, Page 4]",
+      "expected_answer": "A Machine Learning Pipeline is a sequence of steps transforming raw data into predictions. It automates and streamlines Data flow, Model building, Evaluation, and Deployment."
+    },
+    {
+      "id": "Q12",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "tabular format",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "free-form text",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "BeautifulSoup",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Scrapy",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Postman",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Python Requests",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Apache NiFi",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Talend",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Airbyte",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 7,
+        "valid_count": 7,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 8,
+        "grounded_sentences": 8,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents:\n\n* **Structured Data:** Is in a tabular format and is easily searchable (e.g., databases, CSV files) [AI___ML_lecture_4.pdf, Page 9].\n* **Unstructured Data:** Consists of free-form text, images, audio, etc. (e.g., social media, emails) [AI___ML_lecture_4.pdf, Page 9].\n\n**Tools listed for data acquisition:**\n* **Databases:** SQL, NoSQL [AI___ML_lecture_4.pdf, Page 9]\n* **Files:** CSV, Excel, JSON, XML [AI___ML_lecture_4.pdf, Page 9]\n* **Web scraping tools:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+      "expected_answer": "Structured data is in tabular format and easily searchable (databases, CSVs), whereas unstructured data is free-form text, images, or audio. Data acquisition tools include BeautifulSoup, Scrapy, Postman, Python Requests, Apache NiFi, Talend, and Airbyte."
+    },
+    {
+      "id": "Q13",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "average (mean)",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "zero",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "unknown",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "drop the row",
+          "match_type": "lexical_stem",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched via lexical/stem overlap (100%) within a single sentence."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 4,
+        "valid_count": 4,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, missing data values can be handled during data preprocessing by:\n\n* Filling them with the average (mean) [AI___ML_lecture_4.pdf, Page 12, Page 21]\n* Filling them with zero or \"unknown\" [AI___ML_lecture_4.pdf, Page 12]\n* Dropping the row (if too many values are missing) [AI___ML_lecture_4.pdf, Page 12]",
+      "expected_answer": "Missing values can be handled by filling with the average (mean), filling with zero or 'unknown', or dropping the row if too many values are missing."
+    },
+    {
+      "id": "Q14",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Label Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "One-Hot Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Target Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 4,
+        "grounded_sentences": 3,
+        "sentence_grounding_ratio": 0.75,
+        "ungrounded_sentences": [
+          "Based on the provided documents, the comparison and methods for converting categorical data are as follows:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the comparison and methods for converting categorical data are as follows:\n\n* **Label Encoding:** Converts categories into numbers (e.g., Yes \u2192 1, No \u2192 0) [AI___ML_lecture_4.pdf, Page 13].\n* **One-Hot Encoding:** Converts categories into separate columns (e.g., Country \u2192 UK, India become separate columns) [AI___ML_lecture_4.pdf, Page 13].\n* **Target Encoding:** Replaces categories with the mean of the target variable for each category [AI___ML_lecture_4.pdf, Page 13].",
+      "expected_answer": "Label Encoding maps categories to integers (Yes->1, No->0); One-Hot Encoding creates separate columns per category (UK, India); Target Encoding replaces categories with the mean of the target variable for each category."
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrased",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "treated equally",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Min-Max Scaling",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Standardization (Z-score)",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Numerical features should be rescaled because a machine may give more attention to bigger numbers, and scaling ensures all features are treated equally [AI___ML_lecture_4.pdf, Page 15]. \n\nThe two scaling methods mentioned are:\n1. Min-Max Scaling [AI___ML_lecture_4.pdf, Page 15]\n2. Standardization (Z-score) [AI___ML_lecture_4.pdf, Page 15]",
+      "expected_answer": "Without scaling, larger-range numbers (e.g., Age 10-80 vs Marks 0-10) receive undue attention; scaling ensures all features are treated equally using Min-Max Scaling (0 to 1) or Standardization (Z-score)."
+    },
+    {
+      "id": "Q16",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "incomplete",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "noisy",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "inconsistent",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Intentional",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 4,
+        "valid_count": 4,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 4,
+        "sentence_grounding_ratio": 0.8,
+        "ungrounded_sentences": [
+          "Based on the provided context, real-world data can be dirty due to the following problems:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided context, real-world data can be dirty due to the following problems:\n\n1. **Incomplete**: lacking attribute values, lacking certain attributes of interest, or containing only aggregate data [AI___ML_lecture_4.pdf, Page 16].\n2. **Noisy**: containing noise, errors, or outliers [AI___ML_lecture_4.pdf, Page 16].\n3. **Inconsistent**: containing discrepancies in codes or names, or discrepancies between duplicate records [AI___ML_lecture_4.pdf, Page 16].\n4. **Intentional**: e.g., disguised missing data [AI___ML_lecture_4.pdf, Page 16].",
+      "expected_answer": "Real-world data is dirty due to being incomplete (missing values), noisy (errors/outliers), inconsistent (code/name discrepancies), and intentional (disguised missing data like Jan. 1 birthdays)."
+    },
+    {
+      "id": "Q17",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "api_error",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": true,
+      "review_reasons": [
+        "LLM generation failed with API error."
+      ],
+      "generated_answer": "ERROR: LLM call failed",
+      "expected_answer": "Unlike correlation, which captures only linear relationships, Mutual Information measures shared information between a feature and target and captures any kind of dependency (linear or non-linear)."
+    },
+    {
+      "id": "Q18",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Filter Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "statistical tests",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Wrapper Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "predictive model",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Embedded Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "model training",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 7,
+        "valid_count": 7,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 7,
+        "grounded_sentences": 7,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, feature selection methods are categorized into three main types [AI___ML_lecture_4.pdf, Page 30], which can be compared as follows:\n\n*   **Filter Methods:**\n    *   **Approach:** Select features based on statistical tests and intrinsic properties of the data, remaining independent of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n*   **Wrapper Methods:**\n    *   **Approach:** Evaluate different combinations of features using a predictive model, where performance metrics (such as accuracy or RMSE) determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n*   **Embedded Methods:**\n    *   **Approach:** Feature selection is integrated directly within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n    *   **Key Characteristics:** Provides a balance between performance and computational cost, is model-specific, and automatically selects features during training [AI___ML_lecture_4.pdf, Page 35].",
+      "expected_answer": "Filter methods use statistical tests independent of any ML algorithm (fast, efficient); Wrapper methods evaluate feature combinations with a predictive model (accurate, expensive, prone to overfitting); Embedded methods integrate selection inside model training (balanced, model-specific)."
+    },
+    {
+      "id": "Q19",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "learned by the model",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "define before training",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "A parameter is learned by the model from the data (such as weights in linear regression), whereas a hyperparameter is a setting that you define before training the model [AI___ML_lecture_4.pdf, Page 44].",
+      "expected_answer": "A parameter is learned by the model from data (e.g., weights in linear regression), whereas a hyperparameter is a setting defined by the user before training."
+    },
+    {
+      "id": "Q20",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "K equal parts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "K-1 folds",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Overfitting",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "noise and outliers",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Underfitting",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "too simple",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 7,
+        "grounded_sentences": 6,
+        "sentence_grounding_ratio": 0.8571,
+        "ungrounded_sentences": [
+          "Overfitting and underfitting differ in the following ways:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "K-Fold Cross-Validation works by splitting data into $K$ equal parts (called \"folds\"), training on $K-1$ folds, and testing on the remaining 1 fold. This process is repeated $K$ times, changing the test fold each time, and the average score is calculated to provide a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].\n\nOverfitting and underfitting differ in the following ways:\n* **Overfitting:** The model learns too much, including noise and outliers in the training data, because it is too complex and tries to fit everything perfectly. As a result, it performs well on training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n* **Underfitting:** The model does not learn enough from the training data because it is too simple and cannot capture patterns. As a result, it performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+      "expected_answer": "K-Fold Cross-Validation splits data into K equal folds, trains on K-1 folds and tests on 1 fold, repeating K times and averaging scores. Overfitting learns noise/outliers (high train, poor test accuracy), while underfitting is too simple (poor on both train and test)."
+    },
+    {
+      "id": "Q21",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q22",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q23",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q24",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q25",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    }
+  ],
+  "B": [
+    {
+      "id": "Q01",
+      "category": "direct",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Knowledge Base",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Inference Engine",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "User Interface",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Explanation Facility",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Developer Interface",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "The five key components of an Expert System are:\n\n1. **Knowledge Base** [AI__ML_lecture_3.pdf, Page 6]\n2. **Inference Engine** [AI__ML_lecture_3.pdf, Page 6]\n3. **User Interface** [AI__ML_lecture_3.pdf, Page 6]\n4. **Explanation Facility** [AI__ML_lecture_3.pdf, Page 6]\n5. **Developer Interface** [AI__ML_lecture_3.pdf, Page 6]",
+      "expected_answer": "The five key components are Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface."
+    },
+    {
+      "id": "Q02",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "simulate",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "decision-making",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "human expert",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "specific domain",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "if-then rules",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 2,
+        "valid_count": 2,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific domain (such as medicine, engineering, or finance) [AI__ML_lecture_3.pdf, Page 3]. It does not think like a human, but instead follows if-then rules to reach conclusions based on expert knowledge stored within the system [AI__ML_lecture_3.pdf, Page 3].",
+      "expected_answer": "An Expert System is a computer program designed to simulate the decision-making ability of a human expert in a specific domain using if-then rules based on stored expert knowledge."
+    },
+    {
+      "id": "Q03",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "raw facts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "organized data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "meaningful insights",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 4,
+        "grounded_sentences": 4,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "According to the provided text, Data, Information, and Knowledge differ as follows:\n\n* **Data:** Raw facts (e.g., \u201c98.6\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Information:** Organized data (e.g., \u201cTemperature = 98.6\u00b0F\u201d) [AI__ML_lecture_3.pdf, Page 4].\n* **Knowledge:** Meaningful insights (e.g., \u201c98.6\u00b0F is a normal body temperature\u201d) [AI__ML_lecture_3.pdf, Page 4].",
+      "expected_answer": "Data consists of raw facts (e.g., 98.6), Information is organized data (e.g., Temperature = 98.6\u00b0F), and Knowledge is meaningful insights (e.g., 98.6\u00b0F is a normal body temperature)."
+    },
+    {
+      "id": "Q04",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Forward Chaining",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Data-Driven",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "known facts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Backward Chaining",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Goal-Driven",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "goal",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 6,
+        "valid_count": 6,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 4,
+        "sentence_grounding_ratio": 0.8,
+        "ungrounded_sentences": [
+          "Based on the provided documents, the differences are:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the differences are:\n\n* **Forward Chaining (Data-Driven Reasoning):** Starts with known facts (input data) and applies rules to infer new facts until a goal is reached [AI__ML_lecture_3.pdf, Page 8, Page 9]. For example, it goes from symptoms to a disease [AI__ML_lecture_3.pdf, Page 8].\n* **Backward Chaining (Goal-Driven Reasoning):** Starts with a goal (e.g., a suspected disease), looks for rules that support this goal, and asks questions to verify the conditions of those rules [AI__ML_lecture_3.pdf, Page 8, Page 10]. For example, it goes from a suspected disease to checking for symptoms [AI__ML_lecture_3.pdf, Page 8].",
+      "expected_answer": "Forward Chaining is data-driven reasoning that starts from known facts/symptoms and applies rules to infer conclusions; Backward Chaining is goal-driven reasoning that starts from a goal/suspected disease and checks rules to verify conditions."
+    },
+    {
+      "id": "Q05",
+      "category": "direct",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.3333,
+      "key_point_results": [
+        {
+          "key_point": "XCON",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "DEC",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "$25 million",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "XCON [AI__ML_lecture_3.pdf, Page 19]",
+      "expected_answer": "XCON (Computing) automated configuration of computer systems and saved $25 million for DEC."
+    },
+    {
+      "id": "Q06",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "how and why",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "conclusion",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "user trust",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "transparency",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 4,
+        "valid_count": 4,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 3,
+        "grounded_sentences": 3,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "The purpose of the explanation facility is to explain how and why a certain conclusion was reached [AI__ML_lecture_3.pdf, Page 14]. It justifies answers (acting like a teacher, such as explaining \"I diagnosed flu because fever + cough were observed\"), builds user trust, ensures transparency [AI__ML_lecture_3.pdf, Page 14], and explains the reasoning behind decisions [AI__ML_lecture_3.pdf, Page 6]. For example, in legal expert systems, it shows which laws and facts supported a given legal recommendation [AI__ML_lecture_3.pdf, Page 14].",
+      "expected_answer": "The Explanation Facility explains how and why a conclusion was reached, building user trust and ensuring transparency."
+    },
+    {
+      "id": "Q07",
+      "category": "paraphrased",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.6667,
+      "key_point_results": [
+        {
+          "key_point": "manual rules",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "cannot learn from data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "no improvement over time",
+          "match_type": "accepted_human_review",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Accepted via transparent human review: Verified against Lecture 3 p.20 ('no improvement over time') and p.30 ('don't improve with experience')."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 2,
+        "valid_count": 2,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Traditional rule-based expert systems fail to get smarter over time because they cannot learn from data and lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 20, Page 30].",
+      "expected_answer": "They are built entirely with manual rules created by human experts and cannot learn from data, so they show no improvement over time."
+    },
+    {
+      "id": "Q08",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "concepts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "properties",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "relationships",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Formal",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Explicit",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Shared",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Conceptualization",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 5,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "An ontology is a structured way to represent knowledge, including concepts (things), properties (features), and relationships between those concepts, in a way that computers can understand and reason with [AI__ML_lecture_3.pdf, Page 22]. \n\nIts four core properties are:\n1. **Formal:** It follows a specific structure and rules [AI__ML_lecture_3.pdf, Page 22].\n2. **Explicit:** All terms and relationships are clearly defined [AI__ML_lecture_3.pdf, Page 22].\n3. **Shared:** Agreed upon by a group of users or systems [AI__ML_lecture_3.pdf, Page 22].\n4. **Conceptualization:** It reflects how we view a part of the world [AI__ML_lecture_3.pdf, Page 22].",
+      "expected_answer": "An ontology is a structured way to represent knowledge including concepts, properties, and relationships. Its four properties are Formal, Explicit, Shared, and Conceptualization."
+    },
+    {
+      "id": "Q09",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.5,
+      "key_point_results": [
+        {
+          "key_point": "John",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Anna",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "hasSibling",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "isParentOf",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "isChildOf",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        },
+        {
+          "key_point": "John's mother is Anna's mother",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "The Family Tree analogy illustrates ontology reasoning by showing how you can infer new facts\u2014such as concluding that \"John\u2019s mother is Anna\u2019s mother\"\u2014without that fact being explicitly stated, using the defined structure of classes, instances, and relationships [AI__ML_lecture_3.pdf, Page 24].",
+      "expected_answer": "Using classes (Parent, Child, Sibling) and relationships (hasSibling, isParentOf, isChildOf) for instances like John and Anna, the ontology lets a system infer that John's mother is Anna's mother without it being explicitly stated."
+    },
+    {
+      "id": "Q10",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "domain experts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "unstructured data",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "uncertainty",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "lack learning capability",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 7,
+        "valid_count": 7,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 8,
+        "grounded_sentences": 8,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the challenges of ontologies include:\n* They require domain experts to build and maintain [AI__ML_lecture_3.pdf, Page 29].\n* They require manual creation and do not adapt to changing data [AI__ML_lecture_3.pdf, Page 30].\n* They are not suitable for unstructured data such as text, images, and audio [AI__ML_lecture_3.pdf, Page 29].\n* They are limited in capturing uncertainty or probabilistic relationships [AI__ML_lecture_3.pdf, Page 29].\n\nAI moved beyond them and rule-based systems to modern techniques because:\n* They are limited in flexibility and scalability [AI__ML_lecture_3.pdf, Page 30].\n* Both ontologies and rule-based systems lack learning capability, meaning they do not improve with experience [AI__ML_lecture_3.pdf, Page 30].\n* They struggle with unstructured, ambiguous, or noisy real-world data such as images, social media text, and sensor data [AI__ML_lecture_3.pdf, Page 30].",
+      "expected_answer": "Ontologies require domain experts to build/maintain, are not suitable for unstructured data (text, images, audio), are limited in capturing uncertainty, and lack learning capability to adapt to noisy real-world data."
+    },
+    {
+      "id": "Q11",
+      "category": "definition",
+      "answerable": true,
+      "classification": "api_error",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": true,
+      "review_reasons": [
+        "LLM generation failed with API error."
+      ],
+      "generated_answer": "ERROR: LLM call failed",
+      "expected_answer": "A Machine Learning Pipeline is a sequence of steps transforming raw data into predictions. It automates and streamlines Data flow, Model building, Evaluation, and Deployment."
+    },
+    {
+      "id": "Q12",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "tabular format",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "free-form text",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "BeautifulSoup",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Scrapy",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Postman",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Python Requests",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Apache NiFi",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Talend",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Airbyte",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 5,
+        "valid_count": 5,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 8,
+        "grounded_sentences": 8,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the difference between structured and unstructured data is:\n* **Structured data** is in a tabular format and is easily searchable (such as databases and CSV files) [AI___ML_lecture_4.pdf, Page 9].\n* **Unstructured data** consists of free-form text, images, audio, etc. (such as social media and emails) [AI___ML_lecture_4.pdf, Page 9].\n\nThe tools listed for data acquisition are:\n* **Web scraping:** BeautifulSoup, Scrapy [AI___ML_lecture_4.pdf, Page 9]\n* **API clients:** Postman, Python Requests [AI___ML_lecture_4.pdf, Page 9]\n* **ETL tools:** Apache NiFi, Talend, Airbyte [AI___ML_lecture_4.pdf, Page 9]",
+      "expected_answer": "Structured data is in tabular format and easily searchable (databases, CSVs), whereas unstructured data is free-form text, images, or audio. Data acquisition tools include BeautifulSoup, Scrapy, Postman, Python Requests, Apache NiFi, Talend, and Airbyte."
+    },
+    {
+      "id": "Q13",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "average (mean)",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "zero",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "unknown",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "drop the row",
+          "match_type": "lexical_stem",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched via lexical/stem overlap (100%) within a single sentence."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 4,
+        "valid_count": 4,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 0.5,
+        "ungrounded_sentences": [
+          "Based on the provided context, missing data values can be handled in the following ways:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided context, missing data values can be handled in the following ways:\n* Filling them with the average (mean) [AI___ML_lecture_4.pdf, Page 12, Page 21]\n* Filling them with zero or \"unknown\" [AI___ML_lecture_4.pdf, Page 12]\n* Dropping the row (if too many values are missing) [AI___ML_lecture_4.pdf, Page 12]",
+      "expected_answer": "Missing values can be handled by filling with the average (mean), filling with zero or 'unknown', or dropping the row if too many values are missing."
+    },
+    {
+      "id": "Q14",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Label Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "One-Hot Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Target Encoding",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 4,
+        "grounded_sentences": 3,
+        "sentence_grounding_ratio": 0.75,
+        "ungrounded_sentences": [
+          "Based on the provided context, the methods for converting categorical data are compared as follows:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided context, the methods for converting categorical data are compared as follows:\n\n* **Label Encoding:** Converts categories into numbers (e.g., Yes \u2192 1, No \u2192 0) [AI___ML_lecture_4.pdf, Page 13].\n* **One-Hot Encoding:** Converts categories into separate columns (e.g., Country \u2192 UK, India) [AI___ML_lecture_4.pdf, Page 13].\n* **Target Encoding:** Replaces categories with the mean of the target variable for each category [AI___ML_lecture_4.pdf, Page 13].",
+      "expected_answer": "Label Encoding maps categories to integers (Yes->1, No->0); One-Hot Encoding creates separate columns per category (UK, India); Target Encoding replaces categories with the mean of the target variable for each category."
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrased",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "treated equally",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Min-Max Scaling",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Standardization (Z-score)",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 3,
+        "valid_count": 3,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 2,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Numerical features should be rescaled because a machine may give more attention to bigger numbers, and scaling ensures all features are treated equally [AI___ML_lecture_4.pdf, Page 15]. \n\nThe two scaling methods mentioned are:\n1. Min-Max Scaling [AI___ML_lecture_4.pdf, Page 15]\n2. Standardization (Z-score) [AI___ML_lecture_4.pdf, Page 15]",
+      "expected_answer": "Without scaling, larger-range numbers (e.g., Age 10-80 vs Marks 0-10) receive undue attention; scaling ensures all features are treated equally using Min-Max Scaling (0 to 1) or Standardization (Z-score)."
+    },
+    {
+      "id": "Q16",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.75,
+      "key_point_results": [
+        {
+          "key_point": "incomplete",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "noisy",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "inconsistent",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Intentional",
+          "match_type": "missed",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Key point not found in answer (overlap=0%)."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 4,
+        "valid_count": 4,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 5,
+        "grounded_sentences": 4,
+        "sentence_grounding_ratio": 0.8,
+        "ungrounded_sentences": [
+          "Based on the provided documents, the four real-world data quality problems described under Data Cleaning are:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the four real-world data quality problems described under Data Cleaning are:\n\n1. **Incorrect data** (e.g., instrument faulty, human or computer error, transmission error) [AI___ML_lecture_4.pdf, Page 16]\n2. **Incomplete data** (lacking attribute values, lacking certain attributes of interest, or containing only aggregate data) [AI___ML_lecture_4.pdf, Page 16]\n3. **Noisy data** (containing noise, errors, or outliers) [AI___ML_lecture_4.pdf, Page 16]\n4. **Inconsistent data** (containing discrepancies in codes or names) [AI___ML_lecture_4.pdf, Page 16]",
+      "expected_answer": "Real-world data is dirty due to being incomplete (missing values), noisy (errors/outliers), inconsistent (code/name discrepancies), and intentional (disguised missing data like Jan. 1 birthdays)."
+    },
+    {
+      "id": "Q17",
+      "category": "explanation",
+      "answerable": true,
+      "classification": "partially_correct",
+      "completeness_score": 0.6667,
+      "key_point_results": [
+        {
+          "key_point": "shared information",
+          "match_type": "rejected_human_review",
+          "matched": false,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 0.0,
+          "supported_by_context": true,
+          "explanation": "Rejected via transparent human review: Saved answers only mention 'mutual information' and omit 'shared information' from Lecture 4 p.25."
+        },
+        {
+          "key_point": "only linear relationships",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "linear or non-linear",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 1,
+        "valid_count": 1,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 1,
+        "grounded_sentences": 1,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Unlike correlation (which captures only linear relationships), mutual information captures any kind of dependency (linear or non-linear) [AI___ML_lecture_4.pdf, Page 25].",
+      "expected_answer": "Unlike correlation, which captures only linear relationships, Mutual Information measures shared information between a feature and target and captures any kind of dependency (linear or non-linear)."
+    },
+    {
+      "id": "Q18",
+      "category": "comparison",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "Filter Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "statistical tests",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Wrapper Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "predictive model",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Embedded Methods",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "model training",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 7,
+        "valid_count": 7,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 7,
+        "grounded_sentences": 7,
+        "sentence_grounding_ratio": 1.0,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, feature selection methods are categorized into three main types: Filter, Wrapper, and Embedded methods [AI___ML_lecture_4.pdf, Page 30]. They can be compared as follows:\n\n*   **Filter Methods:**\n    *   **Approach:** Select features based on statistical tests and intrinsic properties of the data, operating independently of any machine learning algorithm [AI___ML_lecture_4.pdf, Page 31].\n    *   **Key Characteristics:** Fast and computationally efficient, useful for preprocessing large datasets, and not tailored to a specific model [AI___ML_lecture_4.pdf, Page 31].\n\n*   **Wrapper Methods:**\n    *   **Approach:** Evaluate different combinations of features using a predictive model, using performance metrics (such as accuracy or RMSE) to determine which features to keep [AI___ML_lecture_4.pdf, Page 33].\n    *   **Key Characteristics:** More accurate than filter methods, computationally expensive, and prone to overfitting if not carefully tuned [AI___ML_lecture_4.pdf, Page 33].\n\n*   **Embedded Methods:**\n    *   **Approach:** Feature selection is integrated within the model training process, allowing the model itself to select important features during learning [AI___ML_lecture_4.pdf, Page 35].\n    *   **Key Characteristics:** Provide a balance between performance and computational cost, are model-specific, and automatically select features during training [AI___ML_lecture_4.pdf, Page 35].",
+      "expected_answer": "Filter methods use statistical tests independent of any ML algorithm (fast, efficient); Wrapper methods evaluate feature combinations with a predictive model (accurate, expensive, prone to overfitting); Embedded methods integrate selection inside model training (balanced, model-specific)."
+    },
+    {
+      "id": "Q19",
+      "category": "definition",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "learned by the model",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "define before training",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 2,
+        "valid_count": 2,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 3,
+        "grounded_sentences": 2,
+        "sentence_grounding_ratio": 0.6667,
+        "ungrounded_sentences": [
+          "Based on the provided documents, the difference is:"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "Based on the provided documents, the difference is:\n\n* **A parameter** is learned by the model from the data (for example, weights in linear regression) [AI___ML_lecture_4.pdf, Page 44].\n* **A hyperparameter** is a setting that you define before training the model, acting as the \"settings\" or \"knobs\" you can tune to improve model performance [AI___ML_lecture_4.pdf, Page 44].",
+      "expected_answer": "A parameter is learned by the model from data (e.g., weights in linear regression), whereas a hyperparameter is a setting defined by the user before training."
+    },
+    {
+      "id": "Q20",
+      "category": "multi_part",
+      "answerable": true,
+      "classification": "correct",
+      "completeness_score": 1.0,
+      "key_point_results": [
+        {
+          "key_point": "K equal parts",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "K-1 folds",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Overfitting",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "noise and outliers",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "Underfitting",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        },
+        {
+          "key_point": "too simple",
+          "match_type": "exact_normalized",
+          "matched": true,
+          "needs_manual_review": false,
+          "token_overlap_ratio": 1.0,
+          "supported_by_context": true,
+          "explanation": "Matched exact normalized substring in generated answer."
+        }
+      ],
+      "citation_check": {
+        "cited_count": 8,
+        "valid_count": 8,
+        "invalid_citations": [],
+        "citation_validity_rate": 1.0
+      },
+      "grounding_check": {
+        "substantive_sentences": 10,
+        "grounded_sentences": 9,
+        "sentence_grounding_ratio": 0.9,
+        "ungrounded_sentences": [
+          "**Overfitting and underfitting differ in the following ways:**"
+        ]
+      },
+      "used_fallback": false,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "**K-Fold Cross-Validation works by:**\n* Splitting data into K equal parts called \"folds\" [AI___ML_lecture_4.pdf, Page 49].\n* Training on K-1 folds and testing on the 1 remaining fold [AI___ML_lecture_4.pdf, Page 49].\n* Repeating this process K times, with the test fold changing each time [AI___ML_lecture_4.pdf, Page 49].\n* Calculating the average score to obtain a more reliable performance estimate [AI___ML_lecture_4.pdf, Page 49].\n\n**Overfitting and underfitting differ in the following ways:**\n* **Overfitting** occurs when the model learns too much, including noise and outliers in the training data because it is too complex and tries to fit everything perfectly [AI___ML_lecture_4.pdf, Page 55]. As a result, it performs well on training data, but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n* **Underfitting** occurs when the model does not learn enough from the training data because it is too simple and cannot capture patterns [AI___ML_lecture_4.pdf, Page 56]. As a result, it performs poorly on both training and test data [AI___ML_lecture_4.pdf, Page 56].",
+      "expected_answer": "K-Fold Cross-Validation splits data into K equal folds, trains on K-1 folds and tests on 1 fold, repeating K times and averaging scores. Overfitting learns noise/outliers (high train, poor test accuracy), while underfitting is too simple (poor on both train and test)."
+    },
+    {
+      "id": "Q21",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q22",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q23",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q24",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    },
+    {
+      "id": "Q25",
+      "category": "out_of_scope",
+      "answerable": false,
+      "classification": "correct",
+      "completeness_score": null,
+      "key_point_results": [],
+      "citation_check": {
+        "cited_count": 0,
+        "valid_count": 0,
+        "invalid_citations": [],
+        "citation_validity_rate": null
+      },
+      "grounding_check": {
+        "substantive_sentences": 0,
+        "grounded_sentences": 0,
+        "sentence_grounding_ratio": null,
+        "ungrounded_sentences": []
+      },
+      "used_fallback": true,
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "generated_answer": "I could not find this information in the uploaded documents.",
+      "expected_answer": "Out of scope (not covered in Lecture 3 or Lecture 4)."
+    }
+  ]
+}
