@@ -42,7 +42,13 @@ def test_get_qdrant_client_local_vs_cloud_url_preference():
     local_settings = Settings(_env_file=None, QDRANT_URL="", QDRANT_HOST="localhost", QDRANT_PORT=6333)
     with patch("app.services.qdrant_service.QdrantClient") as mock_cls:
         get_qdrant_client(local_settings, timeout=3.0)
-        mock_cls.assert_called_once_with(host="localhost", port=6333, api_key=None, timeout=3.0)
+        mock_cls.assert_called_once_with(
+            host="localhost",
+            port=6333,
+            api_key=None,
+            timeout=3.0,
+            trust_env=False,
+        )
 
     cloud_settings = Settings(
         _env_file=None,

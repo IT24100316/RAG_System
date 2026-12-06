@@ -57,7 +57,7 @@ class Settings(BaseSettings):
     STALE_UPLOADING_TIMEOUT_MINUTES: int = 5
     STALE_PROCESSING_TIMEOUT_MINUTES: int = 15
     RAG_TOP_K: int = 5
-    RAG_SCORE_THRESHOLD: Optional[float] = None
+    RAG_SCORE_THRESHOLD: Optional[float] = 0.60
 
     STORAGE_DIR: str = str(BASE_DIR.parent / "storage" / "documents")
 

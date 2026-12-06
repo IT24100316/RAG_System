@@ -209,6 +209,7 @@ def test_rag_query_strips_hallucinated_citations_and_handles_llm_fallback():
         res_fb = service.answer_question(MagicMock(), "Unknown?")
     assert res_fb.used_fallback is True
     assert res_fb.citations == []
+    assert res_fb.retrieved_chunks == [hit]
 
 
 def test_rag_query_validation_and_service_error_propagation():
@@ -241,3 +242,48 @@ def test_rag_query_validation_and_service_error_propagation():
         service._llm.generate_answer.side_effect = LLMServiceError("LLM quota")
         with pytest.raises(LLMServiceError):
             service.answer_question(MagicMock(), "Q?")
+
+
+def test_rag_query_preserves_exact_retrieved_chunks_and_empty_fallbacks():
+    doc_id = str(uuid.uuid4())
+    long_text = "A" * 350
+    hit1 = _make_hit(doc_id=doc_id, filename="lecture_3.pdf", page_number=19, chunk_index=0, score=0.92, text=long_text)
+    hit2 = _make_hit(doc_id=doc_id, filename="lecture_3.pdf", page_number=19, chunk_index=1, score=0.81, text="Second chunk on same page.")
+
+    mock_embedder = MagicMock()
+    mock_embedder.embed_query.return_value = [1.0] + [0.0] * 767
+    mock_qdrant = MagicMock()
+    mock_qdrant.search_similar_chunks.return_value = [hit1, hit2]
+    mock_llm = MagicMock()
+    mock_llm.generate_answer.return_value = LLMGenerationResult(
+        answer="Grounded [lecture_3.pdf, Page 19].",
+        model="gemini-3.5-flash-lite",
+        temperature=0.0,
+        used_fallback=False,
+    )
+
+    service = RAGQueryService(
+        settings=Settings(_env_file=None),
+        embedding_service=mock_embedder,
+        qdrant_service=mock_qdrant,
+        llm_service=mock_llm,
+    )
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={uuid.UUID(doc_id): uuid.uuid4()}):
+        res = service.answer_question(MagicMock(), "Q?")
+
+    assert res.retrieved_chunks == [hit1, hit2]
+    assert res.retrieved_chunks[0].text == long_text
+    assert len(res.citations) == 1  # deduplicated by (doc_id, page_number), while both chunks preserved
+
+    # Empty retrieval fallback -> empty retrieved_chunks
+    mock_qdrant.search_similar_chunks.return_value = []
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={uuid.UUID(doc_id): uuid.uuid4()}):
+        res_empty = service.answer_question(MagicMock(), "Q?")
+    assert res_empty.used_fallback is True
+    assert res_empty.retrieved_chunks == []
+
+    # Empty KB fallback -> empty retrieved_chunks
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={}):
+        res_nokb = service.answer_question(MagicMock(), "Q?")
+    assert res_nokb.used_fallback is True
+    assert res_nokb.retrieved_chunks == []

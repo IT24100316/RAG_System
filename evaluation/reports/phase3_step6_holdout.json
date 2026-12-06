@@ -1,0 +1,487 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-06T15:00:10.453686+00:00",
+    "python_version": "3.12.7",
+    "qdrant_client_version": "1.12.1",
+    "google_genai_version": "1.15.0"
+  },
+  "step": "phase3_step6_holdout",
+  "partial": false,
+  "candidate_config": {
+    "retrieval_method": "dense_semantic_search",
+    "top_k": 5,
+    "score_threshold": 0.6,
+    "llm_temperature": 0.0,
+    "embedding_model": "gemini-embedding-001",
+    "vector_size": 768,
+    "distance_metric": "Cosine",
+    "llm_model": "gemini-3.5-flash-lite"
+  },
+  "api_usage": {
+    "embedding_cache_hits": 0,
+    "embedding_api_calls": 16,
+    "logical_llm_generation_calls": 12,
+    "gemini_sdk_method_invocations": 12,
+    "failed_sdk_method_invocations": 0
+  },
+  "answerable_summary": {
+    "count": 12,
+    "mrr": 0.9444,
+    "precision_at_5": 0.4,
+    "recall_at_5": 0.9306,
+    "hit_at_5": 1.0,
+    "ndcg_at_5": 0.8956,
+    "false_rejected_count": 0,
+    "llm_fallback_count": 0,
+    "mean_surviving_chunks": 5,
+    "mean_token_f1": 0.4164,
+    "mean_valid_citations": 1.33,
+    "total_unverified_cits_removed": 3
+  },
+  "oos_summary": {
+    "count": 4,
+    "retrieval_oos_rejection_rate": 1.0,
+    "end_to_end_oos_fallback_rate": 1.0,
+    "total_unverified_cits_removed": 0,
+    "max_dense_scores": [
+      0.5486,
+      0.529,
+      0.4998,
+      0.4558
+    ]
+  },
+  "records": [
+    {
+      "query_id": "BH01",
+      "slice": "direct",
+      "answerable": true,
+      "max_dense_score": 0.7355,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "fbc977d4-ca50-5baf-9333-f5f04a3b4b1a",
+        "7808168c-3948-5a0d-8193-e7be675d77c2",
+        "6cdf2072-0da7-5b0d-a91f-6e767d6db350",
+        "fa2f76b2-c79b-5447-ad72-87b159428666",
+        "c84e65bf-b75c-5603-856b-679f7fc2c203"
+      ],
+      "retrieval_latency_ms": 2083.9,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, the difference is:\n\n* **A parameter** is learned by the model from the data (for example, weights in linear regression) [AI___ML_lecture_4.pdf, Page 44].\n* **A hyperparameter** is a setting that you define before training the model, which can be thought of as a \"setting\" or \"knob\" you can tune to improve model performance [AI___ML_lecture_4.pdf, Page 44].",
+      "validated_answer": "Based on the provided documents, the difference is:\n\n* **A parameter** is learned by the model from the data (for example, weights in linear regression) [AI___ML_lecture_4.pdf, Page 44].\n* **A hyperparameter** is a setting that you define before training the model, which can be thought of as a \"setting\" or \"knob\" you can tune to improve model performance [AI___ML_lecture_4.pdf, Page 44].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.58,
+      "generation_latency_ms": 644.24
+    },
+    {
+      "query_id": "BH02",
+      "slice": "direct",
+      "answerable": true,
+      "max_dense_score": 0.7702,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "6d37f7f2-94dc-5e63-876b-366ff3640868",
+        "52a22a29-3e1c-57c4-8cf8-8fab10a9b811",
+        "f4e5a86e-493a-53a6-8156-5ef235c26c2e",
+        "3d843396-6b06-5d83-b483-873a1da3b2b0",
+        "02490cde-4666-5f95-985b-2b4db8dad372"
+      ],
+      "retrieval_latency_ms": 2047.04,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, the four factors to consider when selecting a model are:\n\n1. What is the problem type? (Classification, Regression, Clustering) [AI___ML_lecture_4.pdf, Page 41]\n2. How much data do you have? [AI___ML_lecture_4.pdf, Page 41]\n3. Do you need the model to be explainable? [AI___ML_lecture_4.pdf, Page 41]\n4. Do you prefer accuracy or speed? [AI___ML_lecture_4.pdf, Page 41]",
+      "validated_answer": "Based on the provided documents, the four factors to consider when selecting a model are:\n\n1. What is the problem type? (Classification, Regression, Clustering) [AI___ML_lecture_4.pdf, Page 41]\n2. How much data do you have? [AI___ML_lecture_4.pdf, Page 41]\n3. Do you need the model to be explainable? [AI___ML_lecture_4.pdf, Page 41]\n4. Do you prefer accuracy or speed? [AI___ML_lecture_4.pdf, Page 41]",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.3564,
+      "generation_latency_ms": 638.49
+    },
+    {
+      "query_id": "BH03",
+      "slice": "direct",
+      "answerable": true,
+      "max_dense_score": 0.7233,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "98f04a14-3ab5-5c2b-a206-912ccb4f54ee",
+        "02490cde-4666-5f95-985b-2b4db8dad372",
+        "48e209f1-fe13-5b89-89a2-4dca4fbbaa74",
+        "91467342-4313-5ec6-b89e-c81225f72120",
+        "06c2ad14-16e7-561e-b904-a20393cb31fe"
+      ],
+      "retrieval_latency_ms": 2072.25,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.613147
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents:\n\n* **What is Feature Engineering:** Feature engineering is the process of transforming raw data into meaningful features that improve the performance of machine learning models [AI___ML_lecture_4.pdf, Page 17]. It involves picking the right information (features), improving it, and removing unnecessary parts [AI___ML_lecture_4.pdf, Page 18]. \n* **Where it sits in the pipeline:** Its role in the machine learning pipeline comes after data preprocessing [AI___ML_lecture_4.pdf, Page 17].",
+      "validated_answer": "Based on the provided documents:\n\n* **What is Feature Engineering:** Feature engineering is the process of transforming raw data into meaningful features that improve the performance of machine learning models [AI___ML_lecture_4.pdf, Page 17]. It involves picking the right information (features), improving it, and removing unnecessary parts [AI___ML_lecture_4.pdf, Page 18]. \n* **Where it sits in the pipeline:** Its role in the machine learning pipeline comes after data preprocessing [AI___ML_lecture_4.pdf, Page 17].",
+      "valid_citations_count": 2,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.4404,
+      "generation_latency_ms": 671.62
+    },
+    {
+      "query_id": "BH04",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "max_dense_score": 0.7426,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "485b0ad2-445c-5658-bd1f-b2141dd54894",
+        "c827b43b-fca3-5d7f-9907-6da0ed257ef2",
+        "5e2d8903-0b0b-5c28-8f15-2bb575afce66",
+        "e9cc9434-c58a-59c2-b43f-cee6047c27a7",
+        "4796e492-fc99-5a7c-9674-b62c2221ac43"
+      ],
+      "retrieval_latency_ms": 2057.32,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, WebMD's symptom checker illustrates the User Interface component by having users click checkboxes for their symptoms, after which the system provides likely diagnoses [AI__ML_lecture_3.pdf, Page 12].",
+      "validated_answer": "Based on the provided documents, WebMD's symptom checker illustrates the User Interface component by having users click checkboxes for their symptoms, after which the system provides likely diagnoses [AI__ML_lecture_3.pdf, Page 12].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.459,
+      "generation_latency_ms": 467.49
+    },
+    {
+      "query_id": "BH05",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "max_dense_score": 0.7744,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "f4e5a86e-493a-53a6-8156-5ef235c26c2e",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "e0e7fd42-5ddf-5372-a861-c47d23eff9cb",
+        "1dacdaca-a008-50a7-84e2-a52d06c9cc4a",
+        "dc614528-ec3e-5766-811a-13ba818234db"
+      ],
+      "retrieval_latency_ms": 2029.24,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, Model-Based Selection works with Random Forest through the following steps:\n\n1. **Train a model:** Train a model such as a Random Forest, which internally computes feature importance during training [AI___ML_lecture_4.pdf, Page 29].\n2. **Access importance scores:** Access the `.feature_importances_` attribute to determine the importance of the features [AI___ML_lecture_4.pdf, Page 29].\n3. **Remove features:** Remove features that have low importance scores [AI___ML_lecture_4.pdf, Page 29].",
+      "validated_answer": "Based on the provided documents, Model-Based Selection works with Random Forest through the following steps:\n\n1. **Train a model:** Train a model such as a Random Forest, which internally computes feature importance during training [AI___ML_lecture_4.pdf, Page 29].\n2. **Access importance scores:** Access the `.feature_importances_` attribute to determine the importance of the features [AI___ML_lecture_4.pdf, Page 29].\n3. **Remove features:** Remove features that have low importance scores [AI___ML_lecture_4.pdf, Page 29].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.3519,
+      "generation_latency_ms": 731.05
+    },
+    {
+      "query_id": "BH06",
+      "slice": "keyword_identifier",
+      "answerable": true,
+      "max_dense_score": 0.7727,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "e46a9ec1-1394-594d-9cdb-717e9c9e6ab0",
+        "9a52c812-a103-5313-93ee-837e0767fd77",
+        "17dd70e9-8be4-56bb-906e-5fd169b34e56",
+        "c0bfbaa5-dda4-5097-b154-a44037e5f63f",
+        "a11d5cf7-1516-5b13-8d34-2cb2d9c60848"
+      ],
+      "retrieval_latency_ms": 2047.98,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, the two books and authors recommended under Further Reading and Resources are:\n\n1. *Hands-On ML with Scikit-Learn & TensorFlow* by Aur\u00e9lien G\u00e9ron [AI___ML_lecture_4.pdf, Page 63]\n2. *Pattern Recognition and Machine Learning* by Christopher Bishop [AI___ML_lecture_4.pdf, Page 63]",
+      "validated_answer": "Based on the provided documents, the two books and authors recommended under Further Reading and Resources are:\n\n1. *Hands-On ML with Scikit-Learn & TensorFlow* by Aur\u00e9lien G\u00e9ron [AI___ML_lecture_4.pdf, Page 63]\n2. *Pattern Recognition and Machine Learning* by Christopher Bishop [AI___ML_lecture_4.pdf, Page 63]",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.5676,
+      "generation_latency_ms": 1296.55
+    },
+    {
+      "query_id": "BH07",
+      "slice": "paraphrased",
+      "answerable": true,
+      "max_dense_score": 0.6677,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "cb9a795f-0095-5907-bc66-375126a568b1",
+        "8521f78b-ffae-5c98-b4b8-9b8f09290395",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "4893fe80-c695-51fc-bb77-9a580678e399"
+      ],
+      "retrieval_latency_ms": 2053.46,
+      "retrieval_metrics": {
+        "mrr": 0.333333,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.5
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, ontologies (as a structured way to represent knowledge) give meaning to data so that machines do not just see words, but see relationships and structure [AI__ML_lecture_3.pdf, Page 22, Page 25]. This structure makes data sharable and understandable across systems, achieving semantic interoperability [AI__ML_lecture_3.pdf, Page 25].",
+      "validated_answer": "Based on the provided documents, ontologies (as a structured way to represent knowledge) give meaning to data so that machines do not just see words, but see relationships and structure. This structure makes data sharable and understandable across systems, achieving semantic interoperability [AI__ML_lecture_3.pdf, Page 25].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 1,
+      "token_f1": 0.4045,
+      "generation_latency_ms": 733.64
+    },
+    {
+      "query_id": "BH08",
+      "slice": "paraphrased",
+      "answerable": true,
+      "max_dense_score": 0.7439,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "2fa38a64-2f23-5932-8b5b-81090dcbd4ac",
+        "8b6d1693-98db-5edd-a751-8376ab8ccde8",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "eb9a3763-c3b7-539b-99f9-f6f16ba2717b",
+        "e0e7fd42-5ddf-5372-a861-c47d23eff9cb"
+      ],
+      "retrieval_latency_ms": 2021.57,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, a column where nearly every record has the exact same value (low or zero variance) is removed because it carries little information and is not helpful for prediction [AI___ML_lecture_4.pdf, Page 23]. \n\nIt is filtered out using the **Variance Threshold** feature selection technique, which works by calculating the variance of each feature and removing those where the variance is less than a user-defined threshold (with a default threshold of 0) [AI___ML_lecture_4.pdf, Page 23, 25].",
+      "validated_answer": "Based on the provided documents, a column where nearly every record has the exact same value (low or zero variance) is removed because it carries little information and is not helpful for prediction [AI___ML_lecture_4.pdf, Page 23]. \n\nIt is filtered out using the **Variance Threshold** feature selection technique, which works by calculating the variance of each feature and removing those where the variance is less than a user-defined threshold (with a default threshold of 0) [AI___ML_lecture_4.pdf, Page 23, 25].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.3866,
+      "generation_latency_ms": 662.89
+    },
+    {
+      "query_id": "BH09",
+      "slice": "paraphrased",
+      "answerable": true,
+      "max_dense_score": 0.6948,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "be165318-3e98-5662-9952-34b1c86b4d71",
+        "8e7ed774-ea0f-5e39-80ed-7ff968fa94c2",
+        "74642f29-2538-51cc-8140-9afcc7c66175",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f",
+        "020ff6c0-d0af-5811-8aee-dc5fef4e5166"
+      ],
+      "retrieval_latency_ms": 2034.51,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, strong performance on training examples is insufficient to judge a model because a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52]. Specifically, a model might overfit by learning too much\u2014including noise and outliers in the training data\u2014making it perform well on training data but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n\nProper evaluation using unseen test data helps answer the following questions:\n* Is the model accurate? [AI___ML_lecture_4.pdf, Page 52]\n* Is it making too many mistakes? [AI___ML_lecture_4.pdf, Page 52]\n* Does it work well for all types of data, not just training examples? [AI___ML_lecture_4.pdf, Page 52]",
+      "validated_answer": "Based on the provided documents, strong performance on training examples is insufficient to judge a model because a model that performs well on training data might fail on new data [AI___ML_lecture_4.pdf, Page 52]. Specifically, a model might overfit by learning too much\u2014including noise and outliers in the training data\u2014making it perform well on training data but poorly on test data [AI___ML_lecture_4.pdf, Page 55].\n\nProper evaluation using unseen test data helps answer the following questions:\n* Is the model accurate? [AI___ML_lecture_4.pdf, Page 52]\n* Is it making too many mistakes? [AI___ML_lecture_4.pdf, Page 52]\n* Does it work well for all types of data, not just training examples? [AI___ML_lecture_4.pdf, Page 52]",
+      "valid_citations_count": 2,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.3605,
+      "generation_latency_ms": 811.4
+    },
+    {
+      "query_id": "BH10",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "max_dense_score": 0.7645,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "e74b3048-f270-57f6-b7e9-c09365f327f2",
+        "64866362-eca4-500b-8497-34a7cbcb33b1",
+        "80c69f13-8875-53d9-a7ab-618d48d51e59",
+        "06c2ad14-16e7-561e-b904-a20393cb31fe",
+        "63652a33-2595-54f0-a3ab-de77c53491ac"
+      ],
+      "retrieval_latency_ms": 2063.91,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.88546
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, the techniques for handling missing values and converting categorical data during preprocessing are:\n\n**Handling Missing Data:**\n* Fill with the average (mean) [AI___ML_lecture_4.pdf, Page 12, Page 21]\n* Fill with zero or \"unknown\" [AI___ML_lecture_4.pdf, Page 12]\n* Drop the row (if too many values are missing) [AI___ML_lecture_4.pdf, Page 12]\n\n**Converting Categorical Data:**\n* Label Encoding (e.g., Yes \u2192 1, No \u2192 0; or \"Pass\" \u2192 1, \"Fail\" \u2192 0) [AI___ML_lecture_4.pdf, Page 13, Page 21]\n* One-Hot Encoding (e.g., creating separate columns for categories like Country \u2192 UK, India) [AI___ML_lecture_4.pdf, Page 13]\n* Target Encoding (replacing categories with the mean of the target variable for each category) [AI___ML_lecture_4.pdf, Page 13]",
+      "validated_answer": "Based on the provided documents, the techniques for handling missing values and converting categorical data during preprocessing are:\n\n**Handling Missing Data:**\n* Fill with the average (mean) \n* Fill with zero or \"unknown\" [AI___ML_lecture_4.pdf, Page 12]\n* Drop the row (if too many values are missing) [AI___ML_lecture_4.pdf, Page 12]\n\n**Converting Categorical Data:**\n* Label Encoding (e.g., Yes \u2192 1, No \u2192 0; or \"Pass\" \u2192 1, \"Fail\" \u2192 0) \n* One-Hot Encoding (e.g., creating separate columns for categories like Country \u2192 UK, India) [AI___ML_lecture_4.pdf, Page 13]\n* Target Encoding (replacing categories with the mean of the target variable for each category) [AI___ML_lecture_4.pdf, Page 13]",
+      "valid_citations_count": 2,
+      "unverified_citations_removed": 2,
+      "token_f1": 0.3509,
+      "generation_latency_ms": 900.21
+    },
+    {
+      "query_id": "BH11",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "max_dense_score": 0.7687,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "d8227f21-3eb7-5b91-890f-be27d93e477e",
+        "f4806a39-88cb-5dcc-a245-944ca5da5b27",
+        "ae030628-c83b-573b-bf19-5b0b8e7115e8",
+        "9b22f5a3-1fb4-5b28-b3f0-d93b2a4b8eca",
+        "4893fe80-c695-51fc-bb77-9a580678e399"
+      ],
+      "retrieval_latency_ms": 2041.17,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.982892
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents, the Library Catalog and Family Tree analogies illustrate ontologies in the following ways:\n\n* **Library Catalog Analogy (Dewey Decimal System):** This illustrates how ontologies organize knowledge. It shows how books (instances/concepts) are classified into categories like Science, History, and Fiction, and how relationships can exist where a book (such as \"History of Science\") belongs to multiple categories. This structured approach makes knowledge easy to search, browse, and retrieve based on defined relationships [AI__ML_lecture_3.pdf, Page 23].\n* **Family Tree Analogy:** This illustrates both organization and inference. It organizes knowledge using classes (Parent, Child, Sibling, Grandparent), instances (such as \u201cJohn\u201d being a Person and \u201cAnna\u201d being John\u2019s sister), and relationships (\u201chasSibling,\u201d \u201cisParentOf,\u201d \u201cisChildOf\u201d). Furthermore, it shows how the structure allows computers to reason and make inferences\u2014for example, inferring that \u201cJohn\u2019s mother is Anna\u2019s mother\u201d even without it being explicitly stated [AI__ML_lecture_3.pdf, Page 24].",
+      "validated_answer": "Based on the provided documents, the Library Catalog and Family Tree analogies illustrate ontologies in the following ways:\n\n* **Library Catalog Analogy (Dewey Decimal System):** This illustrates how ontologies organize knowledge. It shows how books (instances/concepts) are classified into categories like Science, History, and Fiction, and how relationships can exist where a book (such as \"History of Science\") belongs to multiple categories. This structured approach makes knowledge easy to search, browse, and retrieve based on defined relationships [AI__ML_lecture_3.pdf, Page 23].\n* **Family Tree Analogy:** This illustrates both organization and inference. It organizes knowledge using classes (Parent, Child, Sibling, Grandparent), instances (such as \u201cJohn\u201d being a Person and \u201cAnna\u201d being John\u2019s sister), and relationships (\u201chasSibling,\u201d \u201cisParentOf,\u201d \u201cisChildOf\u201d). Furthermore, it shows how the structure allows computers to reason and make inferences\u2014for example, inferring that \u201cJohn\u2019s mother is Anna\u2019s mother\u201d even without it being explicitly stated [AI__ML_lecture_3.pdf, Page 24].",
+      "valid_citations_count": 2,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.3564,
+      "generation_latency_ms": 1042.84
+    },
+    {
+      "query_id": "BH12",
+      "slice": "multi_chunk",
+      "answerable": true,
+      "max_dense_score": 0.7447,
+      "surviving_chunks_count": 5,
+      "surviving_chunk_ids": [
+        "6234f03d-5a43-572f-b204-8a3ad97cabe7",
+        "ad7354ba-f0df-593f-8125-070b14d14781",
+        "1dacdaca-a008-50a7-84e2-a52d06c9cc4a",
+        "456eab35-c1e2-57e1-8482-e049423cd1a5",
+        "df96f07d-7219-5de4-bd04-3e85950bd48f"
+      ],
+      "retrieval_latency_ms": 2037.21,
+      "retrieval_metrics": {
+        "mrr": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.666667,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.765361
+      },
+      "llm_called": true,
+      "used_fallback": false,
+      "raw_answer": "Based on the provided documents:\n\n* **Difference from correlation:** While correlation captures only linear relationships, mutual information captures any kind of dependency, whether it is linear or non-linear [AI___ML_lecture_4.pdf, Page 25].\n* **Usefulness:** It measures the amount of information shared between a feature and the target variable, helping to find out which features are most related to the target (for example, knowing that attendance might be strongly linked to passing). High mutual information indicates that knowing the feature helps predict the target [AI___ML_lecture_4.pdf, Page 25].",
+      "validated_answer": "Based on the provided documents:\n\n* **Difference from correlation:** While correlation captures only linear relationships, mutual information captures any kind of dependency, whether it is linear or non-linear [AI___ML_lecture_4.pdf, Page 25].\n* **Usefulness:** It measures the amount of information shared between a feature and the target variable, helping to find out which features are most related to the target (for example, knowing that attendance might be strongly linked to passing). High mutual information indicates that knowing the feature helps predict the target [AI___ML_lecture_4.pdf, Page 25].",
+      "valid_citations_count": 1,
+      "unverified_citations_removed": 0,
+      "token_f1": 0.383,
+      "generation_latency_ms": 686.94
+    },
+    {
+      "query_id": "BH13",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "max_dense_score": 0.5486,
+      "surviving_chunks_count": 0,
+      "surviving_chunk_ids": [],
+      "retrieval_latency_ms": 2044.41,
+      "retrieval_metrics": null,
+      "llm_called": false,
+      "used_fallback": true,
+      "raw_answer": "I could not find this information in the uploaded documents.",
+      "validated_answer": "I could not find this information in the uploaded documents.",
+      "valid_citations_count": 0,
+      "unverified_citations_removed": 0,
+      "token_f1": null,
+      "generation_latency_ms": 0.0
+    },
+    {
+      "query_id": "BH14",
+      "slice": "near_domain_oos",
+      "answerable": false,
+      "max_dense_score": 0.529,
+      "surviving_chunks_count": 0,
+      "surviving_chunk_ids": [],
+      "retrieval_latency_ms": 2051.52,
+      "retrieval_metrics": null,
+      "llm_called": false,
+      "used_fallback": true,
+      "raw_answer": "I could not find this information in the uploaded documents.",
+      "validated_answer": "I could not find this information in the uploaded documents.",
+      "valid_citations_count": 0,
+      "unverified_citations_removed": 0,
+      "token_f1": null,
+      "generation_latency_ms": 0.0
+    },
+    {
+      "query_id": "BH15",
+      "slice": "far_oos",
+      "answerable": false,
+      "max_dense_score": 0.4998,
+      "surviving_chunks_count": 0,
+      "surviving_chunk_ids": [],
+      "retrieval_latency_ms": 2058.67,
+      "retrieval_metrics": null,
+      "llm_called": false,
+      "used_fallback": true,
+      "raw_answer": "I could not find this information in the uploaded documents.",
+      "validated_answer": "I could not find this information in the uploaded documents.",
+      "valid_citations_count": 0,
+      "unverified_citations_removed": 0,
+      "token_f1": null,
+      "generation_latency_ms": 0.0
+    },
+    {
+      "query_id": "BH16",
+      "slice": "far_oos",
+      "answerable": false,
+      "max_dense_score": 0.4558,
+      "surviving_chunks_count": 0,
+      "surviving_chunk_ids": [],
+      "retrieval_latency_ms": 2048.86,
+      "retrieval_metrics": null,
+      "llm_called": false,
+      "used_fallback": true,
+      "raw_answer": "I could not find this information in the uploaded documents.",
+      "validated_answer": "I could not find this information in the uploaded documents.",
+      "valid_citations_count": 0,
+      "unverified_citations_removed": 0,
+      "token_f1": null,
+      "generation_latency_ms": 0.0
+    }
+  ]
+}

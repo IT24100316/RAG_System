@@ -2,6 +2,7 @@ from dataclasses import dataclass
 import logging
 import math
 from typing import Any, Callable, Dict, Optional, Sequence
+from urllib.parse import urlparse
 import uuid
 
 from qdrant_client import QdrantClient
@@ -30,6 +31,13 @@ _DISTANCE_MAP = {
 }
 
 _REQUIRED_PAYLOAD_INDEXES = ("document_id", "ingestion_run_id")
+_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def _is_loopback_host(hostname: Optional[str]) -> bool:
+    if not hostname:
+        return False
+    return hostname.strip().lower().strip("[]") in _LOOPBACK_HOSTS
 
 
 class QdrantServiceError(Exception):
@@ -114,7 +122,14 @@ def get_qdrant_client(settings: Settings | None = None, timeout: float = 2.0) ->
     if url:
         if not url.startswith(("http://", "https://")):
             raise QdrantServiceError("QDRANT_URL must start with http:// or https://.")
-        return QdrantClient(url=url, api_key=api_key, timeout=timeout)
+        client_kwargs: Dict[str, Any] = {
+            "url": url,
+            "api_key": api_key,
+            "timeout": timeout,
+        }
+        if _is_loopback_host(urlparse(url).hostname):
+            client_kwargs["trust_env"] = False
+        return QdrantClient(**client_kwargs)
 
     host = (cfg.QDRANT_HOST or "").strip()
     if not host:
@@ -122,12 +137,15 @@ def get_qdrant_client(settings: Settings | None = None, timeout: float = 2.0) ->
     if cfg.QDRANT_PORT <= 0:
         raise QdrantServiceError("QDRANT_PORT must be a positive integer.")
 
-    return QdrantClient(
-        host=host,
-        port=cfg.QDRANT_PORT,
-        api_key=api_key,
-        timeout=timeout,
-    )
+    client_kwargs = {
+        "host": host,
+        "port": cfg.QDRANT_PORT,
+        "api_key": api_key,
+        "timeout": timeout,
+    }
+    if _is_loopback_host(host):
+        client_kwargs["trust_env"] = False
+    return QdrantClient(**client_kwargs)
 
 
 def check_qdrant_connection(client: QdrantClient | None = None) -> Dict[str, object]:

@@ -1,0 +1,175 @@
+{
+  "seed": 105,
+  "assignments": {
+    "T01": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T02": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T03": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.0"
+    },
+    "T04": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T05": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.2"
+    },
+    "T06": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.2"
+    },
+    "T07": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.0"
+    },
+    "T08": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T09": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.2"
+    },
+    "T10": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.2"
+    },
+    "T11": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.2"
+    },
+    "T12": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T13": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T14": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T15": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T16": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.0"
+    },
+    "T17": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T18": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.2"
+    },
+    "T19": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T20": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T21": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T22": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T23": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T24": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T25": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.2"
+    },
+    "T26": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.3"
+    },
+    "T27": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T28": {
+      "candidate_a": "temp_0.3",
+      "candidate_b": "temp_0.2",
+      "candidate_c": "temp_0.0"
+    },
+    "T29": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.2"
+    },
+    "T30": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T31": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T32": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.0"
+    },
+    "T33": {
+      "candidate_a": "temp_0.2",
+      "candidate_b": "temp_0.0",
+      "candidate_c": "temp_0.3"
+    },
+    "T34": {
+      "candidate_a": "temp_0.0",
+      "candidate_b": "temp_0.3",
+      "candidate_c": "temp_0.2"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import logging
 import re
 from typing import Optional, Sequence
@@ -51,6 +51,7 @@ class RAGQueryResult:
     retrieved_chunks_count: int
     model: Optional[str] = None
     temperature: Optional[float] = None
+    retrieved_chunks: list[RetrievedChunk] = field(default_factory=list)
 
 
 def build_context(hits: Sequence[RetrievedChunk]) -> str:
@@ -200,4 +201,5 @@ class RAGQueryService:
             retrieved_chunks_count=len(hits),
             model=llm_res.model,
             temperature=llm_res.temperature,
+            retrieved_chunks=list(hits),
         )
