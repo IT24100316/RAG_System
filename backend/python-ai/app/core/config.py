@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
 class Settings(BaseSettings):
@@ -60,7 +61,7 @@ class Settings(BaseSettings):
     RAG_SCORE_THRESHOLD: Optional[float] = 0.60
 
     # Local File Storage (Phase 1 fallback path; Phase 2 uses Supabase Storage)
-    STORAGE_DIR: str = str(BASE_DIR.parent / "storage" / "documents")
+    STORAGE_DIR: str = str(REPO_ROOT / "storage" / "documents")
 
     # Authentication & JWT (Phase 5.2)
     JWT_SECRET_KEY: str = ""
@@ -68,7 +69,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     model_config = SettingsConfigDict(
-        env_file=(str(BASE_DIR.parent / ".env"), str(BASE_DIR / ".env")),
+        env_file=(str(REPO_ROOT / ".env"), str(BASE_DIR / ".env")),
         env_file_encoding="utf-8",
         extra="ignore",
     )

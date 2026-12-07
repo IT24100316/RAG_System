@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 
-EVAL_DIR = Path(__file__).resolve().parents[3] / "evaluation"
+EVAL_DIR = Path(__file__).resolve().parents[4] / "evaluation"
 if str(EVAL_DIR) not in sys.path:
     sys.path.insert(0, str(EVAL_DIR))
 
