@@ -19,6 +19,21 @@ export interface PythonAiRequestOptions {
   timeoutMs?: number;
 }
 
+export interface PythonAiMultipartFile {
+  fieldName?: string;
+  filename: string;
+  content: Buffer | Uint8Array;
+  contentType?: string;
+}
+
+export interface PythonAiMultipartOptions {
+  method?: "POST" | "PUT" | "PATCH";
+  file: PythonAiMultipartFile;
+  fields?: Record<string, string>;
+  headers?: Record<string, string>;
+  timeoutMs?: number;
+}
+
 export interface PythonAiClientConfig {
   baseUrl: string;
   internalApiKey: string;
@@ -67,35 +82,41 @@ export class PythonAiClient {
     };
   }
 
-  public async request<T>(path: string, options: PythonAiRequestOptions = {}): Promise<T> {
+  private async executeRequest<T>(
+    path: string,
+    method: string,
+    headers: Record<string, string>,
+    body: BodyInit | undefined,
+    timeoutMs: number
+  ): Promise<T> {
     const normalizedPath = path.startsWith("/") ? path : `/${path}`;
     const url = `${this.baseUrl}${normalizedPath}`;
-    const timeoutMs = options.timeoutMs ?? this.defaultTimeoutMs;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    const headers = this.buildHeaders(options.headers);
-    let bodyPayload: string | undefined;
-    if (options.body !== undefined) {
-      headers["Content-Type"] = headers["Content-Type"] ?? "application/json";
-      bodyPayload = JSON.stringify(options.body);
-    }
-
     try {
       const response = await this.fetchImpl(url, {
-        method: options.method ?? "GET",
+        method,
         headers,
-        body: bodyPayload,
+        body,
         signal: controller.signal,
       });
 
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        const detail =
-          payload && typeof payload === "object" && "detail" in payload && typeof payload.detail === "string"
-            ? payload.detail.replaceAll(this.internalApiKey, "[REDACTED]")
+        const rawDetail =
+          payload &&
+          typeof payload === "object" &&
+          "detail" in payload &&
+          typeof payload.detail === "string"
+            ? payload.detail
             : `Python AI service returned HTTP ${response.status}.`;
-        throw new PythonAiClientError(detail, response.status >= 500 ? 502 : response.status, "PYTHON_AI_HTTP_ERROR");
+        const sanitizedDetail = rawDetail.replaceAll(this.internalApiKey, "[REDACTED]");
+        throw new PythonAiClientError(
+          sanitizedDetail,
+          response.status >= 500 ? 502 : response.status,
+          "PYTHON_AI_HTTP_ERROR"
+        );
       }
 
       return payload as T;
@@ -118,6 +139,64 @@ export class PythonAiClient {
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  public async request<T>(path: string, options: PythonAiRequestOptions = {}): Promise<T> {
+    const timeoutMs = options.timeoutMs ?? this.defaultTimeoutMs;
+    const headers = this.buildHeaders(options.headers);
+    let bodyPayload: string | undefined;
+    if (options.body !== undefined) {
+      headers["Content-Type"] = headers["Content-Type"] ?? "application/json";
+      bodyPayload = JSON.stringify(options.body);
+    }
+
+    return this.executeRequest<T>(
+      path,
+      options.method ?? "GET",
+      headers,
+      bodyPayload,
+      timeoutMs
+    );
+  }
+
+  /**
+   * Send a multipart/form-data request (e.g. PDF upload) to a Python internal endpoint.
+   * Never sets Content-Type manually so fetch/undici generates the proper multipart boundary.
+   */
+  public async requestMultipart<T>(
+    path: string,
+    options: PythonAiMultipartOptions
+  ): Promise<T> {
+    const timeoutMs = options.timeoutMs ?? this.defaultTimeoutMs;
+    const formData = new FormData();
+
+    if (options.fields) {
+      for (const [key, value] of Object.entries(options.fields)) {
+        formData.append(key, value);
+      }
+    }
+
+    const fieldName = options.file.fieldName ?? "file";
+    const contentType = options.file.contentType ?? "application/pdf";
+    const fileBlob = new Blob([new Uint8Array(options.file.content)], {
+      type: contentType,
+    });
+    formData.append(fieldName, fileBlob, options.file.filename);
+
+    const headers = this.buildHeaders(options.headers);
+    for (const key of Object.keys(headers)) {
+      if (key.toLowerCase() === "content-type") {
+        delete headers[key];
+      }
+    }
+
+    return this.executeRequest<T>(
+      path,
+      options.method ?? "POST",
+      headers,
+      formData,
+      timeoutMs
+    );
   }
 }
 

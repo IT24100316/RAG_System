@@ -16,6 +16,12 @@ import {
   PrismaUserRepository,
   type UserRepository,
 } from "./modules/auth/user.repository";
+import {
+  PrismaDocumentRepository,
+  type DocumentRepository,
+} from "./modules/documents/document.repository";
+import { createDocumentRouter } from "./modules/documents/document.routes";
+import { DocumentService } from "./modules/documents/document.service";
 import { createHealthRouter } from "./modules/health/health.routes";
 import type { DatabaseHealthChecker } from "./modules/health/health.service";
 
@@ -28,6 +34,7 @@ export interface CreateAppOptions {
   env: Pick<AppEnv, "FRONTEND_ORIGIN"> & Partial<JwtConfig>;
   checkDb?: DatabaseHealthChecker;
   userRepository?: UserRepository;
+  documentRepository?: DocumentRepository;
   registerExtraRoutes?: (app: Express, middleware: AppMiddlewareHandles) => void;
 }
 
@@ -75,6 +82,14 @@ export function createApp(options: CreateAppOptions): Express {
   });
 
   app.use("/api/auth", createAuthRouter({ authService, authenticate }));
+
+  const documentRepository =
+    options.documentRepository ?? new PrismaDocumentRepository();
+  const documentService = new DocumentService({ documentRepository });
+  app.use(
+    "/api/admin/documents",
+    createDocumentRouter({ documentService, authenticate, requireAdmin })
+  );
 
   if (options.registerExtraRoutes) {
     options.registerExtraRoutes(app, { authenticate, requireAdmin });
