@@ -59,7 +59,13 @@ class Settings(BaseSettings):
     RAG_TOP_K: int = 5
     RAG_SCORE_THRESHOLD: Optional[float] = 0.60
 
+    # Local File Storage (Phase 1 fallback path; Phase 2 uses Supabase Storage)
     STORAGE_DIR: str = str(BASE_DIR.parent / "storage" / "documents")
+
+    # Authentication & JWT (Phase 5.2)
+    JWT_SECRET_KEY: str = ""
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     model_config = SettingsConfigDict(
         env_file=(str(BASE_DIR.parent / ".env"), str(BASE_DIR / ".env")),

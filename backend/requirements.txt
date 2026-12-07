@@ -17,3 +17,5 @@ langchain-text-splitters==0.3.8
 langchain-core==0.3.59
 google-genai==1.15.0
 ipykernel==6.29.5
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1
