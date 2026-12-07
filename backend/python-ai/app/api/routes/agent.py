@@ -23,6 +23,7 @@ def _sanitize_error(exc: Exception, settings: Settings) -> str:
         settings.GEMINI_API_KEY,
         settings.SUPABASE_SERVICE_ROLE_KEY,
         settings.QDRANT_API_KEY,
+        settings.INTERNAL_API_KEY,
     ):
         if secret:
             msg = msg.replace(secret, "[REDACTED]")
@@ -34,18 +35,13 @@ def get_main_agent() -> MainAgent:
     return MainAgent()
 
 
-@router.post(
-    "/query",
-    response_model=AgentQueryResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Ask a question using the Single Main Agent RAG orchestrator",
-)
-def query_agent(
+def execute_agent_query(
+    *,
     payload: AgentQueryRequest,
-    db: Session = Depends(get_db),
-    main_agent: MainAgent = Depends(get_main_agent),
+    db: Session,
+    main_agent: MainAgent,
 ) -> AgentQueryResponse:
-    """Run Query Understanding, Planner, FullRAGTool, and AnswerEvaluator via MainAgent."""
+    """Shared Agentic RAG workflow via MainAgent (Query Understanding, Planner, FullRAGTool, Evaluator)."""
     settings = get_settings()
     try:
         result = main_agent.run(db, payload.question)
@@ -85,3 +81,18 @@ def query_agent(
         retrieved_chunks_count=result.retrieved_chunks_count,
         attempts_used=result.attempts_used,
     )
+
+
+@router.post(
+    "/query",
+    response_model=AgentQueryResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Ask a question using the Single Main Agent RAG orchestrator",
+)
+def query_agent(
+    payload: AgentQueryRequest,
+    db: Session = Depends(get_db),
+    main_agent: MainAgent = Depends(get_main_agent),
+) -> AgentQueryResponse:
+    """Run Query Understanding, Planner, FullRAGTool, and AnswerEvaluator via MainAgent."""
+    return execute_agent_query(payload=payload, db=db, main_agent=main_agent)

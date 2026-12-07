@@ -24,6 +24,7 @@ def _sanitize_error(exc: Exception, settings: Settings) -> str:
         settings.GEMINI_API_KEY,
         settings.SUPABASE_SERVICE_ROLE_KEY,
         settings.QDRANT_API_KEY,
+        settings.INTERNAL_API_KEY,
     ):
         if secret:
             msg = msg.replace(secret, "[REDACTED]")
@@ -35,18 +36,13 @@ def get_rag_query_service() -> RAGQueryService:
     return RAGQueryService()
 
 
-@router.post(
-    "/query",
-    response_model=ChatQueryResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Ask a question against indexed PDF documents",
-)
-def query_documents(
+def execute_chat_query(
+    *,
     payload: ChatQueryRequest,
-    db: Session = Depends(get_db),
-    rag_service: RAGQueryService = Depends(get_rag_query_service),
+    db: Session,
+    rag_service: RAGQueryService,
 ) -> ChatQueryResponse:
-    """Embed question, retrieve active-run Qdrant chunks, and generate a cited answer."""
+    """Shared basic RAG workflow: embed question, retrieve active-run chunks, and generate cited answer."""
     settings = get_settings()
     try:
         result = rag_service.answer_question(db, payload.question)
@@ -99,3 +95,18 @@ def query_documents(
         used_fallback=result.used_fallback,
         retrieved_chunks_count=result.retrieved_chunks_count,
     )
+
+
+@router.post(
+    "/query",
+    response_model=ChatQueryResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Ask a question against indexed PDF documents",
+)
+def query_documents(
+    payload: ChatQueryRequest,
+    db: Session = Depends(get_db),
+    rag_service: RAGQueryService = Depends(get_rag_query_service),
+) -> ChatQueryResponse:
+    """Embed question, retrieve active-run Qdrant chunks, and generate a cited answer."""
+    return execute_chat_query(payload=payload, db=db, rag_service=rag_service)
