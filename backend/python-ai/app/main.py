@@ -11,6 +11,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.chat import router as chat_router
 from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
+from app.api.routes.internal_documents import router as internal_documents_router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
 from app.database.session import SessionLocal
@@ -95,6 +96,7 @@ def create_app() -> FastAPI:
     app.include_router(documents_router, prefix="/api")
     app.include_router(chat_router, prefix="/api")
     app.include_router(agent_router, prefix="/api")
+    app.include_router(internal_documents_router)
 
     return app
 

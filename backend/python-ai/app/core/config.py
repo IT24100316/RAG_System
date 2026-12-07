@@ -68,6 +68,9 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
+    # Internal Service-to-Service Auth (Phase 0 Task 0.5.4)
+    INTERNAL_API_KEY: str = ""
+
     model_config = SettingsConfigDict(
         env_file=(str(REPO_ROOT / ".env"), str(BASE_DIR / ".env")),
         env_file_encoding="utf-8",

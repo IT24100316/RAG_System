@@ -36,6 +36,7 @@ def _sanitize_message(exc: Exception, settings: Settings) -> str:
         settings.GEMINI_API_KEY,
         settings.SUPABASE_SERVICE_ROLE_KEY,
         settings.QDRANT_API_KEY,
+        settings.INTERNAL_API_KEY,
     ):
         if secret:
             msg = msg.replace(secret, "[REDACTED]")
@@ -133,21 +134,16 @@ def validate_pdf_upload(
     return clean_name
 
 
-@router.post(
-    "/upload",
-    response_model=DocumentResponse,
-    status_code=status.HTTP_201_CREATED,
-    summary="Upload a PDF document (Admin)",
-)
-def upload_document(
+def execute_upload_document(
+    *,
     background_tasks: BackgroundTasks,
-    file: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    storage_service: StorageService = Depends(get_storage_service),
-    ingestion_service: IngestionService = Depends(get_ingestion_service),
-    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+    file: UploadFile,
+    db: Session,
+    storage_service: StorageService,
+    ingestion_service: IngestionService,
+    session_factory: Callable[[], Session],
 ) -> DocumentResponse:
-    """Validate PDF, upload to Supabase Storage, mark uploaded, and queue background ingestion."""
+    """Shared upload workflow: validate PDF, upload to Storage, mark uploaded, queue ingestion."""
     settings = get_settings()
     file_bytes = file.file.read()
     filename = validate_pdf_upload(
@@ -257,53 +253,15 @@ def upload_document(
     return DocumentResponse.model_validate(document)
 
 
-@router.get(
-    "",
-    response_model=DocumentListResponse,
-    summary="List uploaded documents (Admin)",
-)
-def list_documents(db: Session = Depends(get_db)) -> DocumentListResponse:
-    """Return all uploaded documents ordered newest first."""
-    documents = DocumentRepository.list_all(db)
-    return DocumentListResponse(
-        documents=[DocumentResponse.model_validate(doc) for doc in documents],
-        total=len(documents),
-    )
-
-
-@router.get(
-    "/{document_id}",
-    response_model=DocumentResponse,
-    summary="Get document metadata by ID (Admin)",
-)
-def get_document(
-    document_id: uuid.UUID,
-    db: Session = Depends(get_db),
-) -> DocumentResponse:
-    """Return metadata for a single document."""
-    document = DocumentRepository.get_by_id(db, document_id)
-    if document is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Document {document_id} not found.",
-        )
-    return DocumentResponse.model_validate(document)
-
-
-@router.post(
-    "/{document_id}/reindex",
-    response_model=DocumentResponse,
-    status_code=status.HTTP_202_ACCEPTED,
-    summary="Trigger document re-indexing (Admin)",
-)
-def reindex_document(
+def execute_reindex_document(
+    *,
     document_id: uuid.UUID,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db),
-    ingestion_service: IngestionService = Depends(get_ingestion_service),
-    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+    db: Session,
+    ingestion_service: IngestionService,
+    session_factory: Callable[[], Session],
 ) -> DocumentResponse:
-    """Atomically claim a document for re-indexing and schedule background ingestion."""
+    """Shared re-index workflow: atomically claim document and queue background ingestion."""
     settings = get_settings()
     claimed = DocumentRepository.claim_for_processing(db, document_id)
     if claimed is None:
@@ -346,20 +304,15 @@ def reindex_document(
     return DocumentResponse.model_validate(claimed)
 
 
-@router.delete(
-    "/{document_id}",
-    response_model=DocumentDeleteResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Delete a document, its Qdrant vectors, and its stored PDF (Admin)",
-)
-def delete_document(
+def execute_delete_document(
+    *,
     document_id: uuid.UUID,
-    db: Session = Depends(get_db),
-    storage_service: StorageService = Depends(get_storage_service),
-    qdrant_service: QdrantVectorStoreService = Depends(get_qdrant_service),
-    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+    db: Session,
+    storage_service: StorageService,
+    qdrant_service: QdrantVectorStoreService,
+    session_factory: Callable[[], Session],
 ) -> DocumentDeleteResponse:
-    """Safely delete Qdrant vectors, Supabase Storage PDF, and PostgreSQL metadata."""
+    """Shared delete workflow: claim document and remove Qdrant vectors, Storage PDF, and DB row."""
     settings = get_settings()
     claimed = DocumentRepository.claim_for_processing(
         db,
@@ -506,4 +459,108 @@ def delete_document(
         filename=doc_filename,
         status="deleted",
         detail="Document, Qdrant vectors, and stored PDF deleted successfully.",
+    )
+
+
+@router.post(
+    "/upload",
+    response_model=DocumentResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Upload a PDF document (Admin)",
+)
+def upload_document(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    storage_service: StorageService = Depends(get_storage_service),
+    ingestion_service: IngestionService = Depends(get_ingestion_service),
+    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+) -> DocumentResponse:
+    """Validate PDF, upload to Supabase Storage, mark uploaded, and queue background ingestion."""
+    return execute_upload_document(
+        background_tasks=background_tasks,
+        file=file,
+        db=db,
+        storage_service=storage_service,
+        ingestion_service=ingestion_service,
+        session_factory=session_factory,
+    )
+
+
+@router.get(
+    "",
+    response_model=DocumentListResponse,
+    summary="List uploaded documents (Admin)",
+)
+def list_documents(db: Session = Depends(get_db)) -> DocumentListResponse:
+    """Return all uploaded documents ordered newest first."""
+    documents = DocumentRepository.list_all(db)
+    return DocumentListResponse(
+        documents=[DocumentResponse.model_validate(doc) for doc in documents],
+        total=len(documents),
+    )
+
+
+@router.get(
+    "/{document_id}",
+    response_model=DocumentResponse,
+    summary="Get document metadata by ID (Admin)",
+)
+def get_document(
+    document_id: uuid.UUID,
+    db: Session = Depends(get_db),
+) -> DocumentResponse:
+    """Return metadata for a single document."""
+    document = DocumentRepository.get_by_id(db, document_id)
+    if document is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Document {document_id} not found.",
+        )
+    return DocumentResponse.model_validate(document)
+
+
+@router.post(
+    "/{document_id}/reindex",
+    response_model=DocumentResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Trigger document re-indexing (Admin)",
+)
+def reindex_document(
+    document_id: uuid.UUID,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    ingestion_service: IngestionService = Depends(get_ingestion_service),
+    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+) -> DocumentResponse:
+    """Atomically claim a document for re-indexing and schedule background ingestion."""
+    return execute_reindex_document(
+        document_id=document_id,
+        background_tasks=background_tasks,
+        db=db,
+        ingestion_service=ingestion_service,
+        session_factory=session_factory,
+    )
+
+
+@router.delete(
+    "/{document_id}",
+    response_model=DocumentDeleteResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Delete a document, its Qdrant vectors, and its stored PDF (Admin)",
+)
+def delete_document(
+    document_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    storage_service: StorageService = Depends(get_storage_service),
+    qdrant_service: QdrantVectorStoreService = Depends(get_qdrant_service),
+    session_factory: Callable[[], Session] = Depends(get_db_session_factory),
+) -> DocumentDeleteResponse:
+    """Safely delete Qdrant vectors, Supabase Storage PDF, and PostgreSQL metadata."""
+    return execute_delete_document(
+        document_id=document_id,
+        db=db,
+        storage_service=storage_service,
+        qdrant_service=qdrant_service,
+        session_factory=session_factory,
     )
