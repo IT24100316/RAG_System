@@ -1,13 +1,31 @@
 import { Router } from "express";
-import type { DatabaseHealthChecker } from "./health.service";
-import { getHealthStatus } from "./health.service";
 
-export function createHealthRouter(checkDb: DatabaseHealthChecker): Router {
+import {
+  getHealthStatus,
+  type DatabaseHealthChecker,
+  type PythonHealthChecker,
+} from "./health.service";
+
+export interface HealthRouterDependencies {
+  checkDb: DatabaseHealthChecker;
+  checkPythonHealth: PythonHealthChecker;
+  environment?: string;
+}
+
+export function createHealthRouter({
+  checkDb,
+  checkPythonHealth,
+  environment,
+}: HealthRouterDependencies): Router {
   const router = Router();
 
   router.get("/health", async (_req, res, next) => {
     try {
-      const { httpStatus, body } = await getHealthStatus(checkDb);
+      const { httpStatus, body } = await getHealthStatus({
+        checkDb,
+        checkPythonHealth,
+        environment,
+      });
       res.status(httpStatus).json(body);
     } catch (err) {
       next(err);

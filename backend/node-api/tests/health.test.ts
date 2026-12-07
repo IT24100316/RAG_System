@@ -7,14 +7,62 @@ import { createPythonAiClient, PythonAiClient, PythonAiClientError } from "../sr
 import { AppError } from "../src/middleware/errorHandler";
 
 const testEnv = {
+  NODE_ENV: "test" as const,
   FRONTEND_ORIGIN: "http://localhost:5173",
 };
 
+const TEST_INTERNAL_KEY = "unit-test-only-health-internal-key-never-expose-999";
+
+function makeHealthyPythonPayload(overrides: Record<string, unknown> = {}) {
+  return {
+    status: "ok",
+    app_name: "Advanced Agentic RAG System",
+    environment: "development",
+    version: "0.1.0",
+    services: {
+      backend: {
+        status: "connected",
+        detail: "FastAPI backend is running.",
+      },
+      postgresql: {
+        status: "connected",
+        detail: "PostgreSQL connection succeeded.",
+      },
+      qdrant: {
+        status: "connected",
+        detail: "Qdrant is reachable (1 existing collections).",
+        collection_config: {
+          collection_name: "document_chunks",
+          vector_size: 768,
+          distance_metric: "Cosine",
+        },
+      },
+    },
+    ...overrides,
+  };
+}
+
+function makePythonClientWithFetch(fetchImpl: typeof fetch) {
+  return new PythonAiClient({
+    baseUrl: "http://127.0.0.1:8001",
+    internalApiKey: TEST_INTERNAL_KEY,
+    fetchImpl,
+  });
+}
+
 describe("Health endpoint & Express foundation", () => {
-  it("returns HTTP 200 and expected structure when PostgreSQL is available", async () => {
+  it("returns HTTP 200 and Home.jsx-compatible nested structure when all services are connected", async () => {
+    const mockFetch = vi.fn(async () => {
+      return new Response(JSON.stringify(makeHealthyPythonPayload()), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+
     const app = createApp({
       env: testEnv,
       checkDb: async () => true,
+      pythonAiClient: makePythonClientWithFetch(mockFetch as unknown as typeof fetch),
     });
 
     const res = await request(app).get("/api/health");
@@ -22,33 +70,162 @@ describe("Health endpoint & Express foundation", () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
       status: "ok",
+      app_name: "Advanced Agentic RAG System",
+      environment: "test",
+      version: "0.1.0",
       services: {
-        node_api: "ok",
-        postgresql: "ok",
-        python_ai: "unknown",
-        qdrant: "unknown",
+        backend: {
+          status: "connected",
+          detail: "Node.js API is running.",
+        },
+        postgresql: {
+          status: "connected",
+          detail: "PostgreSQL connection succeeded.",
+        },
+        python_ai: {
+          status: "connected",
+          detail: "FastAPI backend is running.",
+        },
+        qdrant: {
+          status: "connected",
+          detail: "Qdrant is reachable (1 existing collections).",
+          collection_config: {
+            collection_name: "document_chunks",
+            vector_size: 768,
+            distance_metric: "Cosine",
+          },
+        },
       },
     });
+
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = mockFetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("http://127.0.0.1:8001/internal/health");
+    expect(init.method).toBe("GET");
+    expect((init.headers as Record<string, string>)["X-Internal-API-Key"]).toBe(
+      TEST_INTERNAL_KEY
+    );
   });
 
-  it("returns degraded health response when PostgreSQL is unavailable", async () => {
+  it("returns HTTP 200 with status=degraded when Node PostgreSQL check fails even if Python reports healthy", async () => {
+    const mockFetch = vi.fn(async () => {
+      return new Response(JSON.stringify(makeHealthyPythonPayload()), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+
     const app = createApp({
       env: testEnv,
       checkDb: async () => false,
+      pythonAiClient: makePythonClientWithFetch(mockFetch as unknown as typeof fetch),
     });
 
     const res = await request(app).get("/api/health");
 
-    expect(res.status).toBe(503);
-    expect(res.body).toEqual({
-      status: "degraded",
-      services: {
-        node_api: "ok",
-        postgresql: "unavailable",
-        python_ai: "unknown",
-        qdrant: "unknown",
-      },
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe("degraded");
+    expect(res.body.services.backend.status).toBe("connected");
+    expect(res.body.services.postgresql).toEqual({
+      status: "unavailable",
+      detail: "PostgreSQL is unreachable.",
     });
+    expect(res.body.services.python_ai.status).toBe("connected");
+    expect(res.body.services.qdrant.status).toBe("connected");
+  });
+
+  it("returns HTTP 200 with status=degraded when Python is unavailable or times out without crashing", async () => {
+    const abortErr = new Error("Aborted");
+    abortErr.name = "AbortError";
+
+    const mockFetch = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("connect ECONNREFUSED 127.0.0.1:8001"))
+      .mockRejectedValueOnce(abortErr);
+
+    const app = createApp({
+      env: testEnv,
+      checkDb: async () => true,
+      pythonAiClient: makePythonClientWithFetch(mockFetch as unknown as typeof fetch),
+    });
+
+    const rUnreachable = await request(app).get("/api/health");
+    expect(rUnreachable.status).toBe(200);
+    expect(rUnreachable.body.status).toBe("degraded");
+    expect(rUnreachable.body.services.backend.status).toBe("connected");
+    expect(rUnreachable.body.services.postgresql.status).toBe("connected");
+    expect(rUnreachable.body.services.python_ai.status).toBe("unavailable");
+    expect(rUnreachable.body.services.qdrant.status).toBe("unavailable");
+    expect(rUnreachable.body.services.python_ai.detail).toMatch(/unreachable/i);
+
+    const rTimeout = await request(app).get("/api/health");
+    expect(rTimeout.status).toBe(200);
+    expect(rTimeout.body.status).toBe("degraded");
+    expect(rTimeout.body.services.python_ai.status).toBe("unavailable");
+    expect(rTimeout.body.services.qdrant.status).toBe("unavailable");
+    expect(rTimeout.body.services.python_ai.detail).toMatch(/timed out/i);
+  });
+
+  it("returns HTTP 200 with status=degraded safely on Python 5xx, Qdrant unavailable, or malformed Python payload without leaking secrets", async () => {
+    const qdrantDownPayload = makeHealthyPythonPayload();
+    qdrantDownPayload.services.qdrant = {
+      status: "unavailable",
+      detail: "Qdrant is unreachable.",
+      collection_config: {
+        collection_name: "document_chunks",
+        vector_size: 768,
+        distance_metric: "Cosine",
+      },
+    };
+
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            detail: `Internal crash secret=${TEST_INTERNAL_KEY} postgres://user:pw@host/db`,
+          }),
+          { status: 500, headers: { "Content-Type": "application/json" } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(qdrantDownPayload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ unexpected: true }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      );
+
+    const app = createApp({
+      env: testEnv,
+      checkDb: async () => true,
+      pythonAiClient: makePythonClientWithFetch(mockFetch as unknown as typeof fetch),
+    });
+
+    const r500 = await request(app).get("/api/health");
+    expect(r500.status).toBe(200);
+    expect(r500.body.status).toBe("degraded");
+    expect(r500.body.services.python_ai.status).toBe("unavailable");
+    expect(r500.body.services.qdrant.status).toBe("unavailable");
+    expect(JSON.stringify(r500.body)).not.toContain(TEST_INTERNAL_KEY);
+    expect(JSON.stringify(r500.body)).not.toContain("postgres://");
+
+    const rQdrantDown = await request(app).get("/api/health");
+    expect(rQdrantDown.status).toBe(200);
+    expect(rQdrantDown.body.status).toBe("degraded");
+    expect(rQdrantDown.body.services.python_ai.status).toBe("connected");
+    expect(rQdrantDown.body.services.qdrant.status).toBe("unavailable");
+
+    const rMalformed = await request(app).get("/api/health");
+    expect(rMalformed.status).toBe(200);
+    expect(rMalformed.body.status).toBe("degraded");
+    expect(rMalformed.body.services.python_ai.status).toBe("unavailable");
+    expect(rMalformed.body.services.qdrant.status).toBe("unavailable");
   });
 
   it("returns JSON 404 for unknown routes", async () => {

@@ -20,6 +20,10 @@ import {
   PrismaUserRepository,
   type UserRepository,
 } from "./modules/auth/user.repository";
+import { createAgentRouter } from "./modules/chat/agent.routes";
+import { AgentService } from "./modules/chat/agent.service";
+import { createChatRouter } from "./modules/chat/chat.routes";
+import { ChatService } from "./modules/chat/chat.service";
 import {
   PrismaDocumentRepository,
   type DocumentRepository,
@@ -27,7 +31,11 @@ import {
 import { createDocumentRouter } from "./modules/documents/document.routes";
 import { DocumentService } from "./modules/documents/document.service";
 import { createHealthRouter } from "./modules/health/health.routes";
-import type { DatabaseHealthChecker } from "./modules/health/health.service";
+import {
+  createPythonHealthChecker,
+  type DatabaseHealthChecker,
+  type PythonHealthChecker,
+} from "./modules/health/health.service";
 
 export interface AppMiddlewareHandles {
   authenticate: RequestHandler;
@@ -37,8 +45,9 @@ export interface AppMiddlewareHandles {
 export interface CreateAppOptions {
   env: Pick<AppEnv, "FRONTEND_ORIGIN"> &
     Partial<JwtConfig> &
-    Partial<Pick<AppEnv, "PYTHON_AI_BASE_URL" | "INTERNAL_API_KEY">>;
+    Partial<Pick<AppEnv, "NODE_ENV" | "PYTHON_AI_BASE_URL" | "INTERNAL_API_KEY">>;
   checkDb?: DatabaseHealthChecker;
+  checkPythonHealth?: PythonHealthChecker;
   userRepository?: UserRepository;
   documentRepository?: DocumentRepository;
   pythonAiClient?: PythonAiClient;
@@ -78,8 +87,27 @@ export function createApp(options: CreateAppOptions): Express {
   );
   app.use(express.json({ limit: "1mb" }));
 
+  const pythonAiClient =
+    options.pythonAiClient ??
+    (options.env.PYTHON_AI_BASE_URL && options.env.INTERNAL_API_KEY
+      ? createPythonAiClient({
+          PYTHON_AI_BASE_URL: options.env.PYTHON_AI_BASE_URL,
+          INTERNAL_API_KEY: options.env.INTERNAL_API_KEY,
+        })
+      : undefined);
+
   const dbHealthCheck = options.checkDb ?? checkDatabaseHealth;
-  app.use("/api", createHealthRouter(dbHealthCheck));
+  const pythonHealthCheck =
+    options.checkPythonHealth ??
+    createPythonHealthChecker({ pythonAiClient });
+  app.use(
+    "/api",
+    createHealthRouter({
+      checkDb: dbHealthCheck,
+      checkPythonHealth: pythonHealthCheck,
+      environment: options.env.NODE_ENV,
+    })
+  );
 
   const userRepository = options.userRepository ?? new PrismaUserRepository();
   const jwtConfig = resolveOptionalJwtConfig(options.env);
@@ -93,14 +121,6 @@ export function createApp(options: CreateAppOptions): Express {
 
   const documentRepository =
     options.documentRepository ?? new PrismaDocumentRepository();
-  const pythonAiClient =
-    options.pythonAiClient ??
-    (options.env.PYTHON_AI_BASE_URL && options.env.INTERNAL_API_KEY
-      ? createPythonAiClient({
-          PYTHON_AI_BASE_URL: options.env.PYTHON_AI_BASE_URL,
-          INTERNAL_API_KEY: options.env.INTERNAL_API_KEY,
-        })
-      : undefined);
   const documentService = new DocumentService({
     documentRepository,
     pythonAiClient,
@@ -115,6 +135,11 @@ export function createApp(options: CreateAppOptions): Express {
       maxUploadSizeMb: options.maxUploadSizeMb,
     })
   );
+
+  const chatService = new ChatService({ pythonAiClient });
+  const agentService = new AgentService({ pythonAiClient });
+  app.use("/api/chat", createChatRouter({ chatService, authenticate }));
+  app.use("/api/agent", createAgentRouter({ agentService, authenticate }));
 
   if (options.registerExtraRoutes) {
     options.registerExtraRoutes(app, { authenticate, requireAdmin });
