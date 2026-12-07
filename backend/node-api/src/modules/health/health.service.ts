@@ -42,7 +42,7 @@ export interface PythonHealthCheckResult {
 export type DatabaseHealthChecker = () => Promise<boolean>;
 export type PythonHealthChecker = () => Promise<PythonHealthCheckResult>;
 
-export const DEFAULT_HEALTH_CHECK_TIMEOUT_MS = 3_000;
+export const DEFAULT_HEALTH_CHECK_TIMEOUT_MS = 8_000;
 const APP_NAME = "Advanced Agentic RAG System";
 const APP_VERSION = "0.1.0";
 

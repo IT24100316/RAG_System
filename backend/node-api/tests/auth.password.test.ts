@@ -96,11 +96,12 @@ describe("Password hashing service (Argon2id)", () => {
 
     const pyScript = [
       "import json, sys",
-      "from app.core.security import verify_password",
+      "from pwdlib import PasswordHash",
+      "ph = PasswordHash.recommended()",
       "data = json.load(sys.stdin)",
       "print(json.dumps({",
-      "  'valid': verify_password(data['password'], data['hash']),",
-      "  'invalid': verify_password(data['wrong'], data['hash']),",
+      "  'valid': ph.verify(data['password'], data['hash']),",
+      "  'invalid': ph.verify(data['wrong'], data['hash']),",
       "}))",
     ].join("\n");
 

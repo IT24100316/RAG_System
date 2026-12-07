@@ -5,6 +5,10 @@ import { createApp } from "../src/app";
 import { parseEnv } from "../src/config/env";
 import { createPythonAiClient, PythonAiClient, PythonAiClientError } from "../src/lib/pythonAiClient";
 import { AppError } from "../src/middleware/errorHandler";
+import {
+  createPythonHealthChecker,
+  DEFAULT_HEALTH_CHECK_TIMEOUT_MS,
+} from "../src/modules/health/health.service";
 
 const testEnv = {
   NODE_ENV: "test" as const,
@@ -395,6 +399,45 @@ describe("PythonAiClient foundation", () => {
     await expect(timeoutClient.request("/internal/health")).rejects.toMatchObject({
       statusCode: 504,
       code: "PYTHON_AI_TIMEOUT",
+    });
+  });
+
+  it("uses 8000 ms as DEFAULT_HEALTH_CHECK_TIMEOUT_MS and passes it to /internal/health", async () => {
+    expect(DEFAULT_HEALTH_CHECK_TIMEOUT_MS).toBe(8_000);
+
+    const requestSpy = vi.fn().mockResolvedValue(makeHealthyPythonPayload());
+    const checker = createPythonHealthChecker({
+      pythonAiClient: { request: requestSpy } as unknown as PythonAiClient,
+    });
+
+    const result = await checker();
+    expect(result.pythonAi.status).toBe("connected");
+    expect(result.qdrant.status).toBe("connected");
+    expect(requestSpy).toHaveBeenCalledWith("/internal/health", {
+      method: "GET",
+      timeoutMs: 8_000,
+    });
+  });
+
+  it("reports pythonAi and qdrant unavailable when Python health request genuinely times out", async () => {
+    const requestSpy = vi
+      .fn()
+      .mockRejectedValue(
+        new PythonAiClientError("Python AI request timed out.", 504, "PYTHON_AI_TIMEOUT")
+      );
+    const checker = createPythonHealthChecker({
+      pythonAiClient: { request: requestSpy } as unknown as PythonAiClient,
+    });
+
+    const result = await checker();
+    expect(result.pythonAi).toEqual({
+      status: "unavailable",
+      detail: "Python AI service timed out.",
+    });
+    expect(result.qdrant).toEqual({
+      status: "unavailable",
+      detail: "Qdrant status unavailable (Python AI service timed out).",
+      collection_config: null,
     });
   });
 });
