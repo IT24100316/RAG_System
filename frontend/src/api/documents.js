@@ -29,8 +29,17 @@ export function validatePdfFile(file) {
 }
 
 function formatAdminError(status, detail) {
-  if (status === 400) {
-    return detail || "Invalid document request.";
+  if (status === 0) {
+    return "Unable to reach the backend server. Please verify the API is running and try again.";
+  }
+  if (status === 400 || status === 422) {
+    return detail || "Invalid document request. Please check your input and try again.";
+  }
+  if (status === 401) {
+    return "Your session has expired. Please sign in again.";
+  }
+  if (status === 403) {
+    return "Access denied. Administrator privileges are required to manage documents.";
   }
   if (status === 404) {
     return detail || "Document not found. It may have already been deleted.";
@@ -41,11 +50,14 @@ function formatAdminError(status, detail) {
   if (status === 413) {
     return detail || `File exceeds maximum allowed size of ${MAX_UPLOAD_SIZE_MB} MB.`;
   }
-  if (status === 502) {
-    return detail || "Upstream storage or vector database error occurred.";
+  if (status === 502 || status === 503) {
+    return detail || "Upstream storage or AI service error occurred. Please try again.";
+  }
+  if (status === 504) {
+    return "The operation timed out while waiting for the AI service. The document status may still be updating—refresh the document list to check its actual state.";
   }
   if (status >= 500) {
-    return detail || "An unexpected server error occurred while managing documents.";
+    return "An unexpected server error occurred while managing documents. Please try again.";
   }
   return detail || `Request failed with HTTP ${status}.`;
 }

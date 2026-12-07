@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { ApiError } from "../src/api/client.js";
+import { ApiError, resetUnauthorizedState, setUnauthorizedHandler } from "../src/api/client.js";
+import { setStoredToken, getStoredToken, clearStoredToken } from "../src/utils/tokenStorage.js";
 import { ChatApiError, queryChat } from "../src/api/chat.js";
 import {
   MAX_UPLOAD_SIZE_BYTES,
@@ -179,4 +180,93 @@ test("queryChat continues to work via shared client and throws ChatApiError on H
       );
     }
   );
+});
+
+test("document API handles 401, 403 (without clearing session), 504 timeout, and 500 sanitization", async () => {
+  const store = new Map();
+  const storage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+  const prevDesc = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+  Object.defineProperty(globalThis, "sessionStorage", {
+    configurable: true,
+    writable: true,
+    value: storage,
+  });
+
+  let unauthorizedCalls = 0;
+  resetUnauthorizedState();
+  const unsubscribe = setUnauthorizedHandler(() => {
+    unauthorizedCalls += 1;
+    clearStoredToken();
+  });
+
+  try {
+    setStoredToken("admin-jwt");
+
+    await withMockFetch(
+      async () => new Response(JSON.stringify({ detail: "Administrator privileges required." }), { status: 403 }),
+      async () => {
+        await assert.rejects(
+          () => listDocuments(),
+          (err) => err instanceof ApiError && err.status === 403 && /administrator privileges/i.test(err.message)
+        );
+      }
+    );
+    assert.equal(unauthorizedCalls, 0);
+    assert.equal(getStoredToken(), "admin-jwt");
+
+    const pdf = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46])], "test.pdf", {
+      type: "application/pdf",
+    });
+    await withMockFetch(
+      async () => new Response(JSON.stringify({ detail: "Upstream timed out" }), { status: 504 }),
+      async () => {
+        await assert.rejects(
+          () => uploadDocument(pdf),
+          (err) => err instanceof ApiError && err.status === 504 && /timed out/i.test(err.message)
+        );
+        await assert.rejects(
+          () => reindexDocument("doc-1"),
+          (err) => err instanceof ApiError && err.status === 504 && /timed out/i.test(err.message)
+        );
+        await assert.rejects(
+          () => deleteDocument("doc-1"),
+          (err) => err instanceof ApiError && err.status === 504 && /timed out/i.test(err.message)
+        );
+      }
+    );
+
+    await withMockFetch(
+      async () => new Response(JSON.stringify({ detail: "psycopg2 internal secret" }), { status: 500 }),
+      async () => {
+        await assert.rejects(
+          () => listDocuments(),
+          (err) => err instanceof ApiError && err.status === 500 && !/psycopg2/i.test(err.message)
+        );
+      }
+    );
+
+    await withMockFetch(
+      async () => new Response(JSON.stringify({ detail: "Token expired" }), { status: 401 }),
+      async () => {
+        await assert.rejects(
+          () => listDocuments(),
+          (err) => err instanceof ApiError && err.status === 401
+        );
+      }
+    );
+    assert.equal(unauthorizedCalls, 1);
+    assert.equal(getStoredToken(), null);
+  } finally {
+    resetUnauthorizedState();
+    unsubscribe();
+    if (prevDesc) {
+      Object.defineProperty(globalThis, "sessionStorage", prevDesc);
+    } else {
+      delete globalThis.sessionStorage;
+    }
+  }
 });

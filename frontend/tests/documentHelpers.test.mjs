@@ -5,12 +5,14 @@ import {
   POLL_INTERVAL_MS,
   canDeleteDocument,
   canReindexDocument,
+  classifyDocumentError,
   computeDocumentMetrics,
   formatFileSize,
   formatTimestamp,
   getStatusBadgeMeta,
   hasActiveDocuments,
   removeDocumentFromList,
+  shouldPollDocuments,
   upsertDocumentInList,
 } from "../src/utils/documentHelpers.js";
 
@@ -126,4 +128,55 @@ test("removeDocumentFromList removes only the target document id", () => {
     ["2"]
   );
   assert.equal(removeDocumentFromList(docs, "missing").length, 2);
+});
+
+test("classifyDocumentError maps 401, 403, 504, 404, 409, validation, network, and 5xx safely", () => {
+  const err401 = classifyDocumentError({ status: 401, message: "Unauthorized" });
+  assert.equal(err401.kind, "unauthorized");
+  assert.equal(err401.shouldStopPolling, true);
+  assert.equal(err401.isForbidden, false);
+
+  const err403 = classifyDocumentError({ status: 403, message: "Forbidden" });
+  assert.equal(err403.kind, "forbidden");
+  assert.equal(err403.isForbidden, true);
+  assert.equal(err403.shouldStopPolling, true);
+
+  const err504 = classifyDocumentError(new ApiErrorLike(504, "Timed out waiting for AI service."));
+  assert.equal(err504.kind, "timeout");
+  assert.equal(err504.isTimeout, true);
+  assert.equal(err504.shouldRefreshList, true);
+
+  const err404 = classifyDocumentError(new ApiErrorLike(404, "Document not found."));
+  assert.equal(err404.kind, "not_found");
+  assert.equal(err404.shouldRefreshList, true);
+
+  const err409 = classifyDocumentError(new ApiErrorLike(409, "Document is processing."));
+  assert.equal(err409.kind, "conflict");
+  assert.equal(err409.shouldRefreshList, true);
+
+  const err413 = classifyDocumentError(new ApiErrorLike(413, "File exceeds 20 MB."));
+  assert.equal(err413.kind, "validation");
+
+  const errNet = classifyDocumentError(new ApiErrorLike(0, "Unable to reach the backend server."));
+  assert.equal(errNet.kind, "network");
+
+  const err500 = classifyDocumentError(new ApiErrorLike(500, "Raw stack trace leak"));
+  assert.equal(err500.kind, "server");
+  assert.doesNotMatch(err500.message, /stack trace/i);
+});
+
+function ApiErrorLike(status, message) {
+  const err = new Error(message);
+  err.status = status;
+  return err;
+}
+
+test("shouldPollDocuments stops polling when pollingDisabled is true (e.g. after 401/403)", () => {
+  const activeDocs = [{ id: "1", status: "processing" }];
+  assert.equal(shouldPollDocuments({ documents: activeDocs, pollingDisabled: false }), true);
+  assert.equal(shouldPollDocuments({ documents: activeDocs, pollingDisabled: true }), false);
+  assert.equal(
+    shouldPollDocuments({ documents: [{ id: "1", status: "indexed" }], pollingDisabled: false }),
+    false
+  );
 });

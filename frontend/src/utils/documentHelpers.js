@@ -133,3 +133,129 @@ export function formatTimestamp(value) {
     minute: "2-digit",
   });
 }
+
+export function classifyDocumentError(
+  err,
+  fallbackMessage = "An unexpected error occurred while managing documents."
+) {
+  const status = err && typeof err === "object" && typeof err.status === "number" ? err.status : 0;
+  const rawMessage =
+    err instanceof Error && err.message && err.message.trim()
+      ? err.message.trim()
+      : fallbackMessage;
+
+  if (status === 401) {
+    return {
+      status,
+      kind: "unauthorized",
+      message: "Your session has expired. Redirecting to sign in...",
+      shouldStopPolling: true,
+      shouldRefreshList: false,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 403) {
+    return {
+      status,
+      kind: "forbidden",
+      message: "Access denied. Administrator privileges are required to manage documents.",
+      shouldStopPolling: true,
+      shouldRefreshList: false,
+      isForbidden: true,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 504) {
+    return {
+      status,
+      kind: "timeout",
+      message:
+        rawMessage ||
+        "The operation timed out while waiting for the AI service. Refresh the document list to check its current status.",
+      shouldStopPolling: false,
+      shouldRefreshList: true,
+      isForbidden: false,
+      isTimeout: true,
+    };
+  }
+
+  if (status === 404) {
+    return {
+      status,
+      kind: "not_found",
+      message: rawMessage,
+      shouldStopPolling: false,
+      shouldRefreshList: true,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 409) {
+    return {
+      status,
+      kind: "conflict",
+      message: rawMessage,
+      shouldStopPolling: false,
+      shouldRefreshList: true,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 400 || status === 413 || status === 422) {
+    return {
+      status,
+      kind: "validation",
+      message: rawMessage,
+      shouldStopPolling: false,
+      shouldRefreshList: false,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 0) {
+    return {
+      status,
+      kind: "network",
+      message: rawMessage,
+      shouldStopPolling: false,
+      shouldRefreshList: false,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  if (status === 502 || status === 503) {
+    return {
+      status,
+      kind: "upstream",
+      message: rawMessage,
+      shouldStopPolling: false,
+      shouldRefreshList: false,
+      isForbidden: false,
+      isTimeout: false,
+    };
+  }
+
+  return {
+    status,
+    kind: status >= 500 ? "server" : "unknown",
+    message: status >= 500 ? "An unexpected server error occurred. Please try again." : rawMessage,
+    shouldStopPolling: false,
+    shouldRefreshList: false,
+    isForbidden: false,
+    isTimeout: false,
+  };
+}
+
+export function shouldPollDocuments({ documents, pollingDisabled = false } = {}) {
+  if (pollingDisabled) {
+    return false;
+  }
+  return hasActiveDocuments(documents);
+}
