@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import multer from "multer";
 
 export class AppError extends Error {
   public readonly statusCode: number;
@@ -38,6 +39,28 @@ export function errorHandler(
     res.status(err.statusCode).json({
       detail: err.message,
       status_code: err.statusCode,
+    });
+    return;
+  }
+
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      res.status(413).json({
+        detail: "File exceeds maximum allowed size of 20 MB.",
+        status_code: 413,
+      });
+      return;
+    }
+    if (err.code === "LIMIT_UNEXPECTED_FILE") {
+      res.status(422).json({
+        detail: "Unexpected upload field. Expected multipart field 'file'.",
+        status_code: 422,
+      });
+      return;
+    }
+    res.status(400).json({
+      detail: "Invalid multipart file upload.",
+      status_code: 400,
     });
     return;
   }

@@ -5,6 +5,10 @@ import helmet from "helmet";
 import type { AppEnv } from "./config/env";
 import { checkDatabaseHealth } from "./lib/prisma";
 import {
+  createPythonAiClient,
+  type PythonAiClient,
+} from "./lib/pythonAiClient";
+import {
   createAuthenticateMiddleware,
   requireAdmin,
 } from "./middleware/auth.middleware";
@@ -31,10 +35,14 @@ export interface AppMiddlewareHandles {
 }
 
 export interface CreateAppOptions {
-  env: Pick<AppEnv, "FRONTEND_ORIGIN"> & Partial<JwtConfig>;
+  env: Pick<AppEnv, "FRONTEND_ORIGIN"> &
+    Partial<JwtConfig> &
+    Partial<Pick<AppEnv, "PYTHON_AI_BASE_URL" | "INTERNAL_API_KEY">>;
   checkDb?: DatabaseHealthChecker;
   userRepository?: UserRepository;
   documentRepository?: DocumentRepository;
+  pythonAiClient?: PythonAiClient;
+  maxUploadSizeMb?: number;
   registerExtraRoutes?: (app: Express, middleware: AppMiddlewareHandles) => void;
 }
 
@@ -85,10 +93,27 @@ export function createApp(options: CreateAppOptions): Express {
 
   const documentRepository =
     options.documentRepository ?? new PrismaDocumentRepository();
-  const documentService = new DocumentService({ documentRepository });
+  const pythonAiClient =
+    options.pythonAiClient ??
+    (options.env.PYTHON_AI_BASE_URL && options.env.INTERNAL_API_KEY
+      ? createPythonAiClient({
+          PYTHON_AI_BASE_URL: options.env.PYTHON_AI_BASE_URL,
+          INTERNAL_API_KEY: options.env.INTERNAL_API_KEY,
+        })
+      : undefined);
+  const documentService = new DocumentService({
+    documentRepository,
+    pythonAiClient,
+    maxUploadSizeMb: options.maxUploadSizeMb,
+  });
   app.use(
     "/api/admin/documents",
-    createDocumentRouter({ documentService, authenticate, requireAdmin })
+    createDocumentRouter({
+      documentService,
+      authenticate,
+      requireAdmin,
+      maxUploadSizeMb: options.maxUploadSizeMb,
+    })
   );
 
   if (options.registerExtraRoutes) {
