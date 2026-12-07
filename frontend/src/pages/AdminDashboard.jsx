@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   MAX_UPLOAD_SIZE_MB,
   deleteDocument,
@@ -11,12 +12,13 @@ import {
   POLL_INTERVAL_MS,
   canDeleteDocument,
   canReindexDocument,
+  classifyDocumentError,
   computeDocumentMetrics,
   formatFileSize,
   formatTimestamp,
   getStatusBadgeMeta,
-  hasActiveDocuments,
   removeDocumentFromList,
+  shouldPollDocuments,
   upsertDocumentInList,
 } from "../utils/documentHelpers.js";
 
@@ -37,16 +39,21 @@ export default function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
+  const [errorKind, setErrorKind] = useState(null);
+  const [accessDeniedError, setAccessDeniedError] = useState(null);
+  const [pollingDisabled, setPollingDisabled] = useState(false);
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState(null);
+  const [uploadErrorKind, setUploadErrorKind] = useState(null);
   const [uploadSuccess, setUploadSuccess] = useState(null);
 
   const [pendingActions, setPendingActions] = useState({});
   const [confirmDeleteDoc, setConfirmDeleteDoc] = useState(null);
   const [actionError, setActionError] = useState(null);
+  const [actionErrorKind, setActionErrorKind] = useState(null);
   const [actionSuccess, setActionSuccess] = useState(null);
 
   const inFlightRef = useRef(false);
@@ -68,6 +75,9 @@ export default function AdminDashboard() {
     if (!background) {
       setIsRefreshing(true);
       setErrorMessage(null);
+      setErrorKind(null);
+      setAccessDeniedError(null);
+      setPollingDisabled(false);
     }
 
     try {
@@ -77,6 +87,8 @@ export default function AdminDashboard() {
       }
       setDocuments(data.documents);
       setErrorMessage(null);
+      setErrorKind(null);
+      setAccessDeniedError(null);
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") {
         return;
@@ -84,11 +96,21 @@ export default function AdminDashboard() {
       if (!isMountedRef.current) {
         return;
       }
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : "Unable to load documents from the backend.";
-      setErrorMessage(message);
+      const classified = classifyDocumentError(
+        err,
+        "Unable to load documents from the backend."
+      );
+      if (classified.shouldStopPolling) {
+        setPollingDisabled(true);
+      }
+      if (classified.isForbidden) {
+        setAccessDeniedError(classified.message);
+        setErrorMessage(null);
+        setErrorKind(null);
+      } else {
+        setErrorMessage(classified.message);
+        setErrorKind(classified.kind);
+      }
     } finally {
       if (abortControllerRef.current === controller) {
         inFlightRef.current = false;
@@ -113,7 +135,7 @@ export default function AdminDashboard() {
     };
   }, [fetchDocuments]);
 
-  const pollingActive = hasActiveDocuments(documents);
+  const pollingActive = shouldPollDocuments({ documents, pollingDisabled });
 
   useEffect(() => {
     if (!pollingActive) {
@@ -180,6 +202,7 @@ export default function AdminDashboard() {
     uploadInFlightRef.current = true;
     setIsUploading(true);
     setUploadError(null);
+    setUploadErrorKind(null);
     setUploadSuccess(null);
 
     try {
@@ -198,11 +221,19 @@ export default function AdminDashboard() {
       if (!isMountedRef.current) {
         return;
       }
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : "Failed to upload PDF document.";
-      setUploadError(message);
+      const classified = classifyDocumentError(err, "Failed to upload PDF document.");
+      if (classified.shouldStopPolling) {
+        setPollingDisabled(true);
+      }
+      if (classified.isForbidden) {
+        setAccessDeniedError(classified.message);
+      } else {
+        setUploadError(classified.message);
+        setUploadErrorKind(classified.kind);
+      }
+      if (classified.shouldRefreshList) {
+        await fetchDocuments({ background: true });
+      }
     } finally {
       uploadInFlightRef.current = false;
       if (isMountedRef.current) {
@@ -230,6 +261,7 @@ export default function AdminDashboard() {
     pendingActionIdsRef.current.add(doc.id);
     setDocumentPendingAction(doc.id, "reindex");
     setActionError(null);
+    setActionErrorKind(null);
     setActionSuccess(null);
 
     try {
@@ -248,13 +280,20 @@ export default function AdminDashboard() {
       if (!isMountedRef.current) {
         return;
       }
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : `Failed to re-index "${doc.filename}".`;
-      setActionError(message);
-      const status = err && typeof err === "object" ? err.status : 0;
-      if (status === 404 || status === 409) {
+      const classified = classifyDocumentError(
+        err,
+        `Failed to re-index "${doc.filename}".`
+      );
+      if (classified.shouldStopPolling) {
+        setPollingDisabled(true);
+      }
+      if (classified.isForbidden) {
+        setAccessDeniedError(classified.message);
+      } else {
+        setActionError(classified.message);
+        setActionErrorKind(classified.kind);
+      }
+      if (classified.shouldRefreshList) {
         await fetchDocuments({ background: true });
       }
     } finally {
@@ -275,6 +314,7 @@ export default function AdminDashboard() {
     pendingActionIdsRef.current.add(doc.id);
     setDocumentPendingAction(doc.id, "delete");
     setActionError(null);
+    setActionErrorKind(null);
     setActionSuccess(null);
 
     try {
@@ -291,13 +331,20 @@ export default function AdminDashboard() {
       if (!isMountedRef.current) {
         return;
       }
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : `Failed to delete "${doc.filename}".`;
-      setActionError(message);
-      const status = err && typeof err === "object" ? err.status : 0;
-      if (status === 404 || status === 409) {
+      const classified = classifyDocumentError(
+        err,
+        `Failed to delete "${doc.filename}".`
+      );
+      if (classified.shouldStopPolling) {
+        setPollingDisabled(true);
+      }
+      if (classified.isForbidden) {
+        setAccessDeniedError(classified.message);
+      } else {
+        setActionError(classified.message);
+        setActionErrorKind(classified.kind);
+      }
+      if (classified.shouldRefreshList) {
         await fetchDocuments({ background: true });
       }
     } finally {
@@ -329,6 +376,32 @@ export default function AdminDashboard() {
           </span>
         </div>
       </div>
+
+      {accessDeniedError && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+        >
+          <div>
+            <p className="font-medium text-rose-100">Access Denied (403)</p>
+            <p className="mt-0.5 text-xs text-rose-200/90">{accessDeniedError}</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/"
+              className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors"
+            >
+              Back to Home
+            </Link>
+            <Link
+              to="/chat"
+              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 transition-colors"
+            >
+              Open User Chat
+            </Link>
+          </div>
+        </div>
+      )}
 
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Document summary metrics">
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
@@ -452,16 +525,32 @@ export default function AdminDashboard() {
             className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-left text-sm text-rose-200"
           >
             <div>
-              <p className="font-medium text-rose-100">Upload failed</p>
+              <p className="font-medium text-rose-100">
+                {uploadErrorKind === "timeout" ? "Upload status pending (504)" : "Upload failed"}
+              </p>
               <p className="mt-0.5 text-xs text-rose-200/90">{uploadError}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => setUploadError(null)}
-              className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
-            >
-              Dismiss
-            </button>
+            <div className="flex items-center gap-2">
+              {uploadErrorKind === "timeout" && (
+                <button
+                  type="button"
+                  onClick={() => fetchDocuments()}
+                  className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-100 hover:bg-rose-500/20 cursor-pointer"
+                >
+                  Refresh List
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setUploadError(null);
+                  setUploadErrorKind(null);
+                }}
+                className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
           </div>
         )}
 
@@ -491,16 +580,34 @@ export default function AdminDashboard() {
           className="flex items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
         >
           <div>
-            <p className="font-medium text-rose-100">Failed to load documents</p>
+            <p className="font-medium text-rose-100">
+              {errorKind === "timeout"
+                ? "Document list request timed out (504)"
+                : "Failed to load documents"}
+            </p>
             <p className="mt-0.5 text-xs text-rose-200/90">{errorMessage}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setErrorMessage(null)}
-            className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
-          >
-            Dismiss
-          </button>
+          <div className="flex items-center gap-2">
+            {errorKind === "timeout" && (
+              <button
+                type="button"
+                onClick={() => fetchDocuments()}
+                className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-100 hover:bg-rose-500/20 cursor-pointer"
+              >
+                Retry
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMessage(null);
+                setErrorKind(null);
+              }}
+              className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
         </div>
       )}
 
@@ -510,16 +617,34 @@ export default function AdminDashboard() {
           className="flex items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
         >
           <div>
-            <p className="font-medium text-rose-100">Document action failed</p>
+            <p className="font-medium text-rose-100">
+              {actionErrorKind === "timeout"
+                ? "Document action timed out (504)"
+                : "Document action failed"}
+            </p>
             <p className="mt-0.5 text-xs text-rose-200/90">{actionError}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setActionError(null)}
-            className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
-          >
-            Dismiss
-          </button>
+          <div className="flex items-center gap-2">
+            {actionErrorKind === "timeout" && (
+              <button
+                type="button"
+                onClick={() => fetchDocuments()}
+                className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-100 hover:bg-rose-500/20 cursor-pointer"
+              >
+                Refresh List
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setActionError(null);
+                setActionErrorKind(null);
+              }}
+              className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
         </div>
       )}
 

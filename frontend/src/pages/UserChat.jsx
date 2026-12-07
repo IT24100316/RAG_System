@@ -1,29 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { queryChat } from "../api/chat.js";
-
-function classifyFallback(message) {
-  if (!message || !message.used_fallback) {
-    return null;
-  }
-  const lower = (message.answer || "").toLowerCase();
-  if (
-    message.retrieved_chunks_count === 0 &&
-    (lower.includes("no indexed documents") || lower.includes("knowledge base"))
-  ) {
-    return {
-      kind: "empty_kb",
-      label: "Empty Knowledge Base",
-      hint: "No indexed PDFs are currently available. Upload and index documents in the Admin Dashboard first.",
-    };
-  }
-  return {
-    kind: "no_relevant_chunks",
-    label: "Insufficient Context",
-    hint: "The uploaded documents did not contain enough evidence to answer this question.",
-  };
-}
+import { queryAgent, queryChat } from "../api/chat.js";
+import {
+  DEFAULT_RAG_MODE,
+  RAG_MODES,
+  getAssistantStatusMeta,
+  getDisplayAnswerText,
+  getMessageCitations,
+  submitChatQuery,
+} from "../utils/chatHelpers.js";
 
 export default function UserChat() {
+  const [ragMode, setRagMode] = useState(DEFAULT_RAG_MODE);
   const [questionInput, setQuestionInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [selectedAssistantId, setSelectedAssistantId] = useState(null);
@@ -31,10 +18,22 @@ export default function UserChat() {
   const [errorMessage, setErrorMessage] = useState(null);
 
   const inFlightRef = useRef(false);
+  const abortControllerRef = useRef(null);
+  const isMountedRef = useRef(true);
   const messagesEndRef = useRef(null);
 
   const trimmedInput = questionInput.trim();
   const isSubmitDisabled = isLoading || trimmedInput.length === 0;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+      inFlightRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -57,6 +56,8 @@ export default function UserChat() {
       return;
     }
 
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     inFlightRef.current = true;
     setIsLoading(true);
     setErrorMessage(null);
@@ -66,34 +67,45 @@ export default function UserChat() {
       id: userMsgId,
       role: "user",
       text: trimmed,
+      mode: ragMode,
     };
 
     setMessages((prev) => [...prev, userMessage]);
     setQuestionInput("");
 
     try {
-      const data = await queryChat(trimmed);
-      const assistantMsgId = `assistant-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      const assistantMessage = {
-        id: assistantMsgId,
-        role: "assistant",
-        question: data.question,
-        answer: data.answer,
-        citations: data.citations,
-        used_fallback: data.used_fallback,
-        retrieved_chunks_count: data.retrieved_chunks_count,
-      };
+      const assistantMessage = await submitChatQuery({
+        question: trimmed,
+        mode: ragMode,
+        queryBasicFn: queryChat,
+        queryAgentFn: queryAgent,
+        signal: controller.signal,
+      });
+      if (!isMountedRef.current) {
+        return;
+      }
       setMessages((prev) => [...prev, assistantMessage]);
-      setSelectedAssistantId(assistantMsgId);
+      setSelectedAssistantId(assistantMessage.id);
     } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        return;
+      }
+      if (!isMountedRef.current) {
+        return;
+      }
       const friendly =
         err instanceof Error && err.message
           ? err.message
           : "Something went wrong while querying the knowledge base.";
       setErrorMessage(friendly);
     } finally {
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
       inFlightRef.current = false;
-      setIsLoading(false);
+      if (isMountedRef.current) {
+        setIsLoading(false);
+      }
     }
   }
 
@@ -106,8 +118,8 @@ export default function UserChat() {
     setErrorMessage(null);
   }
 
-  const selectedFallback = classifyFallback(selectedMessage);
-  const activeCitations = selectedMessage ? selectedMessage.citations : [];
+  const selectedMeta = getAssistantStatusMeta(selectedMessage);
+  const activeCitations = getMessageCitations(selectedMessage);
 
   return (
     <div className="space-y-6">
@@ -118,7 +130,40 @@ export default function UserChat() {
             Ask questions grounded in uploaded PDF documents and inspect verified source references.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="RAG query mode"
+            className="inline-flex rounded-full border border-slate-700 bg-slate-900 p-0.5"
+          >
+            <button
+              type="button"
+              disabled={isLoading}
+              aria-pressed={ragMode === RAG_MODES.BASIC}
+              onClick={() => setRagMode(RAG_MODES.BASIC)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
+                ragMode === RAG_MODES.BASIC
+                  ? "bg-indigo-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              Basic RAG
+            </button>
+            <button
+              type="button"
+              disabled={isLoading}
+              aria-pressed={ragMode === RAG_MODES.AGENT}
+              onClick={() => setRagMode(RAG_MODES.AGENT)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
+                ragMode === RAG_MODES.AGENT
+                  ? "bg-indigo-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              Agentic RAG
+            </button>
+          </div>
+
           {messages.length > 0 && (
             <button
               type="button"
@@ -130,7 +175,7 @@ export default function UserChat() {
             </button>
           )}
           <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
-            RAG Query Pipeline · Ready
+            {ragMode === RAG_MODES.AGENT ? "Agentic RAG · Ready" : "Basic RAG · Ready"}
           </span>
         </div>
       </div>
@@ -182,8 +227,10 @@ export default function UserChat() {
                     );
                   }
 
-                  const fallbackInfo = classifyFallback(msg);
+                  const statusMeta = getAssistantStatusMeta(msg);
                   const isSelected = selectedMessage?.id === msg.id;
+                  const citations = getMessageCitations(msg);
+                  const displayAnswer = getDisplayAnswerText(msg);
 
                   return (
                     <div key={msg.id} className="flex justify-start">
@@ -198,40 +245,57 @@ export default function UserChat() {
                           }
                         }}
                         className={`w-full max-w-[92%] rounded-2xl rounded-bl-sm border p-4 text-sm transition-colors cursor-pointer ${
-                          fallbackInfo
-                            ? isSelected
-                              ? "border-amber-500/50 bg-amber-500/10"
-                              : "border-amber-500/30 bg-amber-500/5 hover:border-amber-500/50"
-                            : isSelected
-                              ? "border-indigo-500/50 bg-slate-950/80"
-                              : "border-slate-800 bg-slate-950/60 hover:border-slate-700"
+                          isSelected ? statusMeta.cardClassSelected : statusMeta.cardClassDefault
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                          {fallbackInfo ? (
-                            <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-200">
-                              {fallbackInfo.label}
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusMeta.badgeClass}`}
+                            >
+                              {statusMeta.label}
                             </span>
-                          ) : (
-                            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                              Grounded Answer
-                            </span>
-                          )}
+                            {msg.mode === RAG_MODES.AGENT && msg.attempts_used > 0 && (
+                              <span className="text-[11px] text-slate-400">
+                                {msg.attempts_used}{" "}
+                                {msg.attempts_used === 1 ? "attempt" : "attempts"}
+                              </span>
+                            )}
+                          </div>
 
                           <span className="text-xs text-slate-400">
-                            {msg.citations.length}{" "}
-                            {msg.citations.length === 1 ? "citation" : "citations"} ·{" "}
+                            {citations.length}{" "}
+                            {citations.length === 1 ? "citation" : "citations"} ·{" "}
                             {msg.retrieved_chunks_count}{" "}
                             {msg.retrieved_chunks_count === 1 ? "chunk" : "chunks"} retrieved
                           </span>
                         </div>
 
-                        <p className="text-slate-100 leading-relaxed whitespace-pre-wrap break-words">
-                          {msg.answer}
-                        </p>
+                        {displayAnswer && (
+                          <p className="text-slate-100 leading-relaxed whitespace-pre-wrap break-words">
+                            {displayAnswer}
+                          </p>
+                        )}
 
-                        {fallbackInfo && (
-                          <p className="mt-2 text-xs text-amber-200/80">{fallbackInfo.hint}</p>
+                        {msg.mode === RAG_MODES.AGENT &&
+                          msg.clarification_question &&
+                          msg.answer &&
+                          msg.clarification_question !== msg.answer && (
+                            <p className="mt-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+                              {msg.clarification_question}
+                            </p>
+                          )}
+
+                        {msg.mode === RAG_MODES.AGENT &&
+                          msg.final_query &&
+                          msg.final_query !== msg.question && (
+                            <p className="mt-2 text-xs text-slate-400">
+                              Searched query: <span className="text-slate-300">{msg.final_query}</span>
+                            </p>
+                          )}
+
+                        {statusMeta.hint && (
+                          <p className="mt-2 text-xs text-amber-200/80">{statusMeta.hint}</p>
                         )}
                       </div>
                     </div>
@@ -242,7 +306,11 @@ export default function UserChat() {
                   <div className="flex justify-start" aria-live="polite">
                     <div className="rounded-2xl rounded-bl-sm border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-slate-300 flex items-center gap-2.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-indigo-400 animate-ping" />
-                      <span>Searching documents and generating grounded answer...</span>
+                      <span>
+                        {ragMode === RAG_MODES.AGENT
+                          ? "Running Agentic RAG search and verification..."
+                          : "Searching documents and generating grounded answer..."}
+                      </span>
                     </div>
                   </div>
                 )}
@@ -260,7 +328,11 @@ export default function UserChat() {
                 maxLength={2000}
                 disabled={isLoading}
                 aria-label="Question input"
-                placeholder="Ask a question about uploaded documents..."
+                placeholder={
+                  ragMode === RAG_MODES.AGENT
+                    ? "Ask a question using Agentic RAG..."
+                    : "Ask a question about uploaded documents..."
+                }
                 className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
               />
               <button
@@ -295,11 +367,12 @@ export default function UserChat() {
               Retrieved PDF filenames, exact page numbers, and matching excerpts supporting
               the selected answer will appear here.
             </p>
-          ) : selectedFallback && activeCitations.length === 0 ? (
+          ) : selectedMeta.isWarning && activeCitations.length === 0 ? (
             <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-1">
-              <p className="font-medium">{selectedFallback.label}</p>
+              <p className="font-medium">{selectedMeta.label}</p>
               <p className="text-amber-200/80 leading-relaxed">
-                No source citations are shown because the response used a safe fallback.
+                {selectedMeta.hint ||
+                  "No source citations were returned for this response."}
               </p>
             </div>
           ) : activeCitations.length === 0 ? (

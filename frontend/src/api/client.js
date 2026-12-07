@@ -1,6 +1,25 @@
+import { clearStoredToken, getStoredToken } from "../utils/tokenStorage.js";
+
 export const API_BASE_URL = (
   import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
+
+let unauthorizedHandler = null;
+let isHandlingUnauthorized = false;
+let lastInvalidatedToken = null;
+
+export function resetUnauthorizedState() {
+  lastInvalidatedToken = null;
+}
+
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = typeof handler === "function" ? handler : null;
+  return () => {
+    if (unauthorizedHandler === handler) {
+      unauthorizedHandler = null;
+    }
+  };
+}
 
 export class ApiError extends Error {
   constructor(message, { status = 0, detail = null } = {}) {
@@ -28,6 +47,18 @@ export function extractErrorDetail(payload) {
   return null;
 }
 
+function findAuthorizationKey(headers) {
+  return Object.keys(headers).find((key) => key.toLowerCase() === "authorization") || null;
+}
+
+function extractBearerToken(value) {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const match = value.trim().match(/^Bearer\s+(\S+)$/i);
+  return match ? match[1] : null;
+}
+
 export async function requestJson(
   path,
   {
@@ -36,13 +67,33 @@ export async function requestJson(
     body,
     signal,
     formatError,
+    skipAuth = false,
   } = {}
 ) {
+  const requestHeaders = { ...headers };
+  const explicitAuthKey = findAuthorizationKey(requestHeaders);
+  const hasExplicitAuth = explicitAuthKey !== null;
+
+  if (!skipAuth && !hasExplicitAuth) {
+    const token = getStoredToken();
+    if (token) {
+      requestHeaders.Authorization = `Bearer ${token}`;
+      if (lastInvalidatedToken && lastInvalidatedToken !== token) {
+        lastInvalidatedToken = null;
+      }
+    }
+  }
+
+  const effectiveAuthValue = hasExplicitAuth
+    ? requestHeaders[explicitAuthKey]
+    : requestHeaders.Authorization;
+  const sentBearerToken = !skipAuth ? extractBearerToken(effectiveAuthValue) : null;
+
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
-      headers,
+      headers: requestHeaders,
       body,
       signal,
     });
@@ -60,6 +111,28 @@ export async function requestJson(
 
   if (!response.ok) {
     const detail = extractErrorDetail(payload);
+
+    if (response.status === 401 && sentBearerToken) {
+      const currentStoredToken = getStoredToken();
+      const shouldInvalidateStored = !hasExplicitAuth
+        ? currentStoredToken === sentBearerToken
+        : currentStoredToken === sentBearerToken ||
+          (currentStoredToken === null && lastInvalidatedToken !== sentBearerToken);
+
+      if (shouldInvalidateStored) {
+        lastInvalidatedToken = sentBearerToken;
+        clearStoredToken();
+        if (unauthorizedHandler && !isHandlingUnauthorized) {
+          isHandlingUnauthorized = true;
+          try {
+            await unauthorizedHandler({ status: 401, detail, path });
+          } finally {
+            isHandlingUnauthorized = false;
+          }
+        }
+      }
+    }
+
     const message = formatError
       ? formatError(response.status, detail)
       : detail || `Request failed with HTTP ${response.status}.`;

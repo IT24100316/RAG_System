@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AlembicVersion {
+  versionNum String @id(map: "alembic_version_pkc") @map("version_num") @db.VarChar(32)
+
+  @@map("alembic_version")
+}
+
+model Document {
+  id                    String    @id @default(uuid()) @db.Uuid
+  filename              String    @db.VarChar(255)
+  storageBucket         String    @map("storage_bucket") @db.VarChar(100)
+  storagePath           String?   @map("storage_path") @db.VarChar(512)
+  hasStoredFile         Boolean   @map("has_stored_file")
+  fileSizeBytes         BigInt    @map("file_size_bytes")
+  pageCount             Int?      @map("page_count")
+  chunkCount            Int       @map("chunk_count")
+  status                String    @db.VarChar(32)
+  errorMessage          String?   @map("error_message")
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  activeIngestionRunId  String?   @map("active_ingestion_run_id") @db.Uuid
+  processingHeartbeatAt DateTime? @map("processing_heartbeat_at") @db.Timestamptz(6)
+  processingClaimId     String?   @map("processing_claim_id") @db.Uuid
+
+  @@index([activeIngestionRunId], map: "ix_documents_active_ingestion_run_id")
+  @@index([status], map: "ix_documents_status")
+  @@map("documents")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique(map: "ix_users_email") @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  fullName     String?  @map("full_name") @db.VarChar(255)
+  role         String   @db.VarChar(32)
+  isActive     Boolean  @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([role], map: "ix_users_role")
+  @@map("users")
+}
