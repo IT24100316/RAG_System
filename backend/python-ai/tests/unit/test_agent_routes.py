@@ -218,3 +218,92 @@ def test_14_existing_chat_query_endpoint_remains_backward_compatible():
         assert body["question"] == "What is PCA?"
     finally:
         app.dependency_overrides.clear()
+
+
+def test_15_agent_query_request_schema_context_validation():
+    import pytest
+    from pydantic import ValidationError
+    from app.schemas.agent import AgentQueryRequest
+
+    # Without context
+    req_stateless = AgentQueryRequest(question="  What is PCA?  ")
+    assert req_stateless.question == "What is PCA?"
+    assert req_stateless.conversation_context is None
+
+    # With valid context
+    req_with_ctx = AgentQueryRequest(
+        question="What are its assumptions?",
+        conversation_context={
+            "summary_text": "Discussed PCA.",
+            "recent_turns": [
+                {
+                    "user_content": "What is PCA?",
+                    "assistant_content": "PCA is a dimensionality reduction method.",
+                }
+            ],
+        },
+    )
+    assert req_with_ctx.conversation_context is not None
+    assert req_with_ctx.conversation_context.summary_text == "Discussed PCA."
+    assert len(req_with_ctx.conversation_context.recent_turns) == 1
+
+    # Invalid context rejected (empty user_content)
+    with pytest.raises(ValidationError):
+        AgentQueryRequest(
+            question="What are its assumptions?",
+            conversation_context={
+                "recent_turns": [
+                    {"user_content": "   ", "assistant_content": "Answer"}
+                ]
+            },
+        )
+
+    # Unknown fields rejected (extra="forbid")
+    with pytest.raises(ValidationError):
+        AgentQueryRequest(
+            question="What is PCA?",
+            user_id="spoofed",
+        )
+
+
+def test_16_agent_route_forwards_conversation_context_to_main_agent():
+    mock_agent = MagicMock()
+    mock_agent.run.return_value = MainAgentResult(
+        status="answered",
+        original_question="What are its assumptions?",
+        final_query="What are the assumptions of PCA?",
+        answer="PCA assumes linear relationships [lecture_4.pdf, Page 5].",
+        citations=[],
+        reason="Grounded.",
+        used_fallback=False,
+        retrieved_chunks_count=1,
+        attempts_used=1,
+    )
+    client, mock_db = _make_agent_client(mock_agent)
+    try:
+        resp = client.post(
+            "/api/agent/query",
+            json={
+                "question": "What are its assumptions?",
+                "conversation_context": {
+                    "summary_text": "Discussed PCA.",
+                    "recent_turns": [
+                        {
+                            "user_content": "What is PCA?",
+                            "assistant_content": "PCA reduces dimensionality.",
+                        }
+                    ],
+                },
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["status"] == "answered"
+        assert body["final_query"] == "What are the assumptions of PCA?"
+        mock_agent.run.assert_called_once()
+        args, kwargs = mock_agent.run.call_args
+        assert args == (mock_db, "What are its assumptions?")
+        assert kwargs["conversation_context"].summary_text == "Discussed PCA."
+        assert len(kwargs["conversation_context"].recent_turns) == 1
+    finally:
+        app.dependency_overrides.clear()

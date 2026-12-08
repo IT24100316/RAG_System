@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { NavLink, Route, Routes, useNavigate } from "react-router-dom";
+import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import UserChat from "./pages/UserChat.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
@@ -23,6 +23,8 @@ export default function App() {
     logout,
   } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isChatRoute = location.pathname === "/chat";
   const logoutInFlightRef = useRef(false);
 
   const [health, setHealth] = useState({
@@ -100,32 +102,36 @@ export default function App() {
   }, [checkHealth]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-sm">
+    <div
+      className={`${
+        isChatRoute ? "h-dvh overflow-hidden" : "min-h-dvh"
+      } flex flex-col bg-[#EEF3FC] text-[#26324A]`}
+    >
+      <header className="border-b border-[#E7EBF5] bg-white/95 backdrop-blur sticky top-0 z-30 shrink-0">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 py-2 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-[#737FE8] flex items-center justify-center font-bold text-white shadow-2xs text-sm sm:text-base">
               R
             </div>
-            <div>
-              <h1 className="text-base font-semibold tracking-tight text-white">
-                Agentic RAG System
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-base font-semibold tracking-tight text-[#26324A] truncate">
+                Agentic RAG
               </h1>
-              <p className="text-xs text-slate-400">Phase 1 Foundation</p>
+              <p className="hidden sm:block text-xs text-[#5A657D]">Knowledge Assistant</p>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 sm:gap-2">
+          <nav className="order-3 w-full sm:order-none sm:w-auto flex items-center gap-1 sm:gap-2 overflow-x-auto pt-1.5 sm:pt-0 border-t border-[#E7EBF5]/80 sm:border-t-0">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  `whitespace-nowrap px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-indigo-600 text-white"
-                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                      ? "bg-[#737FE8] text-white"
+                      : "text-[#26324A]/80 hover:bg-[#F7F8FD] hover:text-[#26324A]"
                   }`
                 }
               >
@@ -134,20 +140,20 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {authLoading ? (
-              <span className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-400">
+              <span className="hidden sm:inline-flex rounded-full border border-[#E7EBF5] bg-[#F8FAFF] px-3 py-1 text-xs text-[#5A657D]">
                 Checking session...
               </span>
             ) : isAuthenticated ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs text-slate-200 max-w-[200px] truncate"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#E7EBF5] bg-[#F8FAFF] px-3 py-1 text-xs text-[#26324A] max-w-[180px] truncate"
                   title={user?.email || ""}
                 >
                   <span className="truncate">{user?.full_name || user?.email}</span>
                   {isAdmin && (
-                    <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-indigo-300">
+                    <span className="rounded bg-[#EEF1FD] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#5663D1]">
                       Admin
                     </span>
                   )}
@@ -155,7 +161,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors cursor-pointer"
+                  className="rounded-xl border border-[#E7EBF5] bg-white px-2.5 py-1 text-xs font-medium text-[#26324A] hover:bg-[#F8FAFF] transition-colors cursor-pointer"
                 >
                   Logout
                 </button>
@@ -165,10 +171,10 @@ export default function App() {
                 <NavLink
                   to="/login"
                   className={({ isActive }) =>
-                    `rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                    `rounded-xl px-2.5 py-1 text-xs font-medium transition-colors ${
                       isActive
-                        ? "bg-indigo-600 text-white"
-                        : "border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                        ? "bg-[#737FE8] text-white"
+                        : "border border-[#E7EBF5] bg-white text-[#26324A] hover:bg-[#F8FAFF]"
                     }`
                   }
                 >
@@ -177,10 +183,10 @@ export default function App() {
                 <NavLink
                   to="/register"
                   className={({ isActive }) =>
-                    `rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                    `hidden sm:inline-flex rounded-xl px-2.5 py-1 text-xs font-medium transition-colors ${
                       isActive
-                        ? "bg-indigo-600 text-white"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "bg-[#737FE8] text-white"
+                        : "text-[#26324A]/80 hover:bg-[#F8FAFF] hover:text-[#26324A]"
                     }`
                   }
                 >
@@ -190,14 +196,15 @@ export default function App() {
             )}
 
             <span
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium border ${
+              title={healthDisplay.headerLabel}
+              className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-1 text-xs font-medium border ${
                 healthDisplay.overallStatus === "loading"
-                  ? "border-slate-700 bg-slate-800 text-slate-300"
+                  ? "border-[#E7EBF5] bg-[#F8FAFF] text-[#5A657D]"
                   : healthDisplay.overallStatus === "ok"
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                    ? "border-emerald-200/80 bg-emerald-50/70 text-emerald-700"
                     : healthDisplay.overallStatus === "degraded"
-                      ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                      : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                      ? "border-amber-200/80 bg-amber-50/70 text-amber-700"
+                      : "border-rose-200/80 bg-rose-50/70 text-rose-700"
               }`}
             >
               <span
@@ -205,19 +212,19 @@ export default function App() {
                   healthDisplay.overallStatus === "loading"
                     ? "bg-slate-400 animate-pulse"
                     : healthDisplay.overallStatus === "ok"
-                      ? "bg-emerald-400"
+                      ? "bg-emerald-500"
                       : healthDisplay.overallStatus === "degraded"
-                        ? "bg-amber-400"
-                        : "bg-rose-400"
+                        ? "bg-amber-500"
+                        : "bg-rose-500"
                 }`}
               />
-              {healthDisplay.headerLabel}
+              <span className="hidden sm:inline">{healthDisplay.headerLabel}</span>
             </span>
             <button
               type="button"
               onClick={checkHealth}
               disabled={health.loading}
-              className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="hidden sm:inline-flex rounded-xl border border-[#E7EBF5] bg-white px-2.5 py-1 text-xs font-medium text-[#5A657D] hover:text-[#26324A] hover:bg-[#F8FAFF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               Refresh
             </button>
@@ -225,7 +232,13 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8">
+      <main
+        className={
+          isChatRoute
+            ? "flex-1 min-h-0 mx-auto w-full max-w-[1440px] px-2 sm:px-4 py-2 sm:py-3 flex flex-col"
+            : "flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 py-5 sm:py-6"
+        }
+      >
         <Routes>
           <Route
             path="/"
@@ -266,9 +279,11 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-        Advanced Agentic Text-based RAG System · Phase 1 Project Setup
-      </footer>
+      {!isChatRoute && (
+        <footer className="border-t border-[#E7EBF5] bg-white/80 py-3.5 text-center text-xs text-[#5A657D]">
+          Advanced Agentic Text-based RAG System
+        </footer>
+      )}
     </div>
   );
 }

@@ -461,3 +461,80 @@ def test_14_defensive_loop_protection_stops_runaway_planner():
     assert res.attempts_used == 2
     assert res.answer == FALLBACK_ANSWER
     assert rag_tool.run.call_count == 2
+
+
+def test_15_main_agent_forwards_conversation_context_to_qu_and_rag_including_retries():
+    from app.schemas.memory import ConversationContext, ConversationTurnContext
+
+    ctx = ConversationContext(
+        summary_text="Discussed PCA variance retention.",
+        recent_turns=[
+            ConversationTurnContext(
+                user_content="What is PCA?",
+                assistant_content="PCA reduces dimensionality [Lecture_04.pdf, Page 3].",
+            )
+        ],
+    )
+    qu = MagicMock()
+    qu.analyze.return_value = _qu(
+        original="What about its limitations?",
+        final="What are the limitations of Principal Component Analysis?",
+        needs_rewrite=True,
+    )
+    planner = PlannerComponent(max_attempts=2)
+    rag_tool = MagicMock()
+    rag_tool.run.side_effect = [
+        _rag_ok(
+            original_question="What about its limitations?",
+            executed_query="What are the limitations of Principal Component Analysis?",
+        ),
+        _rag_ok(
+            original_question="What about its limitations?",
+            executed_query="PCA drawbacks and assumptions",
+        ),
+    ]
+    evaluator = MagicMock()
+    evaluator.evaluate.side_effect = [
+        _eval_retry("PCA drawbacks and assumptions"),
+        _eval_ok(),
+    ]
+    agent = _make_agent(qu=qu, planner=planner, rag_tool=rag_tool, evaluator=evaluator)
+    db = MagicMock()
+
+    res = agent.run(
+        db,
+        "What about its limitations?",
+        conversation_context=ctx,
+    )
+
+    assert res.status == "answered"
+    assert res.attempts_used == 2
+    qu.analyze.assert_called_once_with(
+        "What about its limitations?",
+        conversation_context=ctx,
+    )
+    assert rag_tool.run.call_count == 2
+    for call in rag_tool.run.call_args_list:
+        assert call.kwargs["conversation_context"] == ctx
+    assert evaluator.evaluate.call_count == 2
+
+
+def test_16_main_agent_without_context_preserves_stateless_calls():
+    qu = MagicMock()
+    qu.analyze.return_value = _qu()
+    rag_tool = MagicMock()
+    rag_tool.run.return_value = _rag_ok()
+    evaluator = MagicMock()
+    evaluator.evaluate.return_value = _eval_ok()
+    agent = _make_agent(qu=qu, rag_tool=rag_tool, evaluator=evaluator)
+    db = MagicMock()
+
+    res = agent.run(db, "How does PCA reduce dimensionality?")
+
+    assert res.status == "answered"
+    qu.analyze.assert_called_once_with("How does PCA reduce dimensionality?")
+    rag_tool.run.assert_called_once_with(
+        db,
+        "How does PCA reduce dimensionality?",
+        original_question="How does PCA reduce dimensionality?",
+    )

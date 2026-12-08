@@ -1,6 +1,8 @@
+import { z } from "zod";
 import type { AppEnv } from "../config/env";
 import { getEnv } from "../config/env";
 import { AppError } from "../middleware/errorHandler";
+import type { AgentQueryResponse } from "../modules/chat/query.schemas";
 
 export class PythonAiClientError extends AppError {
   public readonly code: string;
@@ -32,6 +34,67 @@ export interface PythonAiMultipartOptions {
   fields?: Record<string, string>;
   headers?: Record<string, string>;
   timeoutMs?: number;
+}
+
+export const MAX_SUMMARY_TEXT_LENGTH = 12_000;
+export const DEFAULT_SUMMARIZE_TIMEOUT_MS = 60_000;
+export const DEFAULT_AGENT_QUERY_TIMEOUT_MS = 90_000;
+
+const agentCitationResponseSchema = z.object({
+  document_id: z.string(),
+  filename: z.string(),
+  page_number: z.number().int(),
+  chunk_index: z.number().int(),
+  score: z.number(),
+  snippet: z.string(),
+});
+
+const agentQueryResponseSchema = z.object({
+  status: z.enum([
+    "answered",
+    "clarification_needed",
+    "invalid_query",
+    "abstained",
+    "error",
+  ]),
+  original_question: z.string(),
+  final_query: z.string().nullable(),
+  answer: z.string(),
+  citations: z.array(agentCitationResponseSchema),
+  clarification_question: z.string().nullable(),
+  reason: z.string().nullable(),
+  used_fallback: z.boolean(),
+  retrieved_chunks_count: z.number().int().nonnegative(),
+  attempts_used: z.number().int().nonnegative(),
+});
+
+export interface AgentQueryTurnContext {
+  userContent: string;
+  assistantContent: string;
+}
+
+export interface AgentQueryConversationContext {
+  summaryText: string | null;
+  recentTurns: AgentQueryTurnContext[];
+}
+
+export interface QueryAgentRequest {
+  question: string;
+  conversationContext?: AgentQueryConversationContext | null;
+}
+
+export interface SummarizeConversationTurnInput {
+  userContent: string;
+  assistantContent: string;
+}
+
+export interface SummarizeConversationRequest {
+  previousSummary: string | null;
+  turns: SummarizeConversationTurnInput[];
+}
+
+export interface SummarizeConversationResponse {
+  summaryText: string;
 }
 
 export interface PythonAiClientConfig {
@@ -197,6 +260,109 @@ export class PythonAiClient {
       formData,
       timeoutMs
     );
+  }
+
+  /**
+   * Call Python POST /internal/memory/summarize with snake_case payload (no DB/watermark IDs).
+   */
+  public async summarizeConversation(
+    input: SummarizeConversationRequest,
+    options: { timeoutMs?: number } = {}
+  ): Promise<SummarizeConversationResponse> {
+    if (!Array.isArray(input.turns) || input.turns.length === 0) {
+      throw new PythonAiClientError(
+        "At least one completed turn is required for summarization.",
+        422,
+        "PYTHON_AI_INVALID_REQUEST"
+      );
+    }
+
+    const snakeCasePayload = {
+      previous_summary: input.previousSummary ?? null,
+      turns: input.turns.map((turn) => ({
+        user_content: turn.userContent,
+        assistant_content: turn.assistantContent,
+      })),
+    };
+
+    const raw = await this.request<unknown>("/internal/memory/summarize", {
+      method: "POST",
+      body: snakeCasePayload,
+      timeoutMs: options.timeoutMs ?? DEFAULT_SUMMARIZE_TIMEOUT_MS,
+    });
+
+    if (
+      !raw ||
+      typeof raw !== "object" ||
+      !("summary_text" in raw) ||
+      typeof (raw as { summary_text?: unknown }).summary_text !== "string"
+    ) {
+      throw new PythonAiClientError(
+        "Python AI service returned an invalid summary response.",
+        502,
+        "PYTHON_AI_INVALID_RESPONSE"
+      );
+    }
+
+    const summaryText = (raw as { summary_text: string }).summary_text.trim();
+    if (!summaryText || summaryText.length > MAX_SUMMARY_TEXT_LENGTH) {
+      throw new PythonAiClientError(
+        "Python AI service returned an empty or oversized summary response.",
+        502,
+        "PYTHON_AI_INVALID_RESPONSE"
+      );
+    }
+
+    return { summaryText };
+  }
+
+  /**
+   * Call Python POST /internal/agent/query with optional snake_case conversation_context (no DB IDs).
+   */
+  public async queryAgent(
+    input: QueryAgentRequest,
+    options: { timeoutMs?: number } = {}
+  ): Promise<AgentQueryResponse> {
+    const cleanQuestion =
+      typeof input.question === "string" ? input.question.trim() : "";
+    if (!cleanQuestion || cleanQuestion.length > 2000) {
+      throw new PythonAiClientError(
+        "Question must be between 1 and 2000 non-whitespace characters.",
+        422,
+        "PYTHON_AI_INVALID_REQUEST"
+      );
+    }
+
+    const body: Record<string, unknown> = {
+      question: cleanQuestion,
+    };
+
+    if (input.conversationContext !== undefined && input.conversationContext !== null) {
+      body.conversation_context = {
+        summary_text: input.conversationContext.summaryText ?? null,
+        recent_turns: input.conversationContext.recentTurns.map((turn) => ({
+          user_content: turn.userContent,
+          assistant_content: turn.assistantContent,
+        })),
+      };
+    }
+
+    const raw = await this.request<unknown>("/internal/agent/query", {
+      method: "POST",
+      body,
+      timeoutMs: options.timeoutMs ?? DEFAULT_AGENT_QUERY_TIMEOUT_MS,
+    });
+
+    const parsed = agentQueryResponseSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw new PythonAiClientError(
+        "Python AI service returned an invalid agent response.",
+        502,
+        "PYTHON_AI_INVALID_RESPONSE"
+      );
+    }
+
+    return parsed.data;
   }
 }
 

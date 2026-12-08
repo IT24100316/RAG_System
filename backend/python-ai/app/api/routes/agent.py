@@ -44,7 +44,14 @@ def execute_agent_query(
     """Shared Agentic RAG workflow via MainAgent (Query Understanding, Planner, FullRAGTool, Evaluator)."""
     settings = get_settings()
     try:
-        result = main_agent.run(db, payload.question)
+        if payload.conversation_context is not None:
+            result = main_agent.run(
+                db,
+                payload.question,
+                conversation_context=payload.conversation_context,
+            )
+        else:
+            result = main_agent.run(db, payload.question)
     except Exception as exc:
         safe_msg = _sanitize_error(exc, settings)
         logger.error("Unexpected error during agent query: %s", safe_msg)

@@ -172,3 +172,75 @@ def test_full_rag_tool_service_and_unexpected_errors_fail_safely_and_redact_secr
     if secret:
         assert secret not in (res.error_message or "")
         assert "[REDACTED]" in (res.error_message or "")
+
+
+def test_full_rag_tool_forwards_valid_context_and_preserves_legacy_signature_when_absent():
+    from app.schemas.memory import ConversationContext, ConversationTurnContext
+
+    mock_db = MagicMock()
+
+    class _LegacyFakeRagService:
+        def __init__(self):
+            self.calls = []
+
+        def answer_question(self, db, query: str):
+            self.calls.append((db, query))
+            return RAGQueryResult(
+                question=query,
+                answer="Legacy answer.",
+                citations=[],
+                used_fallback=False,
+                retrieved_chunks_count=1,
+            )
+
+    legacy_rag = _LegacyFakeRagService()
+    tool_legacy = FullRAGTool(rag_service=legacy_rag, settings=_make_settings())
+    res_legacy = tool_legacy.run(
+        mock_db,
+        "What is PCA?",
+        original_question="Explain PCA",
+        conversation_context=None,
+    )
+    assert res_legacy.success is True
+    assert res_legacy.original_question == "Explain PCA"
+    assert res_legacy.executed_query == "What is PCA?"
+    assert legacy_rag.calls == [(mock_db, "What is PCA?")]
+
+    # Empty or invalid context also preserves legacy 2-arg signature
+    tool_legacy.run(mock_db, "What is PCA?", conversation_context=ConversationContext())
+    tool_legacy.run(mock_db, "What is PCA?", conversation_context="invalid-context")
+    assert len(legacy_rag.calls) == 3
+
+    mock_rag = MagicMock()
+    mock_rag.answer_question.return_value = RAGQueryResult(
+        question="What are the types of Machine Learning?",
+        answer="Supervised, Unsupervised, and Reinforcement Learning.",
+        citations=[],
+        used_fallback=False,
+        retrieved_chunks_count=1,
+    )
+    ctx = ConversationContext(
+        summary_text="Discussing ML.",
+        recent_turns=[
+            ConversationTurnContext(
+                user_content="What is Machine Learning?",
+                assistant_content="ML is a subfield of AI.",
+            )
+        ],
+    )
+    tool = FullRAGTool(rag_service=mock_rag, settings=_make_settings())
+    res = tool.run(
+        mock_db,
+        "What are the types of Machine Learning?",
+        original_question="What are its types?",
+        conversation_context=ctx,
+    )
+
+    assert res.success is True
+    assert res.original_question == "What are its types?"
+    assert res.executed_query == "What are the types of Machine Learning?"
+    mock_rag.answer_question.assert_called_once_with(
+        mock_db,
+        "What are the types of Machine Learning?",
+        conversation_context=ctx,
+    )

@@ -36,15 +36,54 @@ model Document {
 }
 
 model User {
-  id           String   @id @default(uuid()) @db.Uuid
-  email        String   @unique(map: "ix_users_email") @db.VarChar(255)
-  passwordHash String   @map("password_hash") @db.VarChar(255)
-  fullName     String?  @map("full_name") @db.VarChar(255)
-  role         String   @db.VarChar(32)
-  isActive     Boolean  @map("is_active")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id            String         @id @default(uuid()) @db.Uuid
+  email         String         @unique(map: "ix_users_email") @db.VarChar(255)
+  passwordHash  String         @map("password_hash") @db.VarChar(255)
+  fullName      String?        @map("full_name") @db.VarChar(255)
+  role          String         @db.VarChar(32)
+  isActive      Boolean        @map("is_active")
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  conversations Conversation[]
 
   @@index([role], map: "ix_users_role")
   @@map("users")
+}
+
+model Conversation {
+  id                       String    @id @default(uuid()) @db.Uuid
+  userId                   String    @map("user_id") @db.Uuid
+  title                    String    @db.VarChar(255)
+  summaryText              String?   @map("summary_text") @db.Text
+  summarizedUntilMessageId String?   @map("summarized_until_message_id") @db.Uuid
+  activeRequestId          String?   @map("active_request_id") @db.Uuid
+  processingHeartbeatAt    DateTime? @map("processing_heartbeat_at") @db.Timestamptz(6)
+  createdAt                DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages                 Message[]
+
+  @@index([userId], map: "ix_conversations_user_id")
+  @@index([userId, updatedAt], map: "ix_conversations_user_id_updated_at")
+  @@map("conversations")
+}
+
+model Message {
+  id               String       @id @default(uuid()) @db.Uuid
+  conversationId   String       @map("conversation_id") @db.Uuid
+  role             String       @db.VarChar(16)
+  content          String       @db.Text
+  citationsJson    Json?        @map("citations_json") @db.JsonB
+  status           String?      @db.VarChar(32)
+  sequenceNumber   Int          @map("sequence_number")
+  turnStatus       String       @map("turn_status") @db.VarChar(32)
+  requestId        String?      @map("request_id") @db.Uuid
+  replyToMessageId String?      @map("reply_to_message_id") @db.Uuid
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  conversation     Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, sequenceNumber], map: "uq_messages_conversation_id_sequence_number")
+  @@index([conversationId], map: "ix_messages_conversation_id")
+  @@index([requestId], map: "ix_messages_request_id")
+  @@map("messages")
 }

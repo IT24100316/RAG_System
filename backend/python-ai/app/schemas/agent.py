@@ -4,12 +4,16 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.agents.main_agent import MainAgentStatus
 from app.schemas.chat import CitationResponse
+from app.schemas.memory import ConversationContext
 
 
 class AgentQueryRequest(BaseModel):
     """User question payload for the Agentic RAG query endpoint."""
 
+    model_config = ConfigDict(extra="forbid")
+
     question: str = Field(..., min_length=1, max_length=2000)
+    conversation_context: Optional[ConversationContext] = None
 
     @field_validator("question", mode="before")
     @classmethod
