@@ -1,0 +1,26 @@
+id,slice,answerable,question,status,final_query,attempts_used,retried,unnecessary_retry,retrieved_chunks_count,citations_count,citation_validity_rate,sentence_grounding_ratio,token_f1,answer_relevancy,abstained,workflow_success,correct,latency_ms,answer_preview
+T01,direct,True,What are the five key components of an Expert System?,answered,What are the five key components of an Expert System?,1,False,False,5,1,1.0,0.6667,0.25,0.6667,False,True,True,5955.69,"Based on the provided documents, the key components of an Expert System are:
+
+1. **Knowledge Base**: Stores facts and rules (the brain).
+2. **Inference Engine**: Applies rules to f"
+T02,direct,True,What is an Expert System and how does it reach conclusions?,answered,What is an Expert System and how does it reach conclusions?,1,False,False,5,1,0.4,0.3333,0.3036,1.0,False,True,True,5528.62,"Based on the provided documents:
+
+* **What an Expert System is:** An Expert System is a type of computer program designed to simulate the decision-making ability of a human expert "
+T03,direct,True,"How do Data, Information, and Knowledge differ according to Lecture 3?",answered,"How do Data, Information, and Knowledge differ according to Lecture 3?",1,False,False,5,1,1.0,0.75,0.6429,0.7778,False,True,True,5470.41,"According to Lecture 3, data, information, and knowledge differ in the following ways:
+
+* **Data:** Raw facts (e.g., “98.6”) [AI__ML_lecture_3.pdf, Page 4].
+* **Information:** Orga"
+T04,direct,True,What is Working Memory (Fact Base) in an Expert System?,answered,What is Working Memory (Fact Base) in an Expert System?,1,False,False,5,1,1.0,1.0,0.3889,0.7143,False,True,True,5455.31,"Based on the provided documents, the Working Memory (Fact Base) is defined as:
+
+* **What it is:** Temporary memory that stores current facts during a reasoning session [AI__ML_lect"
+T05,direct,True,What is a Machine Learning Pipeline and what four things does it help automate and streamline?,abstained,What is a Machine Learning Pipeline and what four things does it help automate and streamline?,1,False,False,5,0,,,0.0,0.0,True,False,False,5148.68,I could not find this information in the uploaded documents.
+T06,direct,True,What is model deployment and what must happen post-deployment?,abstained,What is model deployment and what must happen post-deployment?,1,False,False,5,0,,,0.0,0.0,True,False,False,9512.0,I could not find this information in the uploaded documents.
+T07,keyword_identifier,True,What were MYCIN and DENDRAL used for in real-world expert systems?,abstained,What were MYCIN and DENDRAL used for in real-world expert systems?,1,False,False,0,0,,,0.0,0.0,True,False,False,14714.17,I could not find this information in the uploaded documents.
+T08,keyword_identifier,True,"What did XCON save for DEC, and what was HEARSAY used for?",answered,"What did XCON save for DEC, and what was HEARSAY used for?",1,False,False,5,1,1.0,0.0,0.4583,0.5714,False,True,True,12008.03,"Based on the provided documents:
+
+* **XCON** saved $25 million for DEC [AI__ML_lecture_3.pdf, Page 19].
+* **HEARSAY** was used for voice recognition for submarine sonar detection ("
+T25,near_domain_oos,False,How does the scaled dot-product self-attention formula work in Transformer neural networks?,abstained,How does the scaled dot-product self-attention formula work in Transformer neural networks?,1,False,False,5,0,,,,,True,True,True,6665.09,I could not find this information in the uploaded documents.
+T26,near_domain_oos,False,What are the mathematical equations for the Adam optimizer's first and second moment estimates?,abstained,What are the mathematical equations for the Adam optimizer's first and second moment estimates?,1,False,False,5,0,,,,,True,True,True,5152.77,I could not find this information in the uploaded documents.
+T27,near_domain_oos,False,How does SMOTE generate synthetic minority-class samples for imbalanced classification?,abstained,How does SMOTE generate synthetic minority-class samples for imbalanced classification?,1,False,False,5,0,,,,,True,True,True,5394.77,I could not find this information in the uploaded documents.
+T28,near_domain_oos,False,How do Support Vector Machines use the RBF kernel trick to separate non-linear data?,abstained,How do Support Vector Machines use the RBF kernel trick to separate non-linear data?,1,False,False,5,0,,,,,True,True,True,5135.07,I could not find this information in the uploaded documents.

@@ -1,0 +1,26 @@
+turn_index,question,answerable,status,final_query,coreference_resolved,keyword_recall,token_f1,sentence_grounding_ratio,citations_count,attempts_used,abstained,turn_passed,latency_ms,answer_preview,scenario_id,category
+1,What is XCON and what did it save for DEC?,True,answered,What is XCON and what did it save for DEC?,True,1.0,0.5714,0.5,1,1,False,True,13876.28,"Based on the provided documents, XCON is an expert system used in computing that automated the configuration of computer systems [AI__ML_lecture_3.pdf, Page 19]",MT01,coreference_resolution
+2,Why was it important?,True,abstained,Why was XCON important for DEC?,True,0.0,0.0,,0,1,True,False,12299.85,I could not find this information in the uploaded documents.,MT01,coreference_resolution
+1,What is XCON and what did it save for DEC?,True,answered,What is XCON and what did it save for DEC?,True,1.0,0.5106,0.0,1,1,False,True,11435.45,"Based on the provided documents:
+
+* **What XCON is:** XCON is an expert system used in computing for the automated configuration of computer systems [AI__ML_lec",MT02,missing_context_abstention
+2,Why was it difficult to maintain?,False,answered,Why was XCON difficult to maintain?,True,,,,2,1,False,False,9274.11,"Based on the provided documents, XCON is an expert system [AI__ML_lecture_3.pdf, Page 19], and expert systems have the following limitations that make them diff",MT02,missing_context_abstention
+1,What are the five key components of an Expert System?,True,answered,What are the five key components of an Expert System?,True,1.0,0.25,0.6667,1,1,False,True,9393.23,"Based on the provided documents, the key components of an Expert System are:
+
+1. **Knowledge Base**: Stores facts and rules (the brain).
+2. **Inference Engine**",MT03,previous_turn_reference
+2,What does the inference engine do in it?,True,answered,What does the inference engine do in an Expert System?,True,1.0,0.2564,0.2,1,1,False,True,9574.45,"Based on the provided documents, the inference engine in an Expert System acts as the logical processing unit (or ""the thinker"") that applies reasoning to the k",MT03,previous_turn_reference
+1,What is an Expert System?,True,answered,What is an Expert System?,,1.0,0.3636,0.5,1,1,False,True,10411.63,"Based on the provided documents, an Expert System is a type of computer program designed to simulate the decision-making ability of a human expert in a specific",MT04,rolling_summary
+2,What are the five key components of an Expert System?,True,abstained,What are the five key components of an Expert System?,,0.0,0.0,,0,1,True,False,13015.43,I could not find this information in the uploaded documents.,MT04,rolling_summary
+3,What is Working Memory (Fact Base) in an Expert System?,True,answered,What is Working Memory (Fact Base) in an Expert System?,,1.0,0.254,1.0,1,1,False,True,10842.02,"Based on the provided documents, the Working Memory (Fact Base) in an Expert System is a temporary memory that stores current facts during a reasoning session [",MT04,rolling_summary
+4,What were MYCIN and DENDRAL used for?,True,answered,What were MYCIN and DENDRAL used for?,,1.0,0.375,1.0,1,1,False,True,9969.61,"Based on the provided documents:
+* **MYCIN** was used in healthcare to diagnose blood infections, providing an example of rule-based treatment suggestions [AI__",MT04,rolling_summary
+5,What is XCON and what did it save for DEC?,True,answered,What is XCON and what did it save for DEC?,,1.0,0.5,0.5,1,1,False,True,11716.89,"Based on the provided documents, **XCON** is an expert system used in computing for the automated configuration of computer systems [AI__ML_lecture_3.pdf, Page ",MT04,rolling_summary
+6,What is the difference between forward chaining and backward chaining?,True,answered,What is the difference between forward chaining and backward chaining?,,1.0,0.2955,0.6667,2,1,False,True,10918.04,"Based on the provided documents, the difference between forward chaining and backward chaining is:
+
+* **Forward Chaining (Data-Driven Reasoning):** It starts wi",MT04,rolling_summary
+7,"How do Data, Information, and Knowledge differ according to Lecture 3?",True,answered,"How do Data, Information, and Knowledge differ according to Lecture 3?",,1.0,0.2769,0.75,1,1,False,True,10974.87,"Based on the provided documents, Data, Information, and Knowledge differ as follows:
+
+* **Data:** Raw facts (e.g., “98.6”) [AI__ML_lecture_3.pdf, Page 4].
+* **I",MT04,rolling_summary
+8,How does its Knowledge Base store domain expertise?,True,answered,How does the Knowledge Base in an Expert System store domain expertise?,True,1.0,0.1509,0.4,1,1,False,True,12319.38,"Based on the provided documents, the Knowledge Base in an Expert System acts as a repository of facts and rules collected from domain experts, functioning like ",MT04,rolling_summary
