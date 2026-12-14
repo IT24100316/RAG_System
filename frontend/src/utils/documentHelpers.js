@@ -39,38 +39,38 @@ export function getStatusBadgeMeta(status) {
     case "uploading":
       return {
         label: "Uploading",
-        badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-        dotClass: "bg-sky-400 animate-pulse",
+        badgeClass: "border-sky-200 bg-sky-50 text-sky-700",
+        dotClass: "bg-sky-500 animate-pulse",
       };
     case "uploaded":
       return {
         label: "Uploaded",
-        badgeClass: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
-        dotClass: "bg-indigo-400 animate-pulse",
+        badgeClass: "border-[#DCE2FA] bg-[#EEF1FD] text-[#5663D1]",
+        dotClass: "bg-[#737FE8] animate-pulse",
       };
     case "processing":
       return {
         label: "Processing",
-        badgeClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-        dotClass: "bg-amber-400 animate-pulse",
+        badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+        dotClass: "bg-amber-500 animate-pulse",
       };
     case "indexed":
       return {
         label: "Indexed",
-        badgeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-        dotClass: "bg-emerald-400",
+        badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+        dotClass: "bg-emerald-500",
       };
     case "failed":
       return {
         label: "Failed",
-        badgeClass: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-        dotClass: "bg-rose-400",
+        badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
+        dotClass: "bg-rose-500",
       };
     default:
       return {
         label: typeof status === "string" && status.trim() ? status.trim() : "Unknown",
-        badgeClass: "border-slate-600 bg-slate-800 text-slate-300",
-        dotClass: "bg-slate-400",
+        badgeClass: "border-[#E7EBF5] bg-[#F8FAFF] text-[#5A657D]",
+        dotClass: "bg-[#5A657D]",
       };
   }
 }

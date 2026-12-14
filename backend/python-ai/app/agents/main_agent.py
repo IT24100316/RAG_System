@@ -1,6 +1,6 @@
 import logging
 import time
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -9,6 +9,7 @@ from app.agents.evaluator import AnswerEvaluator, AnswerEvaluatorResult
 from app.agents.planner import PlannerComponent
 from app.agents.query_understanding import QueryUnderstandingComponent
 from app.core.config import Settings, get_settings
+from app.schemas.memory import ConversationContext
 from app.services.llm_service import FALLBACK_ANSWER
 from app.tools.full_rag_tool import FullRAGTool, FullRAGToolResult, ToolCitation
 
@@ -98,13 +99,25 @@ class MainAgent:
             latency_ms=self._elapsed_ms(start_time),
         )
 
-    def run(self, db: Session, question: str) -> MainAgentResult:
+    def run(
+        self,
+        db: Session,
+        question: str,
+        *,
+        conversation_context: Optional[ConversationContext | dict[str, Any]] = None,
+    ) -> MainAgentResult:
         """Orchestrate Query Understanding, Planner, FullRAGTool, and AnswerEvaluator."""
         t0 = time.perf_counter()
         raw_question = question.strip() if isinstance(question, str) else ""
 
         try:
-            qu_res = self._query_understanding.analyze(question)
+            if conversation_context is not None:
+                qu_res = self._query_understanding.analyze(
+                    question,
+                    conversation_context=conversation_context,
+                )
+            else:
+                qu_res = self._query_understanding.analyze(question)
         except Exception as exc:
             safe_msg = self._sanitize_error(exc)
             logger.error("MainAgent QueryUnderstanding unexpected failure: %s", safe_msg)
@@ -187,11 +200,19 @@ class MainAgent:
             tried_queries.append(query_candidate)
 
             try:
-                last_rag_res = self._rag_tool.run(
-                    db,
-                    query_candidate,
-                    original_question=original_question,
-                )
+                if conversation_context is not None:
+                    last_rag_res = self._rag_tool.run(
+                        db,
+                        query_candidate,
+                        original_question=original_question,
+                        conversation_context=conversation_context,
+                    )
+                else:
+                    last_rag_res = self._rag_tool.run(
+                        db,
+                        query_candidate,
+                        original_question=original_question,
+                    )
             except Exception as exc:
                 safe_msg = self._sanitize_error(exc)
                 logger.error("MainAgent FullRAGTool unexpected failure: %s", safe_msg)

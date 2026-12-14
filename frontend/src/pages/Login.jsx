@@ -52,10 +52,10 @@ export default function Login() {
 
   return (
     <div className="mx-auto w-full max-w-md py-4">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 shadow-sm">
+      <section className="rounded-3xl border border-[#E7EBF5] bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(38,50,74,0.05)]">
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-bold tracking-tight text-white">Sign In</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-2xl font-bold tracking-tight text-[#26324A]">Sign In</h2>
+          <p className="text-sm text-[#5A657D]">
             Access the knowledge-base chat and administration tools.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function Login() {
         {successMessage && (
           <div
             role="status"
-            className="mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+            className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-sm text-emerald-800"
           >
             {successMessage}
           </div>
@@ -72,16 +72,16 @@ export default function Login() {
         {apiError && (
           <div
             role="alert"
-            className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+            className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm text-rose-800"
           >
             <div>
-              <p className="font-medium text-rose-100">Sign in failed</p>
-              <p className="mt-0.5 text-xs text-rose-200/90">{apiError}</p>
+              <p className="font-medium text-rose-900">Sign in failed</p>
+              <p className="mt-0.5 text-xs text-rose-700">{apiError}</p>
             </div>
             <button
               type="button"
               onClick={() => setApiError(null)}
-              className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+              className="rounded-lg border border-rose-200 bg-white px-2 py-1 text-xs text-rose-700 hover:bg-rose-50 cursor-pointer"
             >
               Dismiss
             </button>
@@ -90,7 +90,7 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="login-email" className="block text-sm font-medium text-[#26324A]">
               Email address
             </label>
             <input
@@ -109,17 +109,17 @@ export default function Login() {
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
             />
             {fieldErrors.email && (
-              <p id="login-email-error" className="text-xs text-rose-300">
+              <p id="login-email-error" className="text-xs text-rose-700">
                 {fieldErrors.email}
               </p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="login-password" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="login-password" className="block text-sm font-medium text-[#26324A]">
               Password
             </label>
             <div className="relative">
@@ -139,7 +139,7 @@ export default function Login() {
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 pr-16 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 pr-16 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
               />
               <button
                 type="button"
@@ -147,13 +147,13 @@ export default function Login() {
                 disabled={isSubmitting}
                 aria-pressed={showPassword}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors disabled:opacity-50 cursor-pointer"
+                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-[#5A657D] hover:bg-[#EEF1FD] hover:text-[#26324A] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
             {fieldErrors.password && (
-              <p id="login-password-error" className="text-xs text-rose-300">
+              <p id="login-password-error" className="text-xs text-rose-700">
                 {fieldErrors.password}
               </p>
             )}
@@ -162,17 +162,17 @@ export default function Login() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 transition-colors disabled:bg-indigo-600/40 disabled:text-slate-300 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full rounded-xl bg-[#737FE8] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#6470DE] transition-colors disabled:bg-[#8E9BE8] disabled:text-white disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-400">
+        <p className="mt-6 text-center text-sm text-[#5A657D]">
           Don&apos;t have an account?{" "}
           <Link
             to="/register"
-            className="font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+            className="font-medium text-[#5663D1] hover:text-[#4350BE] transition-colors"
           >
             Create an account
           </Link>

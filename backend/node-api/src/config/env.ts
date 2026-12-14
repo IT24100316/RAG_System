@@ -40,6 +40,18 @@ const envSchema = z.object({
     .int("ACCESS_TOKEN_EXPIRE_MINUTES must be an integer.")
     .positive("ACCESS_TOKEN_EXPIRE_MINUTES must be a positive integer.")
     .default(60),
+  CONVERSATION_LOCK_TIMEOUT_MINUTES: z.coerce
+    .number()
+    .int("CONVERSATION_LOCK_TIMEOUT_MINUTES must be an integer.")
+    .positive("CONVERSATION_LOCK_TIMEOUT_MINUTES must be a positive integer.")
+    .default(5),
+  MEMORY_RECENT_TURNS_LIMIT: z.coerce
+    .number({
+      invalid_type_error: "MEMORY_RECENT_TURNS_LIMIT must be an integer.",
+    })
+    .int("MEMORY_RECENT_TURNS_LIMIT must be an integer.")
+    .positive("MEMORY_RECENT_TURNS_LIMIT must be a positive integer.")
+    .default(6),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

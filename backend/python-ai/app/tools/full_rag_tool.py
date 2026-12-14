@@ -1,13 +1,13 @@
 import logging
 import time
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.services.embedding_service import EmbeddingServiceError
-from app.services.llm_service import LLMServiceError
+from app.services.llm_service import LLMServiceError, resolve_conversation_context
 from app.services.qdrant_service import QdrantServiceError
 from app.services.rag_query_service import RAGQueryError, RAGQueryService
 
@@ -95,10 +95,12 @@ class FullRAGTool:
         query: str,
         *,
         original_question: Optional[str] = None,
+        conversation_context: Optional[Any] = None,
     ) -> FullRAGToolResult:
-        """Invoke RAGQueryService.answer_question(db, query) without modifying caller session."""
+        """Invoke RAGQueryService.answer_question without modifying caller session."""
         t0 = time.perf_counter()
         orig = original_question if isinstance(original_question, str) else (query if isinstance(query, str) else "")
+        usable_context = resolve_conversation_context(conversation_context)
 
         if not isinstance(query, str) or not query.strip():
             return FullRAGToolResult(
@@ -112,7 +114,14 @@ class FullRAGTool:
             )
 
         try:
-            rag_res = self._rag_service.answer_question(db, query)
+            if usable_context is not None:
+                rag_res = self._rag_service.answer_question(
+                    db,
+                    query,
+                    conversation_context=usable_context,
+                )
+            else:
+                rag_res = self._rag_service.answer_question(db, query)
         except (RAGQueryError, QdrantServiceError, EmbeddingServiceError, LLMServiceError) as exc:
             safe_msg = _sanitize_error(exc, self._settings)
             logger.warning("FullRAGTool service error (%s): %s", exc.__class__.__name__, safe_msg)

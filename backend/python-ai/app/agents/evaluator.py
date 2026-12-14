@@ -41,9 +41,12 @@ _TRANSIENT_KEYWORDS = (
 
 _EVALUATOR_SYSTEM_INSTRUCTION = (
     "You are a strict Answer Evaluator for an academic RAG system. "
-    "Evaluate the RAG answer and retrieved evidence chunks against the user's original_question. "
+    "Evaluate the RAG answer and retrieved evidence chunks primarily against executed_query "
+    "(the authoritative, context-resolved standalone user intent), while retaining original_question for traceability. "
     "Return ONLY a JSON object with these required keys:\n"
-    '- "rewrite_drift_detected": boolean (true if executed_query changed the meaning of original_question)\n'
+    '- "rewrite_drift_detected": boolean (true ONLY if executed_query clearly contradicts or changes a self-contained '
+    "original_question's topic/intent; do NOT flag drift when original_question is a context-dependent follow-up such as "
+    'a pronoun, ordinal, or short phrase like "What are its types?" or "Can you explain the second one?" and executed_query resolves it)\n'
     '- "answer_relevance_score": integer 1-5\n'
     '- "answer_relevant": boolean\n'
     '- "evidence_relevance_score": integer 1-5\n'
@@ -64,8 +67,9 @@ _EVALUATOR_SYSTEM_INSTRUCTION = (
     '- "suggested_query": string or null (distinct query if needs_retry is true)\n'
     '- "reason": string (concise explanation)\n'
     "Rules:\n"
-    "1. Use original_question as the primary reference for answer relevance and completeness.\n"
-    "2. Compare executed_query against original_question to detect query-rewriting drift.\n"
+    "1. Use executed_query as the primary reference for answer relevance and completeness.\n"
+    "2. Compare executed_query against original_question for rewrite drift ONLY when original_question is self-contained and unambiguous; "
+    "do NOT treat valid context-resolved standalone wording in executed_query as rewrite drift.\n"
     "3. Check every factual claim in the answer against retrieved_chunks text only.\n"
     "4. Set contains_factual_claims=true if the answer makes factual claims; verify whether cited [filename, Page X] chunks semantically support their claims (set citations_support_claims=true if no citations are present and contains_factual_claims=false).\n"
     "5. If retrieved_chunks contradict each other, set contradictions_found=true, "

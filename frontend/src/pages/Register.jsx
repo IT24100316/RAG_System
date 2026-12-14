@@ -49,10 +49,10 @@ export default function Register() {
 
   return (
     <div className="mx-auto w-full max-w-md py-4">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 shadow-sm">
+      <section className="rounded-3xl border border-[#E7EBF5] bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(38,50,74,0.05)]">
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-bold tracking-tight text-white">Create Account</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-2xl font-bold tracking-tight text-[#26324A]">Create Account</h2>
+          <p className="text-sm text-[#5A657D]">
             Register a user account to ask grounded questions over the knowledge base.
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function Register() {
         {successMessage && (
           <div
             role="status"
-            className="mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+            className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-sm text-emerald-800"
           >
             {successMessage}
           </div>
@@ -69,16 +69,16 @@ export default function Register() {
         {apiError && (
           <div
             role="alert"
-            className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+            className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm text-rose-800"
           >
             <div>
-              <p className="font-medium text-rose-100">Registration failed</p>
-              <p className="mt-0.5 text-xs text-rose-200/90">{apiError}</p>
+              <p className="font-medium text-rose-900">Registration failed</p>
+              <p className="mt-0.5 text-xs text-rose-700">{apiError}</p>
             </div>
             <button
               type="button"
               onClick={() => setApiError(null)}
-              className="rounded-lg border border-rose-500/30 px-2 py-1 text-xs text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+              className="rounded-lg border border-rose-200 bg-white px-2 py-1 text-xs text-rose-700 hover:bg-rose-50 cursor-pointer"
             >
               Dismiss
             </button>
@@ -87,7 +87,7 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="register-full-name" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="register-full-name" className="block text-sm font-medium text-[#26324A]">
               Full name
             </label>
             <input
@@ -106,17 +106,17 @@ export default function Register() {
               aria-invalid={Boolean(fieldErrors.fullName)}
               aria-describedby={fieldErrors.fullName ? "register-full-name-error" : undefined}
               placeholder="Jane Doe"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
             />
             {fieldErrors.fullName && (
-              <p id="register-full-name-error" className="text-xs text-rose-300">
+              <p id="register-full-name-error" className="text-xs text-rose-700">
                 {fieldErrors.fullName}
               </p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="register-email" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="register-email" className="block text-sm font-medium text-[#26324A]">
               Email address
             </label>
             <input
@@ -135,17 +135,17 @@ export default function Register() {
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "register-email-error" : undefined}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
             />
             {fieldErrors.email && (
-              <p id="register-email-error" className="text-xs text-rose-300">
+              <p id="register-email-error" className="text-xs text-rose-700">
                 {fieldErrors.email}
               </p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="register-password" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="register-password" className="block text-sm font-medium text-[#26324A]">
               Password
             </label>
             <div className="relative">
@@ -167,7 +167,7 @@ export default function Register() {
                   fieldErrors.password ? "register-password-error" : "register-password-hint"
                 }
                 placeholder="At least 8 characters"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 pr-16 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 pr-16 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
               />
               <button
                 type="button"
@@ -175,17 +175,17 @@ export default function Register() {
                 disabled={isSubmitting}
                 aria-pressed={showPassword}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors disabled:opacity-50 cursor-pointer"
+                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-[#5A657D] hover:bg-[#EEF1FD] hover:text-[#26324A] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
             {fieldErrors.password ? (
-              <p id="register-password-error" className="text-xs text-rose-300">
+              <p id="register-password-error" className="text-xs text-rose-700">
                 {fieldErrors.password}
               </p>
             ) : (
-              <p id="register-password-hint" className="text-xs text-slate-500">
+              <p id="register-password-hint" className="text-xs text-[#5A657D]">
                 Must be {MIN_PASSWORD_LENGTH}–{MAX_PASSWORD_LENGTH} characters and not blank.
               </p>
             )}
@@ -194,7 +194,7 @@ export default function Register() {
           <div className="space-y-1.5">
             <label
               htmlFor="register-confirm-password"
-              className="block text-sm font-medium text-slate-200"
+              className="block text-sm font-medium text-[#26324A]"
             >
               Confirm password
             </label>
@@ -217,7 +217,7 @@ export default function Register() {
                   fieldErrors.confirmPassword ? "register-confirm-password-error" : undefined
                 }
                 placeholder="Re-enter your password"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 pr-16 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-[#DCE2FA] bg-[#F8FAFF] px-4 py-2.5 pr-16 text-sm text-[#26324A] placeholder:text-[#5A657D] focus:border-[#737FE8] focus:bg-white focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
               />
               <button
                 type="button"
@@ -225,13 +225,13 @@ export default function Register() {
                 disabled={isSubmitting}
                 aria-pressed={showConfirmPassword}
                 aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
-                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors disabled:opacity-50 cursor-pointer"
+                className="absolute inset-y-0 right-2 my-auto h-7 rounded-lg px-2 text-xs font-medium text-[#5A657D] hover:bg-[#EEF1FD] hover:text-[#26324A] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {showConfirmPassword ? "Hide" : "Show"}
               </button>
             </div>
             {fieldErrors.confirmPassword && (
-              <p id="register-confirm-password-error" className="text-xs text-rose-300">
+              <p id="register-confirm-password-error" className="text-xs text-rose-700">
                 {fieldErrors.confirmPassword}
               </p>
             )}
@@ -240,17 +240,17 @@ export default function Register() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 transition-colors disabled:bg-indigo-600/40 disabled:text-slate-300 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full rounded-xl bg-[#737FE8] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#6470DE] transition-colors disabled:bg-[#8E9BE8] disabled:text-white disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? "Creating account..." : "Create Account"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-400">
+        <p className="mt-6 text-center text-sm text-[#5A657D]">
           Already have an account?{" "}
           <Link
             to="/login"
-            className="font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+            className="font-medium text-[#5663D1] hover:text-[#4350BE] transition-colors"
           >
             Sign in
           </Link>

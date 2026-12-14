@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+:root {
+  --app-bg: #eef3fc;
+  --surface-primary: #ffffff;
+  --surface-sidebar: #f7f8fd;
+  --surface-subtle: #f8faff;
+  --surface-user-bubble: #eef1fd;
+  --border-subtle: #e7ebf5;
+  --accent-periwinkle: #737fe8;
+  --text-primary: #26324a;
+  --text-secondary: #8791a7;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

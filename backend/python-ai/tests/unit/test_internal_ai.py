@@ -504,3 +504,113 @@ def test_public_chat_agent_and_health_routes_remain_accessible_without_internal_
             assert client.get("/api/health").status_code == 200
     finally:
         app.dependency_overrides.clear()
+
+
+# ---------------------------------------------------------------------------
+# POST /internal/memory/summarize tests (stateless, no DB, X-Internal-API-Key)
+# ---------------------------------------------------------------------------
+
+
+def test_internal_memory_summarize_requires_valid_internal_key():
+    from app.api.routes.internal_ai import get_llm_service
+
+    mock_llm = MagicMock()
+    client, _, _, _, _ = _setup_client()
+    app.dependency_overrides[get_llm_service] = lambda: mock_llm
+    try:
+        payload = {"turns": [{"user_content": "Hi", "assistant_content": "Hello"}]}
+
+        res_missing = client.post("/internal/memory/summarize", json=payload)
+        assert res_missing.status_code == 401
+
+        res_wrong = client.post(
+            "/internal/memory/summarize",
+            json=payload,
+            headers=_auth_headers(_WRONG_INTERNAL_KEY),
+        )
+        assert res_wrong.status_code == 401
+        mock_llm.summarize_conversation.assert_not_called()
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_internal_memory_summarize_success_without_db_session():
+    from unittest.mock import AsyncMock
+    from app.api.routes.internal_ai import get_llm_service
+
+    mock_llm = MagicMock()
+    mock_llm.summarize_conversation = AsyncMock(
+        return_value="User asked about PCA; explained dimensionality reduction."
+    )
+    cfg = _make_settings()
+    app.dependency_overrides[get_internal_auth_settings] = lambda: cfg
+    app.dependency_overrides[get_llm_service] = lambda: mock_llm
+    # Prove endpoint does not invoke get_db
+    app.dependency_overrides[get_db] = lambda: (_ for _ in ()).throw(
+        AssertionError("get_db must not be called")
+    )
+    client = TestClient(app)
+    try:
+        res = client.post(
+            "/internal/memory/summarize",
+            json={
+                "previous_summary": "Earlier ML discussion.",
+                "turns": [
+                    {
+                        "user_content": "What is PCA?",
+                        "assistant_content": "PCA reduces dimensionality.",
+                    }
+                ],
+            },
+            headers=_auth_headers(),
+        )
+        assert res.status_code == 200
+        assert res.json() == {
+            "summary_text": "User asked about PCA; explained dimensionality reduction."
+        }
+        mock_llm.summarize_conversation.assert_awaited_once()
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_internal_memory_summarize_validates_payload_and_maps_llm_errors_safely():
+    from unittest.mock import AsyncMock
+    from app.api.routes.internal_ai import get_llm_service
+
+    mock_llm = MagicMock()
+    mock_llm.summarize_conversation = AsyncMock(
+        side_effect=LLMServiceError(f"Gemini quota failed {_TEST_GEMINI_KEY}")
+    )
+    client, _, _, _, _ = _setup_client()
+    app.dependency_overrides[get_llm_service] = lambda: mock_llm
+    try:
+        # Empty turns -> 422
+        res_empty = client.post(
+            "/internal/memory/summarize",
+            json={"turns": []},
+            headers=_auth_headers(),
+        )
+        assert res_empty.status_code == 422
+
+        # Forbidden DB ID -> 422
+        res_extra = client.post(
+            "/internal/memory/summarize",
+            json={
+                "conversation_id": str(uuid.uuid4()),
+                "turns": [{"user_content": "Q", "assistant_content": "A"}],
+            },
+            headers=_auth_headers(),
+        )
+        assert res_extra.status_code == 422
+
+        # LLMServiceError -> 503 with redacted key
+        res_err = client.post(
+            "/internal/memory/summarize",
+            json={"turns": [{"user_content": "Q", "assistant_content": "A"}]},
+            headers=_auth_headers(),
+        )
+        assert res_err.status_code == 503
+        assert _TEST_GEMINI_KEY not in res_err.text
+        assert "[REDACTED]" in res_err.text
+    finally:
+        app.dependency_overrides.clear()

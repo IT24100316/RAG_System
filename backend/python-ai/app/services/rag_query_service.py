@@ -1,14 +1,18 @@
 from dataclasses import dataclass, field
 import logging
 import re
-from typing import Optional, Sequence
+from typing import Any, Optional, Sequence
 
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.repositories.document_repository import DocumentRepository
 from app.services.embedding_service import EmbeddingService
-from app.services.llm_service import FALLBACK_ANSWER, LLMService
+from app.services.llm_service import (
+    FALLBACK_ANSWER,
+    LLMService,
+    resolve_conversation_context,
+)
 from app.services.qdrant_service import QdrantVectorStoreService, RetrievedChunk
 
 logger = logging.getLogger(__name__)
@@ -146,11 +150,18 @@ class RAGQueryService:
         self._qdrant = qdrant_service or QdrantVectorStoreService(settings=self._settings)
         self._llm = llm_service or LLMService(settings=self._settings)
 
-    def answer_question(self, db: Session, question: str) -> RAGQueryResult:
+    def answer_question(
+        self,
+        db: Session,
+        question: str,
+        *,
+        conversation_context: Optional[Any] = None,
+    ) -> RAGQueryResult:
         """Execute the end-to-end Phase 2.5 RAG query pipeline for a user question."""
         if not isinstance(question, str) or not question.strip():
             raise RAGQueryError("Question must be a non-empty string.")
         clean_question = question.strip()
+        usable_context = resolve_conversation_context(conversation_context)
 
         # 1. Fetch active (document_id -> active_ingestion_run_id) pairs from PostgreSQL
         active_runs = DocumentRepository.list_active_ingestion_runs(db)
@@ -184,7 +195,14 @@ class RAGQueryService:
 
         # 4. Build context and generate grounded answer
         context = build_context(hits)
-        llm_res = self._llm.generate_answer(question=clean_question, context=context)
+        if usable_context is not None:
+            llm_res = self._llm.generate_answer(
+                question=clean_question,
+                context=context,
+                conversation_context=usable_context,
+            )
+        else:
+            llm_res = self._llm.generate_answer(question=clean_question, context=context)
 
         # 5. Validate inline citations and build deduplicated payload-only citations
         cleaned_answer, citations = _validate_answer_and_build_citations(

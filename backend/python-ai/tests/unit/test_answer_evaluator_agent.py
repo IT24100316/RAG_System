@@ -780,3 +780,114 @@ def test_20_non_fallback_missing_aspects_without_useful_retry_query_abstains():
     assert res.suggested_query is None
 
 
+def test_21_multi_turn_resolved_executed_query_accepted_without_false_drift():
+    fake_client = _FakeGenAIClient(
+        lambda **kw: SimpleNamespace(
+            text=json.dumps(
+                _llm_payload(
+                    rewrite_drift_detected=False,
+                    answer_relevance_score=5,
+                    answer_relevant=True,
+                    completeness_score=5,
+                    reason="Answer is grounded in retrieved chunks and completely addresses the resolved executed_query.",
+                )
+            )
+        )
+    )
+    settings = Settings(_env_file=None, GEMINI_API_KEY="secret-key")
+    evaluator = AnswerEvaluator(settings=settings, client=fake_client)
+
+    res = evaluator.evaluate(
+        _rag_result(
+            original_question="Can you explain the second one?",
+            executed_query="Explain Unsupervised Learning in Machine Learning.",
+            answer="Unsupervised learning discovers hidden patterns in unlabeled data [lecture_2.pdf, Page 4].",
+            chunks=[
+                ToolEvidenceChunk(
+                    document_id="doc-ml",
+                    ingestion_run_id="run-ml",
+                    filename="lecture_2.pdf",
+                    page_number=4,
+                    chunk_index=0,
+                    text="Unsupervised learning discovers hidden patterns in unlabeled data.",
+                    score=0.91,
+                )
+            ],
+        )
+    )
+
+    assert res.overall_status == "satisfactory"
+    assert res.is_satisfactory is True
+    assert res.rewrite_drift_detected is False
+    sys_inst = fake_client.models.calls[0]["config"].system_instruction
+    assert "Use executed_query as the primary reference for answer relevance and completeness." in sys_inst
+    assert "context-dependent follow-up" in sys_inst
+
+
+def test_22_resolved_executed_query_still_enforces_pdf_grounding_and_citation_validation():
+    # Unsupported claim absent from retrieved chunks is still rejected
+    unsupported_client = _FakeGenAIClient(
+        lambda **kw: SimpleNamespace(
+            text=json.dumps(
+                _llm_payload(
+                    groundedness_score=2,
+                    unsupported_claims=["Unsupervised learning always requires labeled targets."],
+                    needs_retry=False,
+                    should_abstain=True,
+                    reason="Claim contradicts/is absent from retrieved PDF chunks.",
+                )
+            )
+        )
+    )
+    settings = Settings(_env_file=None, GEMINI_API_KEY="secret-key")
+    evaluator_ungrounded = AnswerEvaluator(settings=settings, client=unsupported_client)
+
+    res_ungrounded = evaluator_ungrounded.evaluate(
+        _rag_result(
+            original_question="Can you explain the second one?",
+            executed_query="Explain Unsupervised Learning in Machine Learning.",
+            answer="Unsupervised learning always requires labeled targets [lecture_2.pdf, Page 4].",
+            chunks=[
+                ToolEvidenceChunk(
+                    document_id="doc-ml",
+                    ingestion_run_id="run-ml",
+                    filename="lecture_2.pdf",
+                    page_number=4,
+                    chunk_index=0,
+                    text="Unsupervised learning discovers hidden patterns in unlabeled data.",
+                    score=0.91,
+                )
+            ],
+        )
+    )
+    assert res_ungrounded.is_satisfactory is False
+    assert res_ungrounded.overall_status == "abstain"
+
+    # Invented filename/page citation is still caught deterministically
+    citation_client = _FakeGenAIClient(
+        lambda **kw: SimpleNamespace(text=json.dumps(_llm_payload()))
+    )
+    evaluator_citation = AnswerEvaluator(settings=settings, client=citation_client)
+    res_bad_cite = evaluator_citation.evaluate(
+        _rag_result(
+            original_question="Can you explain the second one?",
+            executed_query="Explain Unsupervised Learning in Machine Learning.",
+            answer="Unsupervised learning finds hidden patterns [invented_book.pdf, Page 99].",
+            chunks=[
+                ToolEvidenceChunk(
+                    document_id="doc-ml",
+                    ingestion_run_id="run-ml",
+                    filename="lecture_2.pdf",
+                    page_number=4,
+                    chunk_index=0,
+                    text="Unsupervised learning discovers hidden patterns in unlabeled data.",
+                    score=0.91,
+                )
+            ],
+        )
+    )
+    assert res_bad_cite.is_satisfactory is False
+    assert res_bad_cite.citation_support_valid is False
+    assert "[invented_book.pdf, Page 99]" in res_bad_cite.mismatched_citation_refs
+
+

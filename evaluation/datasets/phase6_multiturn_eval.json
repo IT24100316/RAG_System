@@ -1,0 +1,148 @@
+{
+  "dataset_name": "IT2011_ML_Lecture_3_Phase6_MultiTurn_Eval",
+  "version": "1.0",
+  "source_pdf": "AI__ML_lecture_3.pdf",
+  "notes": "Controlled multi-turn scenarios grounded strictly in AI__ML_lecture_3.pdf plus missing-context/OOS abstention and rolling summary verification.",
+  "scenarios": [
+    {
+      "id": "MT01",
+      "name": "XCON coreference resolution",
+      "category": "coreference_resolution",
+      "requires_rolling_summary": false,
+      "turns": [
+        {
+          "turn_index": 1,
+          "question": "What is XCON and what did it save for DEC?",
+          "answerable": true,
+          "expected_answer": "XCON is an expert system used for automated configuration of computer systems and saved DEC $25 million.",
+          "expected_keywords": ["xcon", "expert system", "25 million", "dec"],
+          "expected_resolved_keywords": ["xcon"]
+        },
+        {
+          "turn_index": 2,
+          "question": "Why was it important?",
+          "answerable": true,
+          "expected_answer": "XCON was important for DEC because it automated computer system configuration and saved $25 million.",
+          "expected_keywords": ["xcon", "25 million", "configuration"],
+          "expected_resolved_keywords": ["xcon"],
+          "forbid_ambiguous_pronoun_only": true
+        }
+      ]
+    },
+    {
+      "id": "MT02",
+      "name": "Follow-up missing-context abstention",
+      "category": "missing_context_abstention",
+      "requires_rolling_summary": false,
+      "turns": [
+        {
+          "turn_index": 1,
+          "question": "What is XCON and what did it save for DEC?",
+          "answerable": true,
+          "expected_answer": "XCON is an expert system used for automated configuration of computer systems and saved DEC $25 million.",
+          "expected_keywords": ["xcon", "dec"],
+          "expected_resolved_keywords": ["xcon"]
+        },
+        {
+          "turn_index": 2,
+          "question": "Why was it difficult to maintain?",
+          "answerable": false,
+          "expected_answer": "",
+          "expected_keywords": [],
+          "expected_resolved_keywords": ["xcon"]
+        }
+      ]
+    },
+    {
+      "id": "MT03",
+      "name": "Expert system component follow-up",
+      "category": "previous_turn_reference",
+      "requires_rolling_summary": false,
+      "turns": [
+        {
+          "turn_index": 1,
+          "question": "What are the five key components of an Expert System?",
+          "answerable": true,
+          "expected_answer": "Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface.",
+          "expected_keywords": ["knowledge base", "inference engine", "user interface", "explanation"],
+          "expected_resolved_keywords": ["expert system"]
+        },
+        {
+          "turn_index": 2,
+          "question": "What does the inference engine do in it?",
+          "answerable": true,
+          "expected_answer": "The inference engine applies reasoning rules to facts in the knowledge base to derive conclusions.",
+          "expected_keywords": ["inference", "rules"],
+          "expected_resolved_keywords": ["inference engine", "expert system"],
+          "forbid_ambiguous_pronoun_only": true
+        }
+      ]
+    },
+    {
+      "id": "MT04",
+      "name": "Eight-turn rolling summary and post-summary coreference",
+      "category": "rolling_summary",
+      "requires_rolling_summary": true,
+      "expected_summary_keywords": ["expert system", "knowledge"],
+      "turns": [
+        {
+          "turn_index": 1,
+          "question": "What is an Expert System?",
+          "answerable": true,
+          "expected_answer": "An Expert System simulates human expert decision-making in a specific domain using stored knowledge and rules.",
+          "expected_keywords": ["expert system", "human"]
+        },
+        {
+          "turn_index": 2,
+          "question": "What are the five key components of an Expert System?",
+          "answerable": true,
+          "expected_answer": "Knowledge Base, Inference Engine, User Interface, Explanation Facility, and Developer Interface.",
+          "expected_keywords": ["knowledge base", "inference engine"]
+        },
+        {
+          "turn_index": 3,
+          "question": "What is Working Memory (Fact Base) in an Expert System?",
+          "answerable": true,
+          "expected_answer": "Temporary memory storing current facts during a reasoning session.",
+          "expected_keywords": ["facts", "reasoning"]
+        },
+        {
+          "turn_index": 4,
+          "question": "What were MYCIN and DENDRAL used for?",
+          "answerable": true,
+          "expected_answer": "MYCIN diagnosed blood infections in healthcare and DENDRAL predicted molecular structures in chemistry.",
+          "expected_keywords": ["mycin", "dendral"]
+        },
+        {
+          "turn_index": 5,
+          "question": "What is XCON and what did it save for DEC?",
+          "answerable": true,
+          "expected_answer": "XCON is an expert system for automated computer configuration that saved DEC $25 million.",
+          "expected_keywords": ["xcon", "25 million"]
+        },
+        {
+          "turn_index": 6,
+          "question": "What is the difference between forward chaining and backward chaining?",
+          "answerable": true,
+          "expected_answer": "Forward chaining is data-driven reasoning from facts to conclusions, while backward chaining is goal-driven reasoning from a hypothesis to supporting facts.",
+          "expected_keywords": ["forward chaining", "backward chaining"]
+        },
+        {
+          "turn_index": 7,
+          "question": "How do Data, Information, and Knowledge differ according to Lecture 3?",
+          "answerable": true,
+          "expected_answer": "Data are raw facts, Information is organized data, and Knowledge is meaningful insights.",
+          "expected_keywords": ["data", "information", "knowledge"]
+        },
+        {
+          "turn_index": 8,
+          "question": "How does its Knowledge Base store domain expertise?",
+          "answerable": true,
+          "expected_answer": "The knowledge base stores domain facts and if-then rules.",
+          "expected_keywords": ["knowledge base", "rules"],
+          "expected_resolved_keywords": ["expert system", "knowledge base"]
+        }
+      ]
+    }
+  ]
+}

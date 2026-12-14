@@ -287,3 +287,95 @@ def test_rag_query_preserves_exact_retrieved_chunks_and_empty_fallbacks():
         res_nokb = service.answer_question(MagicMock(), "Q?")
     assert res_nokb.used_fallback is True
     assert res_nokb.retrieved_chunks == []
+
+
+def test_rag_query_forwards_context_to_llm_only_embeds_standalone_query_and_preserves_legacy_mocks():
+    from app.schemas.memory import ConversationContext, ConversationTurnContext
+
+    doc_id = str(uuid.uuid4())
+    hit = _make_hit(doc_id=doc_id, filename="ml.pdf", page_number=4, text="Supervised and Unsupervised.")
+
+    class _LegacyLLM:
+        def __init__(self):
+            self.calls = []
+
+        def generate_answer(self, *, question: str, context: str):
+            self.calls.append((question, context))
+            return LLMGenerationResult(
+                answer="Grounded [ml.pdf, Page 4].",
+                model="gemini-3.5-flash-lite",
+                temperature=0.0,
+                used_fallback=False,
+            )
+
+    mock_embedder = MagicMock()
+    mock_embedder.embed_query.return_value = [1.0] + [0.0] * 767
+    mock_qdrant = MagicMock()
+    mock_qdrant.search_similar_chunks.return_value = [hit]
+    legacy_llm = _LegacyLLM()
+
+    legacy_service = RAGQueryService(
+        settings=Settings(_env_file=None),
+        embedding_service=mock_embedder,
+        qdrant_service=mock_qdrant,
+        llm_service=legacy_llm,
+    )
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={uuid.UUID(doc_id): uuid.uuid4()}):
+        res_legacy = legacy_service.answer_question(
+            MagicMock(),
+            "What is Machine Learning?",
+            conversation_context=ConversationContext(),
+        )
+    assert res_legacy.answer == "Grounded [ml.pdf, Page 4]."
+    assert len(legacy_llm.calls) == 1
+
+    mock_llm = MagicMock()
+    mock_llm.generate_answer.return_value = LLMGenerationResult(
+        answer="Types include Supervised [ml.pdf, Page 4] [fake.pdf, Page 9].",
+        model="gemini-3.5-flash-lite",
+        temperature=0.0,
+        used_fallback=False,
+    )
+    ctx = ConversationContext(
+        summary_text="Discussed ML basics.",
+        recent_turns=[
+            ConversationTurnContext(
+                user_content="What is ML?",
+                assistant_content="ML is a subfield of AI.",
+            )
+        ],
+    )
+    ctx_service = RAGQueryService(
+        settings=Settings(_env_file=None),
+        embedding_service=mock_embedder,
+        qdrant_service=mock_qdrant,
+        llm_service=mock_llm,
+    )
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={uuid.UUID(doc_id): uuid.uuid4()}):
+        res_ctx = ctx_service.answer_question(
+            MagicMock(),
+            "What are the types of Machine Learning?",
+            conversation_context=ctx,
+        )
+
+    # Embedding uses ONLY standalone query, never conversation history
+    assert mock_embedder.embed_query.call_args_list[-1].args == (
+        "What are the types of Machine Learning?",
+    )
+    assert "[fake.pdf, Page 9]" not in res_ctx.answer
+    assert len(res_ctx.citations) == 1
+    mock_llm.generate_answer.assert_called_once()
+    assert mock_llm.generate_answer.call_args.kwargs["conversation_context"] == ctx
+
+    # Empty retrieval with context still short-circuits to FALLBACK_ANSWER without calling LLM
+    mock_qdrant.search_similar_chunks.return_value = []
+    mock_llm.generate_answer.reset_mock()
+    with patch.object(DocumentRepository, "list_active_ingestion_runs", return_value={uuid.UUID(doc_id): uuid.uuid4()}):
+        res_empty = ctx_service.answer_question(
+            MagicMock(),
+            "Unknown topic",
+            conversation_context=ctx,
+        )
+    assert res_empty.used_fallback is True
+    assert res_empty.answer == FALLBACK_ANSWER
+    mock_llm.generate_answer.assert_not_called()

@@ -64,9 +64,11 @@ test("getStatusBadgeMeta handles all 5 statuses and unexpected/missing values sa
     const meta = getStatusBadgeMeta(status);
     assert.equal(meta.label, expectedLabel);
     assert.ok(meta.badgeClass.length > 0);
+    assert.equal(meta.badgeClass.includes("-300"), false);
   }
 
   assert.equal(getStatusBadgeMeta(undefined).label, "Unknown");
+  assert.equal(getStatusBadgeMeta(undefined).badgeClass.includes("bg-slate-800"), false);
   assert.equal(getStatusBadgeMeta(null).label, "Unknown");
   assert.equal(getStatusBadgeMeta("custom_state").label, "custom_state");
 });
